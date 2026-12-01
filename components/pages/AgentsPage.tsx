@@ -37,8 +37,8 @@ const DEPTS = [
     ['Buyer Match', 'Offer Comparison', 'Inspection Notes', 'Deadline Tracker', 'Deal Folder', 'Transaction Digest', 'Scheduler']],
   ['Content', 'A short weekly interview with you becomes a month of posts, captions and video scripts in your voice.',
     ['Content Calendar', 'Social Posts']],
-  ['Safeguards', 'Nobody on your do-not-contact list ever hears from your team, and your CRM stays clean.',
-    ['Do Not Contact Guard', 'CRM Cleanup']],
+  ['Safeguards', 'Nobody on your do-not-contact list hears from your team, your CRM stays clean, and every ad and post is checked for your license number and brokerage name.',
+    ['Do Not Contact Guard', 'CRM Cleanup', 'Ad Check']],
 ] as const;
 
 // When each job stopped needing a look, in an example rollout.
@@ -63,7 +63,7 @@ const FAQ = [
   ['Which CRM and email does it work with?', 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.'],
   ["What happens to my clients' information?", 'It stays in your own accounts and your own AI plan. We never sell it or use it for anyone else.'],
   ['What else will I pay for?', 'Your own AI plan, paid directly to the provider. Nothing else.'],
-  ['Can I add more specialists?', 'Yes. Seven more are available: local search and AI visibility, a CRM specialist, an expired-listings finder, an AI video version of you, a roleplay coach for listing appointments, a lead router for teams and an ad compliance check. Ask about them on your first call.'],
+  ['Can I add more specialists?', 'Yes. At checkout you can add the Listing Appointment Roleplay pack ($49 once), and right after you join you can add local search and AI visibility ($149 a month). Once your team is running, you can also add an expired-listings finder ($149 a month), an AI video version of you ($99 a month), advanced CRM workflows ($79 a month) and a lead router for teams ($149 a month per team).'],
   ["What if we're a team of agents?", "Every agent on your team gets their own AI team, at a team price. Text or email us and we'll quote it."],
 ];
 
@@ -82,6 +82,7 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
   const [f, setF] = useState({ first: '', last: '', phone: '', email: '' });
   const [step, setStep] = useState<1 | 2>(1);
   const [sending, setSending] = useState(false);
+  const [bump, setBump] = useState(false);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
 
   const next = async (e: React.FormEvent) => {
@@ -99,11 +100,14 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
         }),
       });
     } catch { /* ponytail: never block a buyer on the lead capture; the checkout saves the contact too */ }
+    // The welcome page reads these to prefill the after-purchase offer.
+    try { sessionStorage.setItem('ag-buyer', JSON.stringify(f)); } catch { /* private mode: the offer just isn't prefilled */ }
     setSending(false);
     setStep(2);
   };
 
-  const pay = `${OFFER.checkout}?${new URLSearchParams({
+  const today = p.monthly + (bump ? OFFER.bump.price : 0);
+  const pay = `${bump ? OFFER.bump.checkout : OFFER.checkout}?${new URLSearchParams({
     firstName: f.first.trim(), lastName: f.last.trim(), email: f.email.trim(), phone: e164(f.phone),
   })}`;
 
@@ -130,10 +134,17 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
           <p className="ag-sum-k">Your order</p>
           <div className="ag-sum-row"><span>AI team, founding membership</span><span>{money(p.monthly)}/mo</span></div>
           <div className="ag-sum-row"><span>Setup fee</span><span><s>{money(OFFER.setup.full)}</s> $0</span></div>
-          <div className="ag-sum-row"><span>Six founding bonuses</span><span><s>{money(bonusTotal)}</s> included</span></div>
-          <div className="ag-sum-row ag-sum-tot"><span>Due today</span><span>{money(p.monthly)}</span></div>
+          <div className="ag-sum-row"><span>Founding bonuses</span><span><s>{money(bonusTotal)}</s> included</span></div>
+          {bump && <div className="ag-sum-row"><span>{OFFER.bump.name}</span><span>{money(OFFER.bump.price)} once</span></div>}
+          <label className="ag-bump">
+            <input type="checkbox" checked={bump} onChange={e => setBump(e.target.checked)} />
+            <span>
+              <b>Yes, add the {OFFER.bump.name} for {money(OFFER.bump.price)}.</b> {OFFER.bump.line} <i>{OFFER.bump.anchor}</i>
+            </span>
+          </label>
+          <div className="ag-sum-row ag-sum-tot"><span>Due today</span><span>{money(today)}</span></div>
           <p className="ag-note">Then {money(p.monthly)} a month, locked for as long as you stay.</p>
-          <a className="ag-btn ag-btn-ink ag-btn-wide" href={pay}>Pay {money(p.monthly)} and start my team</a>
+          <a className="ag-btn ag-btn-ink ag-btn-wide" href={pay}>Pay {money(today)} and start my team</a>
           <p className="ag-secure">🔒 Secure checkout. Your card statement will say RINSE IT OFF, the other company Bri co-owns.</p>
           <button type="button" className="ag-back" onClick={() => setStep(1)}>Change my details</button>
         </div>
@@ -147,6 +158,12 @@ export const AgentsPage: React.FC = () => {
   const root = useRef<HTMLDivElement>(null);
   const [pings, setPings] = useState(1);
   const [sel, setSel] = useState(0);
+  const [daysLeft, setDaysLeft] = useState<number | null>(null);
+  useEffect(() => {
+    const now = new Date();
+    const end = new Date(`${OFFER.foundingEnds}, ${now.getFullYear()}`);
+    setDaysLeft(Math.round((end.getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 86400000));
+  }, []);
 
   useEffect(() => {
     const t = setInterval(() => setPings(n => n + 1), 2600);
@@ -176,7 +193,6 @@ export const AgentsPage: React.FC = () => {
     ['It never makes things up', "Your team never invents a price, a number or a date. Every market figure comes with its source, and anything about a home's value or a loan comes to you instead of being guessed.", 500],
     ['The Listing Appointment Playbook', 'Answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." Your team adds the right answers to the notes it prepares for each listing appointment.', 197],
     ["What's working in content right now", "Every week our research finds the posts that are outperforming, inside and outside real estate, and works out why they work. It brings in new creators as trends change, so it never studies the same few people. Your team writes your posts from the latest findings, and you get them to read too.", 500],
-    ['Founding price, locked', `You keep ${money(OFFER.monthly.founding)} a month for as long as you stay. Agents who join later pay ${money(OFFER.monthly.full)}.`, lockValue],
     ['Bring your assistant, free', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full],
   ] as const;
   const bonusTotal = BONUS.reduce((a, b) => a + b[2], 0);
@@ -306,7 +322,7 @@ export const AgentsPage: React.FC = () => {
       {/* BONUSES */}
       <section className="ag-bonus ag-pad">
         <div className="ag-wrap">
-          <h2 className="ag-h2">Founding members also get six bonuses</h2>
+          <h2 className="ag-h2">Founding members also get {BONUS.length === 5 ? 'five' : BONUS.length} bonuses</h2>
           <p className="ag-lede">Here is the difference the first one makes.</p>
           <div className="ag-compare ag-reveal">
             <div className="ag-msg ag-msg-ai">
@@ -329,7 +345,7 @@ export const AgentsPage: React.FC = () => {
             ))}
           </ol>
           <div className="ag-stack">
-            <p>The six bonuses together are worth <s>{money(bonusTotal)}</s></p>
+            <p>The bonuses together are worth <s>{money(bonusTotal)}</s></p>
             <p className="ag-stack-big">Included for founding members.</p>
           </div>
         </div>
@@ -366,6 +382,34 @@ export const AgentsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* FOUNDING PRICE, LOCKED */}
+      {p.founding && (
+        <section className="ag-lock ag-pad">
+          <div className="ag-wrap">
+            <p className="ag-lock-k">Founding members only · ends {OFFER.foundingEnds}{daysLeft === 0 ? ' · last day' : daysLeft !== null && daysLeft > 0 ? ` · ${daysLeft} day${daysLeft === 1 ? '' : 's'} left` : ''}</p>
+            <h2 className="ag-lock-h">Lock in your price for as long as you stay.</h2>
+            <div className="ag-lock-g">
+              <div className="ag-tag ag-tag-now ag-reveal">
+                <span className="ag-tag-k">Join by {OFFER.foundingEnds}</span>
+                <span className="ag-tag-big">{money(OFFER.monthly.founding)}<small>/month</small></span>
+                <span>{money(OFFER.setup.founding)} setup fee</span>
+                <span className="ag-stamp" aria-hidden="true">Locked</span>
+              </div>
+              <div className="ag-tag ag-tag-later ag-reveal">
+                <span className="ag-tag-k">Join after {OFFER.foundingEnds}</span>
+                <span className="ag-tag-big"><s>{money(OFFER.monthly.full)}</s><small>/month</small></span>
+                <span><s>{money(OFFER.setup.full)}</s> setup fee</span>
+              </div>
+            </div>
+            <p className="ag-lock-save">
+              Founding members keep {money(lockValue)} a year, every year they stay, and skip the {money(OFFER.setup.full)} setup fee.
+              Your price never goes up, even as we add new specialists and tools.
+            </p>
+            <a className="ag-btn ag-btn-sun" href="#join">Lock in {money(OFFER.monthly.founding)} a month</a>
+          </div>
+        </section>
+      )}
+
       {/* PRICE + ORDER */}
       <section className="ag-seat ag-pad" id="join">
         <div className="ag-wrap ag-seat-g">
@@ -378,9 +422,9 @@ export const AgentsPage: React.FC = () => {
             <ul className="ag-incl-list">
               <li>Your whole AI team, working every week in your voice</li>
               <li>Four live calls with Bri and David to plug it in and learn it</li>
-              <li>Six founding bonuses worth {money(bonusTotal)}</li>
+              <li>Founding bonuses worth {money(bonusTotal)}</li>
               <li>Two live group calls a month and every new tool we build</li>
-              <li>Your founding price, locked for as long as you stay</li>
+              <li>Your founding price, locked for as long as you stay: {money(lockValue)} a year you keep</li>
             </ul>
             <p className="ag-note">Your only other cost is your own AI subscription, which you pay for directly and own.</p>
           </div>
@@ -409,6 +453,31 @@ export const AgentsPage: React.FC = () => {
   );
 };
 
+// One offer right after payment (ClickFunnels' post-purchase step). The buyer's details come from the order form.
+const Upsell: React.FC = () => {
+  const [state, setState] = useState<'offer' | 'added' | 'no'>('offer');
+  const [href, setHref] = useState(OFFER.upsell.checkout);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('added') === 'local-search') setState('added');
+    try {
+      const f = JSON.parse(sessionStorage.getItem('ag-buyer') || 'null');
+      if (f) setHref(`${OFFER.upsell.checkout}?${new URLSearchParams({ firstName: f.first, lastName: f.last, email: f.email, phone: e164(f.phone) })}`);
+    } catch { /* no stored details: the checkout asks for them */ }
+  }, []);
+  if (state === 'added') return <p className="ag-upsell-done">{OFFER.upsell.name} is added to your team.</p>;
+  if (state === 'no') return null;
+  return (
+    <div className="ag-upsell">
+      <p className="ag-upsell-k">One more specialist, while you're here</p>
+      <h2>Add {OFFER.upsell.name} for {money(OFFER.upsell.price)} a month</h2>
+      <p>{OFFER.upsell.line}</p>
+      <p className="ag-upsell-anchor">{OFFER.upsell.anchor}</p>
+      <a className="ag-btn ag-btn-ink ag-btn-wide" href={href}>Add it for {money(OFFER.upsell.price)} a month</a>
+      <button type="button" className="ag-back" onClick={() => setState('no')}>No thanks, show me what happens next</button>
+    </div>
+  );
+};
+
 // Where the GoHighLevel checkout sends a buyer after they pay (payment link redirect).
 export const AgentsWelcomePage: React.FC = () => (
   <div className="ag">
@@ -420,7 +489,8 @@ export const AgentsWelcomePage: React.FC = () => (
       <div className="ag-wrap">
         <h1 className="ag-h1">You're in. Welcome to your team.</h1>
         <p className="ag-lede">Your payment went through, and a receipt is on its way to your email. Here's what happens next.</p>
-        <ol className="ag-next">
+        <Upsell />
+        <ol className="ag-next" id="next">
           <li><b>Within one business day,</b> Bri or David will text you to set the time for your first live call.</li>
           <li><b>On that first call,</b> we plug your team into your email, calendar and CRM, and you'll see it write to your past clients.</li>
           <li><b>Over the next three weeks,</b> we add your leads, listings and closings, one call at a time, and every call is recorded.</li>
@@ -584,6 +654,30 @@ const CSS = `
 .ag-incl-list li::before{content:"✓ ";font-weight:700;color:var(--grn)}
 .ag-welcome{min-height:80svh;padding-block:clamp(40px,8vw,120px)}
 .ag-next{margin-top:28px!important;padding-left:1.2em;display:grid;gap:14px;max-width:38em;font-size:clamp(18px,1.6vw,21px)}
+.ag-bump{display:flex;gap:12px;align-items:flex-start;border:3px dashed var(--red);background:#FFF3C4;border-radius:16px;padding:14px;font-size:15px;cursor:pointer}
+.ag-bump input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
+.ag-bump b{color:var(--red)}
+.ag-bump i{display:block;margin-top:6px;font-style:normal;color:#6b5a55;font-size:14px}
+.ag-upsell{background:var(--cream);color:var(--ink);border-radius:24px;padding:22px;margin-top:28px;display:grid;gap:12px;max-width:640px;box-shadow:8px 8px 0 var(--ink)}
+.ag-upsell-k{font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.04em;color:var(--red)}
+.ag-upsell h2{font:700 clamp(26px,3vw,34px)/1.1 "Familjen Grotesk"}
+.ag-upsell-anchor{font-size:14px;color:#6b5a55}
+.ag-upsell-done{margin-top:24px!important;background:var(--sun);color:var(--ink);border-radius:16px;padding:14px 18px;font-weight:700;display:inline-block}
+.ag-lock{background:var(--red);color:var(--cream);padding-block:clamp(56px,8vw,120px);background-image:radial-gradient(circle at 85% 15%,rgba(255,201,60,.22),transparent 45%)}
+.ag-lock-k{font:700 14px "DM Sans";text-transform:uppercase;letter-spacing:.05em;color:var(--sun)}
+.ag-lock-h{font:900 clamp(48px,7.4vw,108px)/.9 "Big Shoulders Display";text-transform:uppercase;margin-top:12px!important;max-width:14em}
+.ag-lock-g{display:grid;gap:16px;margin-top:32px}
+@media(min-width:800px){.ag-lock-g{grid-template-columns:1.2fr 1fr;align-items:center}}
+.ag-tag{position:relative;border-radius:24px;padding:24px;display:grid;gap:6px;font-size:18px}
+.ag-tag-now{background:var(--sun);color:var(--ink);box-shadow:10px 10px 0 var(--ink);transform:rotate(-1.5deg)}
+.ag-tag-later{background:rgba(22,10,8,.25);color:rgba(255,246,239,.75)}
+.ag-tag-later s{text-decoration-thickness:4px;text-decoration-color:var(--sun)}
+.ag-tag-k{font:700 14px "DM Sans";text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+.ag-tag-big{font:900 clamp(64px,9vw,128px)/.9 "Big Shoulders Display"}
+.ag-tag-big small{font:700 22px "DM Sans"}
+.ag-stamp{position:absolute;top:18px;right:18px;border:4px solid var(--red);color:var(--red);font:900 28px/1 "Big Shoulders Display";text-transform:uppercase;padding:6px 12px;border-radius:10px;transform:rotate(8deg)}
+.ag-lock-save{font-size:clamp(18px,1.7vw,22px);max-width:36em;margin-top:28px!important}
+.ag-lock .ag-btn{margin-top:22px}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
