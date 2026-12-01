@@ -595,10 +595,11 @@ const CSS = `
 .ag-msg-you{background:var(--cream);color:var(--ink)}
 @media(min-width:800px){.ag-compare{grid-template-columns:1fr 1fr}}
 .ag-bgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:28px}
-.ag-bcard{background:#24130f;border:1px solid rgba(255,246,239,.14);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.ag-bnum{font:700 13px "DM Sans";color:var(--sun)}
+.ag-bcard{background:var(--cream);color:var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--sun)}
+@media(min-width:1100px){.ag-bgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.ag-bcard{grid-column:span 2}.ag-bcard:nth-child(4),.ag-bcard:nth-child(5){grid-column:span 3}}
+.ag-bnum{font:700 13px "DM Sans";color:var(--red)}
 .ag-bcard h3{font:700 24px/1.15 "Familjen Grotesk"}
-.ag-bcard p{color:#e8dcd6;font-size:16px;flex:1}
+.ag-bcard p{color:#3b2a25;font-size:16px;flex:1}
 .ag-bval{align-self:flex-start;background:var(--sun);color:var(--ink);font:700 15px "DM Sans";padding:6px 12px;border-radius:999px}
 .ag-stack{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 .ag-stack p:first-child{font-size:20px}
