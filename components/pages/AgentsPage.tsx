@@ -5,14 +5,27 @@ import { OFFER, money, price, cohortLine } from './agents/offer';
 // Self-contained: its own type, colour and layout (no site nav/footer), so it can
 // lead the next version of the eighty5labs look. Prices and dates: ./agents/offer.ts
 
-const BOARD = [
-  { label: 'Past clients contacted this quarter', done: 212, of: 214 },
-  { label: 'Seller reports sent Friday', done: 6, of: 6 },
-  { label: 'Open-house visitors followed up', done: 29, of: 31 },
-  { label: 'New leads answered', done: 17, of: 17 },
-  { label: 'Review and referral asks after closing', done: 3, of: 3 },
-  { label: 'Listing appointments prepped', done: 4, of: 4 },
-  { label: 'Contract deadlines caught', done: 41, of: 41 },
+// Hero board: the team at work, by role. Example numbers, labelled on the card.
+// A row with `move` is the agent's turn (second colour, no bar).
+type Row = { label: string; done?: number; of?: number; note?: string; move?: boolean };
+const TEAM: { role: string; rows: Row[] }[] = [
+  { role: 'Client care', rows: [
+    { label: 'Past clients contacted this quarter', done: 212, of: 214, note: '2 held: you said skip them until after the holidays' },
+    { label: '14 past clients wrote back', move: true },
+  ] },
+  { role: 'Follow-up', rows: [
+    { label: 'New leads answered', done: 17, of: 17 },
+    { label: 'Open-house visitors followed up', done: 29, of: 31, note: '2 asked not to be contacted' },
+    { label: 'Maria asked about selling in spring', move: true },
+  ] },
+  { role: 'Marketing', rows: [
+    { label: 'Seller reports sent Friday', done: 6, of: 6 },
+    { label: 'Review and referral asks after closing', done: 3, of: 3 },
+  ] },
+  { role: 'Coordinator', rows: [
+    { label: 'Listing appointments prepped', done: 4, of: 4 },
+    { label: 'Contract deadlines caught', done: 41, of: 41 },
+  ] },
 ];
 
 const SKIPPED = [
@@ -54,9 +67,9 @@ const FAQ = [
   { q: 'Will it sound like me?', a: "It learns from emails you've already sent and from every edit you make. Anything that goes to a client goes out under your name." },
   { q: 'Are these real people?', a: "No. It's software we build around your business and set up with you. We watch over it, fix what breaks and improve it every week." },
   { q: 'Do I need to be technical?', a: 'No. If you can sign in to your CRM and your email, you can do this. We go through it together, step by step.' },
-  { q: 'Which CRM and email does it work with?', a: 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, it signs in the same way you do.' },
+  { q: 'Which CRM and email does it work with?', a: 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.' },
   { q: "What happens to my clients' information?", a: 'It stays in your own accounts and your own AI plan. We never sell it or use it for anyone else.' },
-  { q: "I already use AI tools, or I've built my own bots.", a: "That's fine. It works alongside what you've built and coordinates with it." },
+  { q: "I already use AI tools, or I've built my own bots.", a: "Bring what you have. We'll look at it together in week one and fit it in." },
   { q: 'What else will I pay for?', a: 'Your AI plan, paid directly to the provider. Nothing else.' },
   { q: "We're a team.", a: "Each agent on the team gets their own seat at a team price, which we'll quote when you request seats." },
 ];
@@ -149,36 +162,46 @@ export const AgentsPage: React.FC = () => {
             <p className="ag-eyebrow">For real estate agents and small teams</p>
             <h1 className="ag-h1">The team you'd hire to grow.</h1>
             <p className="ag-lede">
-              Built and run by eighty5labs. Every past client, every listing, every lead and every closing gets handled,
-              under your name and in your voice.
+              Every past client, seller, lead and closing gets worked every week, in your voice. It's AI that eighty5labs
+              sets up with you and watches over, and nothing goes out until you approve it.
             </p>
             <div className="ag-cta-row">
               <a className="ag-btn ag-btn-ink" href="#seat">Request a seat in the next cohort</a>
-              <a className="ag-btn ag-btn-ghost" href="#work">See what gets done</a>
+              <a className="ag-btn ag-btn-ghost" href="#work">See the team and the price</a>
             </div>
             <p className="ag-small">{cohortLine()} Four weeks, online, with a small group of agents.</p>
           </div>
 
-          <figure className="ag-board" aria-label="An example week for one agent">
+          <figure className="ag-board" aria-label="Example: your team's week, by role">
             <div className="ag-board-head">
-              <span>This week</span><span>An example agent</span>
+              <span>Your team this week · AI, run by eighty5labs</span><span>Example</span>
             </div>
-            <ul>
-              {BOARD.map((r, i) => (
-                <li key={r.label} className="ag-board-row">
-                  <span className="ag-board-label">{r.label}</span>
-                  <span className="ag-board-count">
-                    <Flap text={`${r.done}/${r.of}`} delay={300 + i * 160} />
-                    <span className="ag-sr">{r.done} of {r.of}</span>
-                  </span>
-                  <span className={`ag-board-status ${r.done === r.of ? 'is-done' : ''}`}>
-                    {r.done === r.of ? 'Handled' : 'In progress'}
-                  </span>
-                  <span className="ag-bar"><span style={{ width: `${(r.done / r.of) * 100}%`, animationDelay: `${400 + i * 160}ms` }} /></span>
-                </li>
-              ))}
-            </ul>
-            <figcaption>Example numbers for one agent's week. Yours depend on your business.</figcaption>
+            {TEAM.map((t, ti) => (
+              <div key={t.role} className="ag-role">
+                <p className="ag-role-name">{t.role}</p>
+                <ul>
+                  {t.rows.map((r, ri) => {
+                    const i = ti * 3 + ri;
+                    return r.move ? (
+                      <li key={r.label} className="ag-board-row is-move">
+                        <span className="ag-board-label">{r.label}</span>
+                        <span className="ag-move">Your move</span>
+                      </li>
+                    ) : (
+                      <li key={r.label} className="ag-board-row">
+                        <span className="ag-board-label">{r.label}{r.note && <small>{r.note}</small>}</span>
+                        <span className="ag-board-count">
+                          <Flap text={`${r.done}/${r.of}`} delay={300 + i * 120} />
+                          <span className="ag-sr">{r.done} of {r.of}</span>
+                        </span>
+                        <span className="ag-bar"><span style={{ width: `${((r.done ?? 0) / (r.of ?? 1)) * 100}%`, animationDelay: `${400 + i * 120}ms` }} /></span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+            <figcaption>Example numbers. It works the same way for a book of 40 past clients or 400.</figcaption>
           </figure>
         </div>
       </section>
@@ -293,10 +316,6 @@ export const AgentsPage: React.FC = () => {
               </ul>
             </div>
           </div>
-          <p className="ag-math">
-            At {money(p.monthly)} a month, that's {money(p.yearly)} a year. Put that next to the commission on one sale you'd
-            otherwise have missed.
-          </p>
         </div>
       </section>
 
@@ -352,11 +371,8 @@ export const AgentsPage: React.FC = () => {
                 <span className="ag-price-unit">a month, {OFFER.monthlyStarts}</span>
               </div>
             </div>
-            <p className="ag-included"><strong>Included:</strong> every past client, every seller report, every listing, every lead and
-              open-house visitor, every closing's review and referral ask, every appointment prepped, every deadline tracked, two
-              live calls a month, every new job we add and your Friday report.</p>
-            <p className="ag-included"><strong>Not included:</strong> your own AI plan, which you pay the provider for directly. We
-              help you choose one in week one.</p>
+            <p className="ag-included"><strong>Plus your own AI plan,</strong> which you pay the provider for directly. You own that account, so your
+              clients' information and everything it has learned stay with you. We help you choose a plan in week one.</p>
             <a className="ag-btn ag-btn-ink" href="#seat">Request a seat</a>
           </div>
         </div>
@@ -434,16 +450,20 @@ const CSS = `
 .ag-board ul{list-style:none;margin:0;padding:0}
 .ag-board-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;
   letter-spacing:.1em;color:#8B938E;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
-.ag-board-row{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;align-items:center;padding:12px 0;
+.ag-role{padding-top:12px}
+.ag-role-name{margin:0 0 2px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--signal)}
+.ag-board-row{display:grid;grid-template-columns:1fr auto;gap:5px 14px;align-items:center;padding:8px 0;
   border-bottom:1px solid rgba(255,255,255,.06)}
+.ag-board-label small{display:block;font-size:12px;color:#7F8781;margin-top:2px}
+.ag-board-row.is-move{background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.25);border-radius:8px;padding:8px 10px;margin:6px 0 2px}
+.ag-board-row.is-move .ag-board-label{color:var(--flapt)}
+.ag-move{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#F5C451;white-space:nowrap}
 .ag-board-label{font-size:14px;color:#C9CDC6}
 .ag-board-count{font-family:var(--mono);font-size:15px}
 .ag-flap{display:inline-flex;gap:2px}
 .ag-flap-c{display:inline-block;min-width:.72em;text-align:center;background:var(--flap);border-radius:3px;padding:2px 1px;
   animation:ag-flip .5s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 50%}
 @keyframes ag-flip{0%{transform:rotateX(90deg);opacity:0}60%{transform:rotateX(-12deg);opacity:1}100%{transform:rotateX(0)}}
-.ag-board-status{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8B938E;min-width:88px;text-align:right}
-.ag-board-status.is-done{color:var(--signal)}
 .ag-bar{grid-column:1/-1;height:3px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
 .ag-bar span{display:block;height:100%;background:var(--signal);transform-origin:left;animation:ag-grow 1.1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes ag-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -481,14 +501,13 @@ const CSS = `
 .ag-pill{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:999px;
   border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .ag-ladder li.is-on .ag-pill{background:var(--signal);border-color:var(--signal);color:var(--ink)}
-.ag-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.ag-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .ag-compare>div{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--stone)}
 .ag-compare .is-us{background:var(--ink);color:var(--flapt);border-color:var(--ink)}
 .ag-compare h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 14px}
 .ag-compare ul{margin:0;padding-left:18px}
 .ag-compare li{padding:6px 0}
 .ag-compare .is-us li::marker{color:var(--signal)}
-.ag-math{font-family:var(--serif);font-size:clamp(24px,2.4vw,32px);line-height:1.2;max-width:30ch;margin:0}
 .ag-weeks{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .ag-weeks li{border-top:3px solid var(--ink);padding-top:16px}
 .ag-weeks li:first-child{border-top-color:var(--muted)}
@@ -534,8 +553,6 @@ const CSS = `
   .ag-jobs,.ag-compare,.ag-form-row,.ag-price-nums{grid-template-columns:1fr}
   .ag-job.is-lead,.ag-job.is-wide{grid-column:auto}
   .ag-board{padding:18px 16px 12px}
-  .ag-board-row{grid-template-columns:1fr auto}
-  .ag-board-status{display:none}
   .ag-cta-row .ag-btn{width:100%}
   .ag-skip li{padding-left:40px}
 }
