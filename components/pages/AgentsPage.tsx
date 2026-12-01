@@ -31,17 +31,17 @@ const LEARN = [
 const SAVED = ['Use the word "showing," never "tour"', "Don't contact the Lee family until after the holidays", 'Dana prefers a text over an email', 'Never mention a price drop in a text'];
 
 const WEEKS = [
-  ['Week one', 'Your past clients', 'Connect your email, calendar and CRM. We build your voice and your past-client list, and the first messages to your past clients go out.'],
-  ['Week two', 'Leads', 'Instant replies to new inquiries, which leads to call first, and open-house follow-up.'],
-  ['Week three', 'Listings', 'Launch materials, Friday seller updates and listing appointment prep.'],
-  ['Week four', 'Closings', 'Contract dates, review and referral asks, and your first Friday report on everything the team did.'],
+  ['Week one', 'Your past clients', 'We plug your team into your email, calendar and CRM, and show you how it writes to your past clients.'],
+  ['Week two', 'Leads', 'See how new inquiries get answered within seconds, and how your team tells you which leads to call first.'],
+  ['Week three', 'Listings', 'See your listing launch materials, Friday seller updates and listing appointment prep at work.'],
+  ['Week four', 'Closings', 'See contract dates, review and referral asks, and your first Friday report on everything your team did.'],
 ];
 
 const FAQ = [
   ['Will it sound like me?', "Yes. It learns from emails you've already sent and from every change you make, and every message goes through our check for AI-sounding writing first."],
   ['Will it send things without asking me?', 'Not at first. Each job starts by showing you its work. As it learns your edits you check less, and you decide when a job runs on its own.'],
-  ['Are these real people?', "No. It's AI we build around your business and set up with you. We watch over it, fix what breaks and improve it every month."],
-  ['Do I need to be technical?', 'No. If you can sign in to your CRM and your email, you can do this. We go through it together, step by step.'],
+  ['Are these real people?', "No. It's AI we've built for real estate agents and set up for your business. Our own agents watch over it in the background, fix anything that breaks and add new tools as we build them."],
+  ['Do I need to be technical?', "No. It's already built. On the calls we plug it in with you and show you how to use it. If you can sign in to your CRM and your email, you're set."],
   ['Which CRM and email does it work with?', 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.'],
   ["What happens to my clients' information?", 'It stays in your own accounts and your own AI plan. We never sell it or use it for anyone else.'],
   ['What else will I pay for?', 'Your own AI plan, paid directly to the provider. Nothing else.'],
@@ -138,7 +138,7 @@ export const AgentsPage: React.FC = () => {
     ['Sounds like you, not a robot', 'We study how you write, pick the three to five voices from our library of 457 writers, speakers and brands that suit you, and blend them into your own. Every message is also checked against the patterns that make writing sound machine-made before anyone sees it.', 1500],
     ['It never makes things up', "Your team never invents a price, a number or a date. Every market figure comes with its source, and anything about a home's value or a loan comes to you instead of being guessed.", 500],
     ['The Listing Appointment Playbook', 'Answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." Your team adds the right answers to the notes it prepares for each listing appointment.', 197],
-    ["What's working in real estate content", 'Our study of 100 top real estate creators and brands, plus 44 accounts outside real estate and our library of proven opening lines for posts and videos. Your team writes your listing posts from it, and you get your own copy to read.', 500],
+    ["What's working in content right now", "Every week our research finds the posts that are outperforming, inside and outside real estate, and works out why they work. It brings in new creators as trends change, so it never studies the same few people. Your team writes your posts from the latest findings, and you get them to read too.", 500],
     ['Founding price, locked', `You keep ${money(OFFER.monthly.founding)} a month for as long as you stay. Agents who join later pay ${money(OFFER.monthly.full)}.`, lockValue],
     ['A seat for your assistant', 'Bring your assistant or a teammate to all four weeks, free, so the person who already helps you knows how the whole system runs.', OFFER.join.founding],
   ] as const;
@@ -281,14 +281,14 @@ export const AgentsPage: React.FC = () => {
       {/* FOUR WEEKS */}
       <section className="ag-weeks ag-pad">
         <div className="ag-wrap">
-          <h2 className="ag-h2">Four weeks, live, with a small group.</h2>
-          <p className="ag-lede">You set it up with us on live calls, so you come out knowing how it runs and how to change it. Every session is recorded.</p>
+          <h2 className="ag-h2">It's already built. Four live calls show you how to use it.</h2>
+          <p className="ag-lede">There is no heavy lifting on your end. Each week, in a small group, we plug in the next part of your team and show you how to get the most out of it. Every session is recorded.</p>
           <ol className="ag-wgrid">
             {WEEKS.map(([k, t, b]) => (
               <li key={k} className="ag-reveal"><span>{k}</span><h3>{t}</h3><p>{b}</p></li>
             ))}
           </ol>
-          <p className="ag-after">After week four: two live group calls a month, every new job we build, and a report each Friday on what got done.</p>
+          <p className="ag-after">After week four, our own agents keep working in the background with yours. They check that everything runs properly and add new tools and jobs as we build them. You also get two live group calls a month and a report every Friday on what got done.</p>
         </div>
       </section>
 
@@ -318,7 +318,7 @@ export const AgentsPage: React.FC = () => {
             {p.founding && <p className="ag-was">Agents who join later pay <s>{money(OFFER.join.full)}</s></p>}
             <p className="ag-big ag-big-2">{money(p.monthly)}<small> a month {OFFER.monthlyStarts}</small></p>
             {p.founding && <p className="ag-was">Agents who join later pay <s>{money(OFFER.monthly.full)} a month</s></p>}
-            <p className="ag-incl">Includes the four live weeks, your whole team, all six bonuses worth {money(bonusTotal)}, two live calls a month and every new job we build. Your only other cost is your own AI subscription, which you pay for directly and own.</p>
+            <p className="ag-incl">Includes the four live calls, your whole team, all six bonuses worth {money(bonusTotal)}, two live calls a month and every new job we build. Your only other cost is your own AI subscription, which you pay for directly and own.</p>
           </div>
           <div>
             <h2 className="ag-h2">Request a seat</h2>
