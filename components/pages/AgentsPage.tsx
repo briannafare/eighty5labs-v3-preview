@@ -565,7 +565,7 @@ const CSS = `
 .ag-num{font:900 1.25em/1 "Big Shoulders Display";color:var(--red)}
 .ag-depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:28px}
 .ag-dept{border:3px solid var(--ink);border-radius:20px;padding:20px;background:#fff;display:flex;flex-direction:column;gap:10px}
-.ag-dept:nth-child(4n+1){background:#FFE2D9}.ag-dept:nth-child(4n+2){background:#DDE5FF}.ag-dept:nth-child(4n+3){background:#D6F2E4}.ag-dept:nth-child(4n){background:#FFF0C2}
+.ag-dept:first-child{background:var(--sun)}
 @media(min-width:1180px){.ag-depts{grid-template-columns:repeat(4,minmax(0,1fr))}.ag-dept:first-child{grid-column:span 2}}
 .ag-dept h3{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase}
 .ag-dept p{font-size:16px}
