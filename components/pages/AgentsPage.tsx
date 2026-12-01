@@ -23,6 +23,24 @@ const JOBS = [
   ['Contract deadlines', 'Every date on your calendar, with the lender, title and your client reminded before anything is due.', 41, 'dates tracked'],
 ] as const;
 
+// The 29 core specialists (David's final suite, 2026-11-30). Seven more are add-ons, named in the FAQ.
+const DEPTS = [
+  ['Your daily rhythm', 'Your Chief of Staff sends a 6 AM brief, builds your call list, sets Monday priorities and sends a Friday scorecard.',
+    ['Chief of Staff', 'Market Report']],
+  ['New leads', 'Every inquiry is captured, cleaned up, sorted by your rules and ranked so you know who to call first.',
+    ['Lead Intake', 'Lead Router', 'Lead Scorer', 'Missed Call Reply']],
+  ['Follow-up', 'First replies go out in seconds, and past clients, quiet leads and open-house visitors all hear from you.',
+    ['First Reply', 'Campaign Builder', 'Reactivation', 'Open House Reply', 'Past Client Check-In']],
+  ['Listings and sellers', 'Everything from the listing appointment packet to the Friday seller update, with every number sourced.',
+    ['Listing Packet', 'Seller Update', 'Feedback Summary', 'Pricing Analyst', 'Neighborhood Brief', 'Listing Copy', 'Open House Planner']],
+  ['Buyers and deals', 'Matches for your buyers, offer comparisons, inspection notes, contract dates and a deal folder for every closing.',
+    ['Buyer Match', 'Offer Comparison', 'Inspection Notes', 'Deadline Tracker', 'Deal Folder', 'Transaction Digest', 'Scheduler']],
+  ['Content', 'A short weekly interview with you becomes a month of posts, captions and video scripts in your voice.',
+    ['Content Calendar', 'Social Posts']],
+  ['Safeguards', 'Nobody on your do-not-contact list ever hears from your team, and your CRM stays clean.',
+    ['Do Not Contact Guard', 'CRM Cleanup']],
+] as const;
+
 // When each job stopped needing a look, in an example rollout.
 const LEARN = [
   ['Contract deadlines', 2], ['Friday seller updates', 3], ['New lead replies', 3],
@@ -45,6 +63,7 @@ const FAQ = [
   ['Which CRM and email does it work with?', 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.'],
   ["What happens to my clients' information?", 'It stays in your own accounts and your own AI plan. We never sell it or use it for anyone else.'],
   ['What else will I pay for?', 'Your own AI plan, paid directly to the provider. Nothing else.'],
+  ['Can I add more specialists?', 'Yes. Seven more are available: local search and AI visibility, a CRM specialist, an expired-listings finder, an AI video version of you, a roleplay coach for listing appointments, a lead router for teams and an ad compliance check. Ask about them on your first call.'],
   ["What if we're a team of agents?", "Every agent on your team gets their own AI team, at a team price. Text or email us and we'll quote it."],
 ];
 
@@ -233,6 +252,26 @@ export const AgentsPage: React.FC = () => {
             <div className="ag-tot"><span>Tasks done for you</span><span>{total}</span></div>
             <p className="ag-tiny">Example week for one agent.</p>
           </aside>
+        </div>
+      </section>
+
+      {/* THE TEAM */}
+      <section className="ag-roster ag-pad">
+        <div className="ag-wrap">
+          <h2 className="ag-h2">Meet your team: <span className="ag-num">{DEPTS.reduce((n, d) => n + d[2].length, 0)}</span> specialists.</h2>
+          <p className="ag-lede">
+            Your Chief of Staff is the only one you talk to. Each of the other specialists has one job, and they all report to your
+            Chief of Staff, so you get one brief instead of a dozen apps.
+          </p>
+          <div className="ag-depts">
+            {DEPTS.map(([name, line, people]) => (
+              <div className="ag-dept ag-reveal" key={name}>
+                <h3>{name}</h3>
+                <p>{line}</p>
+                <ul>{people.map(x => <li key={x}>{x}</li>)}</ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -452,6 +491,16 @@ const CSS = `
 .ag-tot{display:flex;justify-content:space-between;font:900 28px "Big Shoulders Display";margin-top:12px;text-transform:uppercase}
 @media(min-width:900px){.ag-work-g{grid-template-columns:1.2fr .8fr;align-items:start}.ag-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+.ag-roster{padding-block:clamp(48px,7vw,104px)}
+.ag-num{font:900 1.25em/1 "Big Shoulders Display";color:var(--red)}
+.ag-depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:28px}
+.ag-dept{border:3px solid var(--ink);border-radius:20px;padding:20px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.ag-dept:nth-child(4n+1){background:#FFE2D9}.ag-dept:nth-child(4n+2){background:#DDE5FF}.ag-dept:nth-child(4n+3){background:#D6F2E4}.ag-dept:nth-child(4n){background:#FFF0C2}
+@media(min-width:1180px){.ag-depts{grid-template-columns:repeat(4,minmax(0,1fr))}.ag-dept:first-child{grid-column:span 2}}
+.ag-dept h3{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase}
+.ag-dept p{font-size:16px}
+.ag-dept ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto!important}
+.ag-dept li{background:var(--ink);color:var(--cream);border-radius:999px;padding:6px 12px;font:600 14px "DM Sans"}
 .ag-learn{padding-block:clamp(48px,7vw,104px)}
 .ag-learn-g{display:grid;gap:clamp(28px,4vw,56px)}
 .ag-saved{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
