@@ -2,20 +2,20 @@
 // Edit a number or a date, push, and the whole page updates.
 
 export const OFFER = {
-  // true = show the founding price, with the full price crossed out next to it.
+  // true = show the founding price, with the later price crossed out next to it.
   foundingActive: true,
 
-  // One package, one price. No per-listing or add-on fees.
-  join: { full: 1995, founding: 1500 },    // the four weeks of group onboarding
-  monthly: { full: 1495, founding: 995 },  // everything after week four
+  // Founding members: no setup fee, a lower monthly, locked while they stay. Later members pay both.
+  setup: { full: 1500, founding: 0 },
+  monthly: { full: 995, founding: 497 },
 
-  // When the monthly starts, in words. Shown under the price.
-  monthlyStarts: 'after your four weeks',
+  // The day the founding price ends, in words. Shown wherever the price is.
+  foundingEnds: 'December 31',
 
-  // Next cohort start, e.g. 'January 12, 2027'. Leave null until it's set.
-  nextCohort: null as string | null,
+  // GoHighLevel payment link for the founding monthly (built by ~/brain/assets/eighty5labs/agent-bots/ghl_team_checkout.py).
+  checkout: 'https://links.eighty5labs.com/payment-link/6b0e5b5b906a8b62055db536',
 
-  // GoHighLevel inbound webhook that receives seat requests.
+  // GoHighLevel inbound webhook: step one of the order form (name, mobile, email) lands here first.
   formWebhook: 'https://services.leadconnectorhq.com/hooks/n21oYUwglqe3bTsxL2RS/webhook-trigger/boO5kjiOSIPPQzQHz2aW',
 };
 
@@ -23,10 +23,7 @@ export const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export const price = () => {
   const f = OFFER.foundingActive;
-  const join = f ? OFFER.join.founding : OFFER.join.full;
+  const setup = f ? OFFER.setup.founding : OFFER.setup.full;
   const monthly = f ? OFFER.monthly.founding : OFFER.monthly.full;
-  return { join, monthly, yearly: monthly * 12, founding: f };
+  return { setup, monthly, founding: f };
 };
-
-export const cohortLine = () =>
-  OFFER.nextCohort ? `Next cohort starts ${OFFER.nextCohort}.` : 'Next cohort dates are coming soon.';

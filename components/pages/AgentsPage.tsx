@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { OFFER, money, price, cohortLine } from './agents/offer';
+import { OFFER, money, price } from './agents/offer';
 
 // Hero notifications: what the team finished while the agent was out. All example names.
 const PINGS = [
@@ -45,7 +45,7 @@ const FAQ = [
   ['Which CRM and email does it work with?', 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.'],
   ["What happens to my clients' information?", 'It stays in your own accounts and your own AI plan. We never sell it or use it for anyone else.'],
   ['What else will I pay for?', 'Your own AI plan, paid directly to the provider. Nothing else.'],
-  ["What if we're a team of agents?", "Each agent gets their own seat at a team price. We'll quote it when you ask about seats for your team."],
+  ["What if we're a team of agents?", "Every agent on your team gets their own AI team, at a team price. Text or email us and we'll quote it."],
 ];
 
 // GoHighLevel only saves a phone given as +<country><number>. US numbers typed as 10 digits get +1.
@@ -56,16 +56,20 @@ const e164 = (raw: string) => {
   return d ? `+${d}` : '';
 };
 
-const SeatForm: React.FC = () => {
+// Two steps, ClickFunnels-style: details first (they land in GoHighLevel, so anyone who stops at the card still
+// gets a follow-up and the team is texted), then the order summary and the secure GoHighLevel checkout, prefilled.
+const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
+  const p = price();
   const [f, setF] = useState({ first: '', last: '', phone: '', email: '' });
-  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [step, setStep] = useState<1 | 2>(1);
+  const [sending, setSending] = useState(false);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
 
-  const submit = async (e: React.FormEvent) => {
+  const next = async (e: React.FormEvent) => {
     e.preventDefault();
-    setState('sending');
+    setSending(true);
     try {
-      const r = await fetch(OFFER.formWebhook, {
+      await fetch(OFFER.formWebhook, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -75,33 +79,47 @@ const SeatForm: React.FC = () => {
           ...(new URLSearchParams(window.location.search).has('test') ? { test: 'yes' } : {}),
         }),
       });
-      if (!r.ok) throw new Error(String(r.status));
-      setState('sent');
-    } catch {
-      setState('error');
-    }
+    } catch { /* ponytail: never block a buyer on the lead capture; the checkout saves the contact too */ }
+    setSending(false);
+    setStep(2);
   };
 
-  if (state === 'sent') {
-    return <p className="ag-done" role="status">Thanks{f.first ? `, ${f.first}` : ''}. You're on the list, and we'll be in touch within one business day.</p>;
-  }
+  const pay = `${OFFER.checkout}?${new URLSearchParams({
+    firstName: f.first.trim(), lastName: f.last.trim(), email: f.email.trim(), phone: e164(f.phone),
+  })}`;
+
   return (
-    <form className="ag-form" onSubmit={submit}>
-      <div className="ag-row2">
-        <label>First name<input required autoComplete="given-name" value={f.first} onChange={set('first')} /></label>
-        <label>Last name<input required autoComplete="family-name" value={f.last} onChange={set('last')} /></label>
-      </div>
-      <div className="ag-row2">
-        <label>Mobile<input required type="tel" autoComplete="tel" inputMode="tel" value={f.phone} onChange={set('phone')} /></label>
-        <label>Email<input required type="email" autoComplete="email" value={f.email} onChange={set('email')} /></label>
-      </div>
-      <button className="ag-btn ag-btn-ink" type="submit" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Sending…' : 'Request my seat'}
-      </button>
-      <p className="ag-note" role={state === 'error' ? 'alert' : undefined}>
-        {state === 'error' ? "That didn't go through. Please try again in a moment." : "We'll be in touch within one business day."}
-      </p>
-    </form>
+    <div className="ag-order">
+      <ol className="ag-steps" aria-label="Order steps">
+        <li aria-current={step === 1 ? 'step' : undefined}><b>1</b> Your details</li>
+        <li aria-current={step === 2 ? 'step' : undefined}><b>2</b> Payment</li>
+      </ol>
+      {step === 1 ? (
+        <form className="ag-form" onSubmit={next}>
+          <div className="ag-row2">
+            <label>First name<input required autoComplete="given-name" value={f.first} onChange={set('first')} /></label>
+            <label>Last name<input required autoComplete="family-name" value={f.last} onChange={set('last')} /></label>
+          </div>
+          <label>Mobile<input required type="tel" autoComplete="tel" inputMode="tel" value={f.phone} onChange={set('phone')} /></label>
+          <label>Email<input required type="email" autoComplete="email" value={f.email} onChange={set('email')} /></label>
+          <button className="ag-btn ag-btn-ink ag-btn-wide" type="submit" disabled={sending}>
+            {sending ? 'One moment…' : 'Continue to payment'}
+          </button>
+        </form>
+      ) : (
+        <div className="ag-summary">
+          <p className="ag-sum-k">Your order</p>
+          <div className="ag-sum-row"><span>AI team, founding membership</span><span>{money(p.monthly)}/mo</span></div>
+          <div className="ag-sum-row"><span>Setup fee</span><span><s>{money(OFFER.setup.full)}</s> $0</span></div>
+          <div className="ag-sum-row"><span>Six founding bonuses</span><span><s>{money(bonusTotal)}</s> included</span></div>
+          <div className="ag-sum-row ag-sum-tot"><span>Due today</span><span>{money(p.monthly)}</span></div>
+          <p className="ag-note">Then {money(p.monthly)} a month, locked for as long as you stay.</p>
+          <a className="ag-btn ag-btn-ink ag-btn-wide" href={pay}>Pay {money(p.monthly)} and start my team</a>
+          <p className="ag-secure">🔒 Secure checkout. Your card statement will say RINSE IT OFF, the other company Bri co-owns.</p>
+          <button type="button" className="ag-back" onClick={() => setStep(1)}>Change my details</button>
+        </div>
+      )}
+    </div>
   );
 };
 
@@ -140,7 +158,7 @@ export const AgentsPage: React.FC = () => {
     ['The Listing Appointment Playbook', 'Answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." Your team adds the right answers to the notes it prepares for each listing appointment.', 197],
     ["What's working in content right now", "Every week our research finds the posts that are outperforming, inside and outside real estate, and works out why they work. It brings in new creators as trends change, so it never studies the same few people. Your team writes your posts from the latest findings, and you get them to read too.", 500],
     ['Founding price, locked', `You keep ${money(OFFER.monthly.founding)} a month for as long as you stay. Agents who join later pay ${money(OFFER.monthly.full)}.`, lockValue],
-    ['A seat for your assistant', 'Bring your assistant or a teammate to all four weeks, free, so the person who already helps you knows how the whole system runs.', OFFER.join.founding],
+    ['Bring your assistant, free', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full],
   ] as const;
   const bonusTotal = BONUS.reduce((a, b) => a + b[2], 0);
 
@@ -152,7 +170,7 @@ export const AgentsPage: React.FC = () => {
 
       <header className="ag-top ag-pad">
         <a className="ag-mark" href="/">eighty5labs</a>
-        <a className="ag-top-cta" href="#seat">Request a seat</a>
+        <a className="ag-top-cta" href="#join">Get your team</a>
       </header>
 
       {/* HERO */}
@@ -164,9 +182,9 @@ export const AgentsPage: React.FC = () => {
               They'd hear from you every month if you had a spare afternoon. You don't. So we built you a team that
               keeps working while you're at a showing, at dinner or asleep.
             </p>
-            <a className="ag-btn ag-btn-sun" href="#seat">Request a seat</a>
+            <a className="ag-btn ag-btn-sun" href="#join">Get your team</a>
             <p className="ag-price-line">
-              Founding cohort: {money(p.join)} to join, then {money(p.monthly)} a month.
+              Founding members: {money(p.monthly)} a month, no setup fee. The price goes up after {OFFER.foundingEnds}.
             </p>
             <p className="ag-faces">
               <img src="/agents/bri.jpg" alt="Bri Lindley" width={36} height={36} />
@@ -273,7 +291,7 @@ export const AgentsPage: React.FC = () => {
           </ol>
           <div className="ag-stack">
             <p>The six bonuses together are worth <s>{money(bonusTotal)}</s></p>
-            <p className="ag-stack-big">Included when you join the founding cohort.</p>
+            <p className="ag-stack-big">Included for founding members.</p>
           </div>
         </div>
       </section>
@@ -309,21 +327,28 @@ export const AgentsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* PRICE + FORM */}
-      <section className="ag-seat ag-pad" id="seat">
+      {/* PRICE + ORDER */}
+      <section className="ag-seat ag-pad" id="join">
         <div className="ag-wrap ag-seat-g">
           <div className="ag-pricecard">
-            <h2 className="ag-h2 ag-shout">The founding cohort</h2>
-            <p className="ag-big">{money(p.join)}<small> to join</small></p>
-            {p.founding && <p className="ag-was">Agents who join later pay <s>{money(OFFER.join.full)}</s></p>}
-            <p className="ag-big ag-big-2">{money(p.monthly)}<small> a month {OFFER.monthlyStarts}</small></p>
-            {p.founding && <p className="ag-was">Agents who join later pay <s>{money(OFFER.monthly.full)} a month</s></p>}
-            <p className="ag-incl">Includes the four live calls, your whole team, all six bonuses worth {money(bonusTotal)}, two live calls a month and every new job we build. Your only other cost is your own AI subscription, which you pay for directly and own.</p>
+            <h2 className="ag-h2 ag-shout">Founding membership</h2>
+            <p className="ag-big">{money(p.monthly)}<small> a month</small></p>
+            {p.founding && <p className="ag-was">After {OFFER.foundingEnds}: <s>{money(OFFER.monthly.full)} a month</s></p>}
+            <p className="ag-big ag-big-2">$0<small> setup fee</small></p>
+            {p.founding && <p className="ag-was">After {OFFER.foundingEnds}: <s>{money(OFFER.setup.full)}</s></p>}
+            <ul className="ag-incl-list">
+              <li>Your whole AI team, working every week in your voice</li>
+              <li>Four live calls with Bri and David to plug it in and learn it</li>
+              <li>Six founding bonuses worth {money(bonusTotal)}</li>
+              <li>Two live group calls a month and every new tool we build</li>
+              <li>Your founding price, locked for as long as you stay</li>
+            </ul>
+            <p className="ag-note">Your only other cost is your own AI subscription, which you pay for directly and own.</p>
           </div>
           <div>
-            <h2 className="ag-h2">Request a seat</h2>
-            <p className="ag-lede">{cohortLine()} Tell us who you are and we'll send you the details.</p>
-            <SeatForm />
+            <h2 className="ag-h2">Get your team</h2>
+            <p className="ag-lede">Founding pricing ends {OFFER.foundingEnds}. Two quick steps and you're in.</p>
+            <OrderForm bonusTotal={bonusTotal} />
           </div>
         </div>
       </section>
@@ -344,6 +369,32 @@ export const AgentsPage: React.FC = () => {
     </div>
   );
 };
+
+// Where the GoHighLevel checkout sends a buyer after they pay (payment link redirect).
+export const AgentsWelcomePage: React.FC = () => (
+  <div className="ag">
+    <link rel="stylesheet" precedence="default"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" />
+    <style>{CSS}</style>
+    <header className="ag-top ag-pad"><a className="ag-mark" href="/">eighty5labs</a></header>
+    <section className="ag-hero ag-pad ag-welcome">
+      <div className="ag-wrap">
+        <h1 className="ag-h1">You're in. Welcome to your team.</h1>
+        <p className="ag-lede">Your payment went through, and a receipt is on its way to your email. Here's what happens next.</p>
+        <ol className="ag-next">
+          <li><b>Within one business day,</b> Bri or David will text you to set the time for your first live call.</li>
+          <li><b>On that first call,</b> we plug your team into your email, calendar and CRM, and you'll see it write to your past clients.</li>
+          <li><b>Over the next three weeks,</b> we add your leads, listings and closings, one call at a time, and every call is recorded.</li>
+        </ol>
+        <p className="ag-faces">
+          <img src="/agents/bri.jpg" alt="Bri Lindley" width={36} height={36} />
+          <img src="/agents/david.jpg" alt="David Chandler" width={36} height={36} />
+          <span>We're glad you're here. Bri and David</span>
+        </p>
+      </div>
+    </section>
+  </div>
+);
 
 export default AgentsPage;
 
@@ -455,7 +506,6 @@ const CSS = `
 .ag-big small{font:600 18px "DM Sans"}
 .ag-big-2{font-size:clamp(36px,4.4vw,56px)}
 .ag-was{font-size:15px;color:#555;margin-top:4px!important}
-.ag-incl{margin-top:18px!important;font-size:16px}
 @media(min-width:900px){.ag-seat-g{grid-template-columns:1fr 1fr;align-items:start}}
 .ag-form{margin-top:22px;display:grid;gap:12px}
 .ag-row2{display:grid;gap:12px}
@@ -466,6 +516,25 @@ const CSS = `
 .ag-note{font-size:14px}
 .ag-done{margin-top:22px!important;font-size:20px;font-weight:600;background:var(--cream);border:2px solid var(--ink);border-radius:16px;padding:18px}
 
+.ag-order{background:var(--cream);border:3px solid var(--ink);border-radius:24px;padding:20px;margin-top:22px;box-shadow:8px 8px 0 var(--ink)}
+.ag-steps{list-style:none;padding:0;display:flex;gap:8px;margin:0 0 6px}
+.ag-steps li{flex:1;font:600 14px "DM Sans";padding:10px 12px;border-radius:12px;background:#f1e6dc;color:#6b5a55;display:flex;align-items:center;gap:8px}
+.ag-steps li b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#d8c8bd;color:var(--ink);font-size:12px}
+.ag-steps li[aria-current]{background:var(--ink);color:var(--sun)}
+.ag-steps li[aria-current] b{background:var(--sun)}
+.ag-btn-wide{width:100%;text-align:center;justify-self:stretch!important}
+.ag-summary{display:grid;gap:10px;margin-top:14px}
+.ag-sum-k{font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.04em;color:#6b5a55}
+.ag-sum-row{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px dashed #c9b9ae;font-size:16px}
+.ag-sum-row span:last-child{white-space:nowrap;font-weight:700}
+.ag-sum-row s{font-weight:400;color:#8a7a74;margin-right:6px}
+.ag-sum-tot{font:900 26px "Big Shoulders Display";text-transform:uppercase;border-bottom:0}
+.ag-secure{font-size:13px;color:#555}
+.ag-back{background:none;border:0;padding:0;font:600 14px "DM Sans";color:var(--ink);text-decoration:underline;cursor:pointer;justify-self:start}
+.ag-incl-list{margin-top:18px!important;padding-left:0;list-style:none;display:grid;gap:8px;font-size:16px}
+.ag-incl-list li::before{content:"✓ ";font-weight:700;color:var(--grn)}
+.ag-welcome{min-height:80svh;padding-block:clamp(40px,8vw,120px)}
+.ag-next{margin-top:28px!important;padding-left:1.2em;display:grid;gap:14px;max-width:38em;font-size:clamp(18px,1.6vw,21px)}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}

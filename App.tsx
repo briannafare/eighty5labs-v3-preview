@@ -29,6 +29,7 @@ const BlogPostPage   = lazy(() => import('./components/pages/BlogPostPage'));
 const GlossaryPage   = lazy(() => import('./components/pages/GlossaryPage'));
 const WorkPage       = lazy(() => import('./components/pages/WorkPage').then(m => ({ default: m.WorkPage })));
 const AgentsPage     = lazy(() => import('./components/pages/AgentsPage').then(m => ({ default: m.AgentsPage })));
+const AgentsWelcome  = lazy(() => import('./components/pages/AgentsPage').then(m => ({ default: m.AgentsWelcomePage })));
 
 const PageLoader: React.FC = () => (
   <div style={{
@@ -54,10 +55,10 @@ const BlogPostRoute: React.FC = () => {
   return postByPath(pathname) ? <BlogPostPage /> : <NotFoundPage />;
 };
 
-const NO_FOOTER_ROUTES = ['/optin', '/agents'];
-const FULL_BLEED_ROUTES = ['/', '/optin', '/agents'];
+const NO_FOOTER_ROUTES = ['/optin', '/agents', '/agents/welcome'];
+const FULL_BLEED_ROUTES = ['/', '/optin', '/agents', '/agents/welcome'];
 // Pages with their own header (the /agents sales page leads the next look)
-const NO_NAV_ROUTES = ['/agents'];
+const NO_NAV_ROUTES = ['/agents', '/agents/welcome'];
 
 // Scroll to top on route change
 const ScrollToTop: React.FC = () => {
@@ -103,6 +104,7 @@ const App: React.FC = () => {
             <Route path="/glossary" element={<GlossaryPage />} />
             <Route path="/work" element={<WorkPage />} />
             <Route path="/agents" element={<AgentsPage />} />
+            <Route path="/agents/welcome" element={<AgentsWelcome />} />
             <Route path="/audit" element={<AuditPage />} />
             <Route path="/optin" element={<OptInPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
