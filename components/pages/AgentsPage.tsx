@@ -29,7 +29,7 @@ const DEPTS = [
     ['Chief of Staff', 'Market Report']],
   ['New leads', 'Every inquiry is captured, cleaned up, sorted by your rules and ranked so you know who to call first.',
     ['Lead Intake', 'Lead Router', 'Lead Scorer', 'Missed Call Reply']],
-  ['Follow-up', 'First replies go out in seconds, and past clients, quiet leads and open-house visitors all hear from you.',
+  ['Follow-up', 'First replies go out in seconds, and past clients, leads who stopped replying and open-house visitors all hear from you.',
     ['First Reply', 'Campaign Builder', 'Reactivation', 'Open House Reply', 'Past Client Check-In']],
   ['Listings and sellers', 'Everything from the listing appointment packet to the Friday seller update, with every number sourced.',
     ['Listing Packet', 'Seller Update', 'Feedback Summary', 'Pricing Analyst', 'Neighborhood Brief', 'Listing Copy', 'Open House Planner']],
@@ -298,14 +298,14 @@ export const AgentsPage: React.FC = () => {
             <h2 className="ag-h2">Every edit you make teaches your team. Soon you stop checking its work.</h2>
             <p className="ag-lede">
               At first you look over what it writes. It remembers every change you make, from a word you never use to a
-              client who needs a little space this year. You check less each week, and one by one the jobs run on their own.
+              client who needs a little space this year. You check less each week. When a job is ready, you can let it run on its own if you want to. That's always your call.
             </p>
             <ul className="ag-saved" aria-label="Things it remembered">
               {SAVED.map(s => <li key={s}>{s}</li>)}
             </ul>
           </div>
           <div className="ag-meter ag-reveal" aria-label="Example: the week each job started running on its own">
-            <div className="ag-meter-head"><span>Job</span><span>Weeks until it runs on its own</span></div>
+            <div className="ag-meter-head"><span>Job</span><span>Week you let it run on its own</span></div>
             {LEARN.map(([job, wk], i) => (
               <div className="ag-mrow" key={job}>
                 <span>{job}</span>
@@ -314,7 +314,7 @@ export const AgentsPage: React.FC = () => {
                 </span>
               </div>
             ))}
-            <p className="ag-tiny">This is an example. Yellow shows the weeks you still look things over. Green shows when the job runs on its own.</p>
+            <p className="ag-tiny">This is an example. Yellow shows the weeks you still look things over. Green shows when you chose to let the job run on its own.</p>
           </div>
         </div>
       </section>
