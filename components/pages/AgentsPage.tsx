@@ -57,7 +57,7 @@ const WEEKS = [
 
 const FAQ = [
   ['Will it sound like me?', "Yes. It learns from emails you've already sent and from every change you make, and every message goes through our check for AI-sounding writing first."],
-  ['Will it send things without asking me?', 'Not at first. Each job starts by showing you its work. As it learns your edits you check less, and you decide when a job runs on its own.'],
+  ['Will it send things without asking me?', "Only if you want it to. Every job starts by showing you its work for your okay. As it learns your edits you'll check less, and if a job ever earns your trust, you can let it run on its own. If you'd rather approve everything forever, that works too."],
   ['Are these real people?', "No. It's AI we've built for real estate agents and set up for your business. Our own agents watch over it in the background, fix anything that breaks and add new tools as we build them."],
   ['Do I need to be technical?', "No. It's already built. On the calls we plug it in with you and show you how to use it. If you can sign in to your CRM and your email, you're set."],
   ['Which CRM and email does it work with?', 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.'],
