@@ -1,87 +1,52 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Icon, MOCKS, JOB_ICONS, YearChart, Feed, OrgChart, VCSS } from './agents/Visuals';
 import { OFFER, money, price, cohortLine } from './agents/offer';
 
-// /agents — the sales page for real estate agents.
-// Self-contained: its own type, colour and layout (no site nav/footer), so it can
-// lead the next version of the eighty5labs look. Prices and dates: ./agents/offer.ts
-
-// Hero board: the team at work, by role. Example numbers, labelled on the card.
-// A row with `move` is the agent's turn (second colour, no bar).
-type Row = { label: string; done?: number; of?: number; note?: string; move?: boolean };
-const TEAM: { role: string; rows: Row[] }[] = [
-  { role: 'Client care', rows: [
-    { label: 'Past clients contacted this quarter', done: 212, of: 214, note: '2 held: you said skip them until after the holidays' },
-    { label: '14 past clients wrote back', move: true },
-  ] },
-  { role: 'Follow-up', rows: [
-    { label: 'New leads answered', done: 17, of: 17 },
-    { label: 'Open-house visitors followed up', done: 29, of: 31, note: '2 asked not to be contacted' },
-    { label: 'Maria asked about selling in spring', move: true },
-  ] },
-  { role: 'Marketing', rows: [
-    { label: 'Seller reports sent Friday', done: 6, of: 6 },
-    { label: 'Review and referral asks after closing', done: 3, of: 3 },
-  ] },
-  { role: 'Coordinator', rows: [
-    { label: 'Listing appointments prepped', done: 4, of: 4 },
-    { label: 'Contract deadlines caught', done: 41, of: 41 },
-  ] },
+// Hero notifications: what the team finished while the agent was out. All example names.
+const PINGS = [
+  ['✉', 'Seller update sent', 'Friday report · 2231 NE Knott St'],
+  ['↩', 'Dana replied: "Thinking spring."', 'Past client since 2019 · your move'],
+  ['⚡', 'New lead answered in 8 seconds', 'Website inquiry · Maple Ave'],
+  ['★', '5-star review from the Parks', 'Closed two weeks ago'],
+  ['⏰', 'Inspection ends Thursday', 'Buyer and title reminded'],
 ];
 
-const SKIPPED = [
-  'You call every past client with a real reason to call.',
-  'You send every seller a report on Friday, even in a week with no showings.',
-  'You follow up with every open-house visitor before Monday.',
-  'You ask every happy client for a review while the keys are still new.',
-  'You walk into every listing appointment knowing the street better than the seller does.',
-];
-
+// The work the team takes off the agent's plate. Counts are an example week for one agent.
 const JOBS = [
-  { t: 'Every past client', b: "Your whole book hears from you several times a year, each time with a real reason: the anniversary of their closing, a sale on their street, a new listing that might suit a friend of theirs. Your client gets a note from you that wasn't sent to four hundred people." },
-  { t: 'Every seller', b: "Each Friday, every active listing gets a report on its showings, what buyers said, what sold nearby and what happens next week. Your sellers never have to wonder what you're doing." },
-  { t: 'Every listing', b: 'MLS remarks written to your character limit, flyer copy, social posts, an email to your list, a shot list for the photographer and a prep sheet for the sellers. When the status changes, the price-change post or the sold post is ready.' },
-  { t: 'Every lead and visitor', b: 'New inquiries get a reply in your voice the same day, ranked so you know who to call first. Every open-house sign-in gets a follow-up that evening.' },
-  { t: 'Every closing', b: 'A review request and a referral ask, timed for the week your client is happiest. Then they move into your past-client care, so the relationship keeps going after the closing table.' },
-  { t: 'Every appointment', b: 'Before a listing appointment, you get the comps you picked written up in plain English, along with the questions the seller is likely to ask and how you might answer them. Before a day of showings, you get notes on every home and how it fits your buyer.' },
-  { t: 'Every deadline', b: 'Each date in each contract goes on your calendar, and reminders go to the lender, title and your client before anything is due. This is the part a transaction coordinator charges per file for.' },
-];
+  ['Past-client check-ins', 'A note from you with a real reason to write: their closing anniversary, a sale on their street, a home a friend of theirs might like.', 18, 'past clients'],
+  ['Friday seller updates', 'Showings, what buyers said, what sold nearby and what happens next week, sent to every seller every Friday.', 6, 'sellers'],
+  ['New lead replies', 'Every inquiry answered in your voice within seconds, day or night, and ranked so you know who to call first.', 17, 'leads'],
+  ['Open-house follow-up', 'Every visitor who signed in gets a note that evening, before another agent calls them.', 31, 'visitors'],
+  ['Listing launch', 'MLS remarks, flyer copy, social posts, an email to your list and a shot list for the photographer.', 4, 'listings'],
+  ['Reviews and referrals', 'A review request and a referral ask, timed for the week your client is happiest.', 3, 'closings'],
+  ['Listing appointment prep', 'Your comps written up in plain English, plus the questions the seller will likely ask and how to answer them.', 4, 'appointments'],
+  ['Showing-day notes', 'Notes on every home on the tour and how each one fits your buyer.', 12, 'homes'],
+  ['Contract deadlines', 'Every date on your calendar, with the lender, title and your client reminded before anything is due.', 41, 'dates'],
+] as const;
 
-const LADDER = [
-  { job: 'Contract deadlines', on: true },
-  { job: 'Seller reports', on: true },
-  { job: 'Lead and open-house follow-up', on: false },
-  { job: 'Review and referral asks', on: false },
-  { job: 'Notes to past clients', on: false },
-];
+// When each job stopped needing a look, in an example rollout.
+const LEARN = [
+  ['Contract deadlines', 2], ['Friday seller updates', 3], ['New lead replies', 3],
+  ['Open-house follow-up', 4], ['Reviews and referrals', 5], ['Past-client check-ins', 7],
+] as const;
+const SAVED = ['Says "showing," never "tour"', 'The Lees: nothing until after the holidays', 'Dana prefers a text to an email', 'Never mention price drops by text'];
 
 const WEEKS = [
-  { k: 'Before week one', t: 'Intake', b: 'A short intake about your CRM, your email and calendar, your AI plan and how you like to work.' },
-  { k: 'Week one', t: 'Your book', b: 'Connect your accounts, teach it your voice and build your past-client book. You approve your first past-client notes before the session ends.' },
-  { k: 'Week two', t: 'Leads', b: 'Lead replies, who to call first, missed-call texts and buyer notes.' },
-  { k: 'Week three', t: 'Listings', b: 'Launch materials, Friday seller reports, price-change posts and listing appointment prep.' },
-  { k: 'Week four', t: 'Closings and content', b: 'Contract dates, open-house follow-up, review and referral asks, and your market content. You finish with your first Friday report.' },
+  ['Week one', 'Your past clients', 'Connect your email, calendar and CRM. We build your voice and your past-client list, and the first notes go out.'],
+  ['Week two', 'Leads', 'Instant replies to new inquiries, who to call first, and open-house follow-up.'],
+  ['Week three', 'Listings', 'Launch materials, Friday seller updates and listing appointment prep.'],
+  ['Week four', 'Closings', 'Contract dates, review and referral asks, and your first Friday report on everything the team did.'],
 ];
 
 const FAQ = [
-  { q: 'Will it send things without asking me?', a: 'Not until you let it. Every job starts by asking, you decide when a job runs on its own, and you can take that back at any time.' },
-  { q: 'Will it sound like me?', a: "It learns from emails you've already sent and from every edit you make. Anything that goes to a client goes out under your name." },
-  { q: 'Are these real people?', a: "No. It's software we build around your business and set up with you. We watch over it, fix what breaks and improve it every week." },
-  { q: 'Do I need to be technical?', a: 'No. If you can sign in to your CRM and your email, you can do this. We go through it together, step by step.' },
-  { q: 'Which CRM and email does it work with?', a: 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.' },
-  { q: "What happens to my clients' information?", a: 'It stays in your own accounts and your own AI plan. We never sell it or use it for anyone else.' },
-  { q: "I already use AI tools, or I've built my own bots.", a: "Bring what you have. We'll look at it together in week one and fit it in." },
-  { q: 'What else will I pay for?', a: 'Your AI plan, paid directly to the provider. Nothing else.' },
-  { q: "We're a team.", a: "Each agent on the team gets their own seat at a team price, which we'll quote when you request seats." },
+  ['Will it sound like me?', "Yes. It learns from emails you've already sent and from every change you make, and every message goes through our check for AI-sounding writing first."],
+  ['Will it send things without asking me?', 'Not at first. Each job starts by showing you its work. As it learns your edits you check less, and you decide when a job runs on its own.'],
+  ['Are these real people?', "No. It's AI we build around your business and set up with you. We watch over it, fix what breaks and improve it every month."],
+  ['Do I need to be technical?', 'No. If you can sign in to your CRM and your email, you can do this. We go through it together, step by step.'],
+  ['Which CRM and email does it work with?', 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.'],
+  ["What happens to my clients' information?", 'It stays in your own accounts and your own AI plan. We never sell it or use it for anyone else.'],
+  ['What else will I pay for?', 'Your own AI plan, paid directly to the provider. Nothing else.'],
+  ["We're a team.", "Each agent gets their own seat at a team price, which we'll quote when you request seats."],
 ];
-
-const Flap: React.FC<{ text: string; delay: number }> = ({ text, delay }) => (
-  <span className="ag-flap" aria-hidden="true">
-    {text.split('').map((c, i) => (
-      <span key={i} className="ag-flap-c" style={{ animationDelay: `${delay + i * 55}ms` }}>{c}</span>
-    ))}
-  </span>
-);
 
 // GoHighLevel only saves a phone given as +<country><number>. US numbers typed as 10 digits get +1.
 const e164 = (raw: string) => {
@@ -118,25 +83,24 @@ const SeatForm: React.FC = () => {
   };
 
   if (state === 'sent') {
-    return <p className="ag-form-done" role="status">Thanks{f.first ? `, ${f.first}` : ''}. You're on the list, and we'll be in touch within one business day.</p>;
+    return <p className="ag-done" role="status">Thanks{f.first ? `, ${f.first}` : ''}. You're on the list, and we'll be in touch within one business day.</p>;
   }
-
   return (
     <form className="ag-form" onSubmit={submit}>
-      <div className="ag-form-row">
+      <div className="ag-row2">
         <label>First name<input required autoComplete="given-name" value={f.first} onChange={set('first')} /></label>
         <label>Last name<input required autoComplete="family-name" value={f.last} onChange={set('last')} /></label>
       </div>
-      <div className="ag-form-row">
+      <div className="ag-row2">
         <label>Mobile<input required type="tel" autoComplete="tel" inputMode="tel" value={f.phone} onChange={set('phone')} /></label>
         <label>Email<input required type="email" autoComplete="email" value={f.email} onChange={set('email')} /></label>
       </div>
-      <button className="ag-btn ag-btn-signal" type="submit" disabled={state === 'sending'}>
+      <button className="ag-btn ag-btn-ink" type="submit" disabled={state === 'sending'}>
         {state === 'sending' ? 'Sending…' : 'Request my seat'}
       </button>
-      {state === 'error'
-        ? <p className="ag-form-note" role="alert">That didn't go through. Please try again in a moment.</p>
-        : <p className="ag-form-note">We'll be in touch within one business day.</p>}
+      <p className="ag-note" role={state === 'error' ? 'alert' : undefined}>
+        {state === 'error' ? "That didn't go through. Please try again in a moment." : "We'll be in touch within one business day."}
+      </p>
     </form>
   );
 };
@@ -144,7 +108,15 @@ const SeatForm: React.FC = () => {
 export const AgentsPage: React.FC = () => {
   const p = price();
   const root = useRef<HTMLDivElement>(null);
-  // Sections fade in as they scroll into view. Without JS (or with reduced motion) everything just shows.
+  const [pings, setPings] = useState(1);
+  const [sel, setSel] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setPings(n => n + 1), 2600);
+    return () => clearInterval(t);
+  }, []);
+
+  // Sections animate as they scroll into view. Without JS everything just shows.
   useEffect(() => {
     const el = root.current;
     if (!el || !('IntersectionObserver' in window)) return;
@@ -155,251 +127,180 @@ export const AgentsPage: React.FC = () => {
     el.querySelectorAll('.ag-reveal').forEach(n => io.observe(n));
     return () => io.disconnect();
   }, []);
-  const full = { join: OFFER.join.full, monthly: OFFER.monthly.full };
+
+  const shown = Array.from({ length: Math.min(pings, 3) }, (_, i) => {
+    const n = pings - Math.min(pings, 3) + i;
+    return { n, p: PINGS[n % PINGS.length] };
+  });
+  const total = JOBS.reduce((a, j) => a + j[2], 0);
+  const lockValue = (OFFER.monthly.full - OFFER.monthly.founding) * 12;
+  const BONUS = [
+    ['Sounds like you, not a robot', 'We study how you write, pick the three to five voices from our library of 457 writers, speakers and brands that suit you, and blend them into your own. Every message is also checked against the patterns that make writing sound machine-made before anyone sees it.', 1500],
+    ['It never makes things up', "Your team never invents a price, a number or a date. Every market figure comes with its source, and anything about a home's value or a loan comes to you instead of being guessed.", 500],
+    ['The Listing Appointment Playbook', 'Answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." Your team adds the right ones to every appointment prep.', 197],
+    ["What's working in real estate content", 'Our study of 100 top real estate creators and brands, plus 44 accounts outside real estate and our library of proven opening lines. Your team writes your listing posts from it, and you get the readable version.', 500],
+    ['Founding price, locked', `You keep ${money(OFFER.monthly.founding)} a month for as long as you stay. Agents who join later pay ${money(OFFER.monthly.full)}.`, lockValue],
+    ['A seat for your assistant', 'Bring your assistant or a teammate to all four weeks, free, so the person who already helps you knows how it all runs.', OFFER.join.founding],
+  ] as const;
+  const bonusTotal = BONUS.reduce((a, b) => a + b[2], 0);
 
   return (
     <div className="ag" ref={root}>
       <link rel="stylesheet" precedence="default"
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
-      <style>{CSS + VCSS}</style>
+        href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=JetBrains+Mono:wght@500&display=swap" />
+      <style>{CSS}</style>
 
-      <header className="ag-top">
+      <header className="ag-top ag-pad">
         <a className="ag-mark" href="/">eighty5labs</a>
         <a className="ag-top-cta" href="#seat">Request a seat</a>
       </header>
 
       {/* HERO */}
-      <section className="ag-hero">
-        <div className="ag-wrap ag-hero-grid">
+      <section className="ag-hero ag-pad">
+        <div className="ag-wrap ag-hero-g">
           <div>
-            <p className="ag-eyebrow">For real estate agents and small teams</p>
-            <h1 className="ag-h1">The team you'd hire to grow.</h1>
+            <h1 className="ag-h1">Your past clients miss you. Probably.</h1>
             <p className="ag-lede">
-              Every past client, seller, lead and closing gets worked every week, in your voice. It's AI that eighty5labs
-              sets up with you and watches over, and nothing goes out until you approve it.
+              They'd hear from you every month if you had a spare afternoon. You don't. So we built you a team that
+              keeps working while you're at a showing, at dinner or asleep.
             </p>
-            <div className="ag-cta-row">
-              <a className="ag-btn ag-btn-ink" href="#seat">Request a seat in the next cohort</a>
-              <a className="ag-btn ag-btn-ghost" href="#work">See the team and the price</a>
-            </div>
-            <p className="ag-hero-trust">
-              <img src="/agents/bri.jpg" alt="Bri Lindley" width={34} height={34} />
-              <img src="/agents/david.jpg" alt="David Chandler" width={34} height={34} />
-              <span>Bri and David run every cohort, live.</span>
+            <a className="ag-btn ag-btn-sun" href="#seat">Request a seat</a>
+            <p className="ag-price-line">
+              Founding cohort: {money(p.join)} to join, then {money(p.monthly)} a month.
             </p>
-            <p className="ag-small">{cohortLine()} Four weeks, online, with a small group of agents.</p>
+            <p className="ag-faces">
+              <img src="/agents/bri.jpg" alt="Bri Lindley" width={36} height={36} />
+              <img src="/agents/david.jpg" alt="David Chandler" width={36} height={36} />
+              <span>Bri and David run every session, live.</span>
+            </p>
           </div>
-
-          <figure className="ag-board" aria-label="Example: your team's week, by role">
-            <div className="ag-board-head">
-              <span>Your team this week · AI, run by eighty5labs</span><span className="ag-board-tag">Example</span>
+          <figure className="ag-photo">
+            <img src="/agents/dinner.jpg" alt="An agent laughing at dinner with friends" width={1200} height={900} />
+            <span className="ag-count">Done while you've been here: {pings}</span>
+            <div className="ag-pings" aria-live="polite">
+              {shown.map(({ n, p: [i, t, s] }) => (
+                <div className="ag-ping" key={n}><b aria-hidden="true">{i}</b><span>{t}<small>{s}</small></span></div>
+              ))}
             </div>
-            {TEAM.map((t, ti) => (
-              <div key={t.role} className="ag-role">
-                <p className="ag-role-name">{t.role}</p>
-                <ul>
-                  {t.rows.map((r, ri) => {
-                    const i = ti * 3 + ri;
-                    return r.move ? (
-                      <li key={r.label} className="ag-board-row is-move">
-                        <span className="ag-board-label">{r.label}</span>
-                        <span className="ag-move">Your move</span>
-                      </li>
-                    ) : (
-                      <li key={r.label} className="ag-board-row">
-                        <span className="ag-board-label">{r.label}{r.note && <small>{r.note}</small>}</span>
-                        <span className="ag-board-count">
-                          <Flap text={`${r.done}/${r.of}`} delay={300 + i * 120} />
-                          <span className="ag-sr">{r.done} of {r.of}</span>
-                        </span>
-                        <span className="ag-bar"><span style={{ width: `${((r.done ?? 0) / (r.of ?? 1)) * 100}%`, animationDelay: `${400 + i * 120}ms` }} /></span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
-            <figcaption>Example numbers. It works the same way for a book of 40 past clients or 400.</figcaption>
           </figure>
         </div>
+        <p className="ag-wrap ag-tiny">Example activity.</p>
       </section>
 
-      {/* THE GAP */}
-      <section className="ag-sec">
-        <div className="ag-wrap ag-narrow">
-          <h2 className="ag-h2">You already know what a great business does.</h2>
-          <ol className="ag-skip">
-            {SKIPPED.map(s => <li key={s}>{s}</li>)}
-          </ol>
-          <div className="ag-reveal"><YearChart /></div>
-          <p className="ag-body">
-            Nobody does all of that alone. The agents who manage it have a team: someone on marketing, someone on client care,
-            someone on follow-up and a coordinator on every file. Most agents put off hiring that team for years, and in the
-            meantime the work just doesn't happen.
-          </p>
-          <p className="ag-punch">This is that team, without the hiring.</p>
+      {/* THE WORK */}
+      <section className="ag-work ag-pad" id="work">
+        <div className="ag-wrap ag-work-g">
+          <div>
+            <h2 className="ag-h2 ag-shout">Top teams have people for all of this. Now you do too.</h2>
+            <p className="ag-lede">
+              Most agents can't get to all of it. Between showings, offers and closings, there aren't enough hours in the
+              week. Your team does this work every week, in your voice. Tap any job to see what gets done.
+            </p>
+            <div className="ag-tiles">
+              {JOBS.map((j, i) => (
+                <button key={j[0]} type="button" className="ag-tile" aria-pressed={i === sel} onClick={() => setSel(i)}>{j[0]}</button>
+              ))}
+            </div>
+          </div>
+          <aside className="ag-receipt">
+            <h3>Off your plate this week</h3>
+            <ul>
+              {JOBS.map((j, i) => (
+                <li key={j[0]} className={i === sel ? 'on' : ''}>
+                  <span>{j[0]}{i === sel && <small>{j[1]}</small>}</span>
+                  <span className="n">{j[2]}<i>{j[3]}</i></span>
+                </li>
+              ))}
+            </ul>
+            <div className="ag-tot"><span>Done for you</span><span>{total}</span></div>
+            <p className="ag-tiny">Example week for one agent.</p>
+          </aside>
         </div>
       </section>
 
-      {/* WHAT GETS DONE */}
-      <section className="ag-sec ag-sec-alt" id="work">
-        <div className="ag-wrap">
-          <h2 className="ag-h2">What gets done, every week.</h2>
-          <p className="ag-body ag-intro">
-            Seven jobs, each one something you would otherwise hire for. All of it goes out as you, so your clients see an
-            agent who is on top of everything.
-          </p>
-          <div className="ag-jobs">
-            {JOBS.map((j, i) => (
-              <article key={j.t} className={`ag-job ag-reveal ${i === 0 ? 'is-lead' : i === JOBS.length - 1 ? 'is-wide' : ''}`}>
-                {React.createElement(MOCKS[i])}
-                <span className="ag-job-ico"><Icon name={JOB_ICONS[i]} size={20} /></span>
-                <h3>{j.t}</h3>
-                <p>{j.b}</p>
-              </article>
+      {/* IT LEARNS */}
+      <section className="ag-learn ag-pad">
+        <div className="ag-wrap ag-learn-g">
+          <div>
+            <h2 className="ag-h2">Every edit teaches it. Soon you stop checking.</h2>
+            <p className="ag-lede">
+              At first you look over what it writes. It remembers every change you make, from a word you never use to a
+              client who needs a little space this year. You check less each week, and one by one the jobs run on their own.
+            </p>
+            <ul className="ag-saved" aria-label="Things it remembered">
+              {SAVED.map(s => <li key={s}>{s}</li>)}
+            </ul>
+          </div>
+          <div className="ag-meter ag-reveal" aria-label="Example: the week each job started running on its own">
+            <div className="ag-meter-head"><span>Job</span><span>Weeks 1 to 8</span></div>
+            {LEARN.map(([job, wk], i) => (
+              <div className="ag-mrow" key={job}>
+                <span>{job}</span>
+                <span className="ag-bar">
+                  <i style={{ width: `${(wk / 8) * 100}%`, transitionDelay: `${i * 120}ms` }}>{wk} weeks</i>
+                </span>
+              </div>
             ))}
+            <p className="ag-tiny">Example. Yellow is the weeks you still look things over. Green is when the job runs on its own.</p>
           </div>
         </div>
       </section>
 
-      {/* WHILE YOU'RE WITH CLIENTS */}
-      <section className="ag-photo">
-        <img src="/agents/house-irvington.jpg" alt="A craftsman house in Portland's Irvington neighborhood" loading="lazy" />
-        <div className="ag-wrap ag-reveal">
-          <div>
-            <p className="ag-eyebrow" style={{ color: 'var(--signal)' }}>Saturday, 2:14 pm</p>
-            <h2>You're opening a door for a buyer.</h2>
-            <p>While you're with clients, the rest of the business keeps moving. This is what your team did in the next sixteen minutes. Example only.</p>
+      {/* BONUSES */}
+      <section className="ag-bonus ag-pad">
+        <div className="ag-wrap">
+          <h2 className="ag-h2">Founding members also get</h2>
+          <div className="ag-compare ag-reveal">
+            <div className="ag-msg ag-msg-ai">
+              <p className="ag-msg-k">What most AI writes</p>
+              <p>"Hi Dana! I hope this message finds you well. As we navigate today's ever-changing market, I wanted to reach out and touch base. Don't hesitate to reach out with any questions!"</p>
+            </div>
+            <div className="ag-msg ag-msg-you">
+              <p className="ag-msg-k">What your team writes</p>
+              <p>"Dana, three years in the house this week. Did the maple out front ever come back after the ice storm? If you two ever wonder what the place is worth now, I'll pull it for you."</p>
+            </div>
           </div>
-          <Feed />
-        </div>
-        <span className="ag-photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Harrigan_House_-_Irvington_HD_-_Portland_Oregon.jpg" rel="noopener" target="_blank">Ipoellet</a>, CC BY-SA 4.0</span>
-      </section>
-
-      {/* MEMORY */}
-      <section className="ag-sec ag-dark">
-        <div className="ag-wrap ag-split">
-          <div>
-            <h2 className="ag-h2">It remembers what a mass email never could.</h2>
-            <p className="ag-body">
-              Tell it once that a past client passed away, and every note to that household changes. Tell it two clients
-              divorced, and they never get the same card again. Tell it you say "showing" rather than "tour," and you won't see
-              the word tour again. It keeps every correction you make, so it sounds more like you each week and doesn't forget
-              what you told it.
-            </p>
-          </div>
-          <ul className="ag-notes" aria-label="Examples of saved corrections">
-            <li><span>Saved</span>This household: notes go to one name now.</li>
-            <li><span>Saved</span>Two separate cards for these two clients.</li>
-            <li><span>Saved</span>"Showing," never "tour."</li>
-            <li><span>Saved</span>Never contact this address.</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* TRUST LADDER */}
-      <section className="ag-sec">
-        <div className="ag-wrap ag-split">
-          <div>
-            <h2 className="ag-h2">It starts by asking. Then it earns the keys.</h2>
-            <p className="ag-body">
-              On day one it asks before anything goes out. You see each message and either approve it or change it. Once a job
-              has proved itself, we show you the record and offer to let it run on its own.
-            </p>
-            <p className="ag-quote">“Seller reports: 6 of 6 this week, no edits from you in five weeks.”</p>
-            <p className="ag-body">
-              Say yes, and that job runs itself from then on. Reply “ask me first” at any time, and it goes back to asking.
-              Dates and reports earn that trust first. Notes to your past clients come last, because those carry your name and
-              your relationships.
-            </p>
-          </div>
-          <ol className="ag-ladder ag-reveal" aria-label="Example: which jobs run on their own">
-            {LADDER.map(l => (
-              <li key={l.job} className={l.on ? 'is-on' : ''}>
-                <span>{l.job}</span>
-                <span className={`ag-switch ${l.on ? 'is-on' : ''}`}><b aria-hidden="true" />{l.on ? 'Runs on its own' : 'Asks you first'}</span>
+          <ol className="ag-bgrid">
+            {BONUS.map(([t, b, v], i) => (
+              <li key={t} className="ag-bcard ag-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+                <span className="ag-bnum">Bonus {i + 1}</span>
+                <h3>{t}</h3>
+                <p>{b}</p>
+                <span className="ag-bval">Value {money(v)}</span>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* COMPARE */}
-      <section className="ag-sec ag-sec-alt">
-        <div className="ag-wrap">
-          <h2 className="ag-h2">What it would take to hire this team.</h2>
-          <div className="ag-compare">
-            <div className="ag-reveal">
-              <h3>Hiring the team</h3>
-              <OrgChart hired />
-              <ul>
-                <li>Recruiting for several roles</li>
-                <li>Training each person on how you work</li>
-                <li>Payroll every month, busy or not</li>
-                <li>Covering vacations, sick days and turnover</li>
-                <li>Becoming their manager</li>
-              </ul>
-            </div>
-            <div className="is-us ag-reveal">
-              <h3>With eighty5labs</h3>
-              <OrgChart />
-              <ul>
-                <li>Set up in four weeks alongside other agents</li>
-                <li>Trained on your book, your voice and your rules</li>
-                <li>One monthly price</li>
-                <li>Working nights, weekends and holidays</li>
-                <li>Managed by us, checked and improved every week</li>
-              </ul>
-            </div>
+          <div className="ag-stack">
+            <p>Bonuses alone: <s>{money(bonusTotal)}</s></p>
+            <p className="ag-stack-big">Included when you join the founding cohort.</p>
           </div>
         </div>
       </section>
 
       {/* FOUR WEEKS */}
-      <section className="ag-sec">
+      <section className="ag-weeks ag-pad">
         <div className="ag-wrap">
-          <h2 className="ag-h2">Four weeks, together, online.</h2>
-          <p className="ag-body ag-intro">
-            You set it up with us in a small group, live and online. Doing it yourself with us on the call is how you come out
-            knowing exactly how it runs and how to change it.
-          </p>
-          <ol className="ag-weeks">
-            {WEEKS.map(w => (
-              <li key={w.k} className="ag-reveal">
-                <span className="ag-week-ico"><Icon name={['clipboard', 'book', 'send', 'home', 'calendar'][WEEKS.indexOf(w)]} /></span>
-                <span className="ag-num">{w.k}</span>
-                <h3>{w.t}</h3>
-                <p>{w.b}</p>
-              </li>
+          <h2 className="ag-h2">Four weeks, live, with a small group.</h2>
+          <p className="ag-lede">You set it up with us on live calls, so you come out knowing how it runs and how to change it. Every session is recorded.</p>
+          <ol className="ag-wgrid">
+            {WEEKS.map(([k, t, b]) => (
+              <li key={k} className="ag-reveal"><span>{k}</span><h3>{t}</h3><p>{b}</p></li>
             ))}
           </ol>
-          <p className="ag-small">Can't make a session? Each one is recorded, and there are office-hours slots for anyone stuck on a login.</p>
-        </div>
-      </section>
-
-      {/* AFTER */}
-      <section className="ag-sec ag-sec-alt">
-        <div className="ag-wrap ag-narrow">
-          <h2 className="ag-h2">After week four, it keeps getting better.</h2>
-          <ul className="ag-after">
-            <li className="ag-reveal"><Icon name="video" />Two live group calls a month. One adds the newest job we've built, and the other fixes whatever came up.</li>
-            <li className="ag-reveal"><Icon name="sparkle" />Every new job we build is included.</li>
-            <li className="ag-reveal"><Icon name="file" />A one-page report every Friday showing what got done, what it learned and what's waiting on you.</li>
-            <li className="ag-reveal"><Icon name="lifebuoy" />When it gets stuck, it tells us, and one of us answers.</li>
-          </ul>
+          <p className="ag-after">After week four: two live group calls a month, every new job we build, and a report each Friday on what got done.</p>
         </div>
       </section>
 
       {/* WHO */}
-      <section className="ag-sec">
-        <div className="ag-wrap ag-founders ag-reveal">
-          <div className="ag-faces">
-            <img src="/agents/bri.jpg" alt="Bri Lindley" width={112} height={112} loading="lazy" />
-            <img src="/agents/david.jpg" alt="David Chandler" width={112} height={112} loading="lazy" />
+      <section className="ag-who ag-pad">
+        <div className="ag-wrap ag-who-g">
+          <div className="ag-who-pics">
+            <img src="/agents/bri.jpg" alt="Bri Lindley" width={240} height={240} loading="lazy" />
+            <img src="/agents/david.jpg" alt="David Chandler" width={240} height={240} loading="lazy" />
           </div>
           <div>
-            <h2 className="ag-h2" style={{ marginBottom: 14 }}>Who's behind it.</h2>
-            <p className="ag-body" style={{ margin: 0 }}>
+            <h2 className="ag-h2">Who's behind it</h2>
+            <p className="ag-lede">
               We're Bri Lindley and David Chandler. We run our own businesses on systems like this one, and we run every
               cohort call ourselves, so you're never handed off to a help desk.
             </p>
@@ -407,212 +308,172 @@ export const AgentsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* PRICE */}
-      <section className="ag-sec" id="price">
-        <div className="ag-wrap ag-narrow">
-          <h2 className="ag-h2">The whole package.</h2>
-          <div className="ag-price">
-            {p.founding && <p className="ag-tag">Founding cohort price</p>}
-            <div className="ag-price-nums">
-              <div>
-                <span className="ag-price-big">{money(p.join)}</span>
-                {p.founding && <s>{money(full.join)}</s>}
-                <span className="ag-price-unit">to join: the four weeks and everything set up</span>
-              </div>
-              <div>
-                <span className="ag-price-big">{money(p.monthly)}</span>
-                {p.founding && <s>{money(full.monthly)}</s>}
-                <span className="ag-price-unit">a month, {OFFER.monthlyStarts}</span>
-              </div>
-            </div>
-            <p className="ag-included"><strong>Plus your own AI plan,</strong> which you pay the provider for directly. You own that account, so your
-              clients' information and everything it has learned stay with you. We help you choose a plan in week one.</p>
-            <a className="ag-btn ag-btn-ink" href="#seat">Request a seat</a>
+      {/* PRICE + FORM */}
+      <section className="ag-seat ag-pad" id="seat">
+        <div className="ag-wrap ag-seat-g">
+          <div className="ag-pricecard">
+            <h2 className="ag-h2 ag-shout">The founding cohort</h2>
+            <p className="ag-big">{money(p.join)}<small> to join</small></p>
+            {p.founding && <p className="ag-was">Later cohorts: <s>{money(OFFER.join.full)}</s></p>}
+            <p className="ag-big ag-big-2">{money(p.monthly)}<small> a month {OFFER.monthlyStarts}</small></p>
+            {p.founding && <p className="ag-was">Later cohorts: <s>{money(OFFER.monthly.full)} a month</s></p>}
+            <p className="ag-incl">Includes the four live weeks, your whole team, all six bonuses worth {money(bonusTotal)}, two live calls a month and every new job we build. Your own AI plan is the only other cost, and you own that account.</p>
+          </div>
+          <div>
+            <h2 className="ag-h2">Request a seat</h2>
+            <p className="ag-lede">{cohortLine()} Tell us who you are and we'll send you the details.</p>
+            <SeatForm />
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="ag-sec ag-sec-alt">
-        <div className="ag-wrap ag-narrow">
-          <h2 className="ag-h2">Questions agents ask</h2>
-          <div className="ag-faq">
-            {FAQ.map(x => (
-              <details key={x.q}>
-                <summary>{x.q}</summary>
-                <p>{x.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SEAT */}
-      <section className="ag-sec ag-dark" id="seat">
-        <div className="ag-wrap ag-narrow">
-          <h2 className="ag-h2">Request a seat in the next cohort.</h2>
-          <p className="ag-body">
-            Tell us who you are and we'll send you the details{OFFER.nextCohort ? ` for the cohort starting ${OFFER.nextCohort}` : ' and the next start date'}.
-          </p>
-          <SeatForm />
-        </div>
-      </section>
-
-      <footer className="ag-foot">
+      <section className="ag-faq ag-pad">
         <div className="ag-wrap">
-          <span>eighty5labs · Portland, Oregon</span>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
+          <h2 className="ag-h2">Questions agents ask</h2>
+          {FAQ.map(([q, a]) => (
+            <details key={q}><summary>{q}</summary><p>{a}</p></details>
+          ))}
         </div>
+      </section>
+
+      <footer className="ag-foot ag-pad">
+        <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon</div>
       </footer>
     </div>
   );
 };
 
+export default AgentsPage;
+
 const CSS = `
-.ag{--stone:#E8EAE5;--stone2:#DDE1DA;--ink:#101412;--ink2:#373E3A;--muted:#68706B;--board:#0B0F0E;--flap:#171D1B;
-  --flapt:#EEEFE7;--signal:#3DDC84;--signalink:#0D5A31;--line:rgba(16,20,18,.13);
-  --serif:'Instrument Serif',Georgia,serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
-  background:var(--stone);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.ag *{box-sizing:border-box}
-.ag{position:relative}
-.ag::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.045;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.ag-compare .ag-org{border:0;background:transparent;padding:4px 0 20px;color:inherit}
-.ag a{color:inherit}
-.ag-wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(20px,4vw,40px)}
-.ag-narrow>*{max-width:820px}
-.ag-top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
-  padding:14px clamp(20px,4vw,40px);background:rgba(232,234,229,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.ag-mark{font-weight:600;letter-spacing:-.02em;text-decoration:none;font-size:18px}
-.ag-top-cta{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
-  border-bottom:1px solid currentColor;padding-bottom:2px}
-.ag-hero{padding:clamp(40px,7vw,96px) 0 clamp(64px,8vw,110px)}
-.ag-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
-.ag-eyebrow,.ag-num,.ag-tag{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.ag-h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7.4vw,104px);line-height:.95;letter-spacing:-.025em;margin:18px 0 24px}
-.ag-lede{font-size:clamp(18px,1.6vw,21px);color:var(--ink2);max-width:34ch;margin:0 0 32px}
-.ag-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
-.ag-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;
-  font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-family:var(--sans);
-  transition:transform .2s ease,background .2s ease}
-.ag-btn:hover{transform:translateY(-1px)}
-.ag-btn:focus-visible,.ag input:focus-visible,.ag summary:focus-visible,.ag-top a:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
-.ag-btn-ink{background:var(--ink);color:var(--stone)!important}
-.ag-btn-ghost{background:transparent}
-.ag-btn-signal{background:var(--signal);color:var(--ink)!important;border-color:var(--signal)}
-.ag-btn[disabled]{opacity:.6;cursor:wait}
-.ag-small{font-size:14.5px;color:var(--muted);margin:0}
-.ag-board{margin:0;background:var(--board);color:var(--flapt);border-radius:18px;padding:22px 22px 16px;
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
-.ag-board ul{list-style:none;margin:0;padding:0}
-.ag-board-tag{flex:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px 8px;color:#B9BFB9}
-.ag-board-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;
-  letter-spacing:.1em;color:#8B938E;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
-.ag-role{padding-top:12px}
-.ag-role-name{margin:0 0 2px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--signal)}
-.ag-board-row{display:grid;grid-template-columns:1fr auto;gap:5px 14px;align-items:center;padding:8px 0;
-  border-bottom:1px solid rgba(255,255,255,.06)}
-.ag-board-label small{display:block;font-size:12px;color:#7F8781;margin-top:2px}
-.ag-board-row.is-move{background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.25);border-radius:8px;padding:8px 10px;margin:6px 0 2px}
-.ag-board-row.is-move .ag-board-label{color:var(--flapt)}
-.ag-move{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#F5C451;white-space:nowrap}
-.ag-board-label{font-size:14px;color:#C9CDC6}
-.ag-board-count{font-family:var(--mono);font-size:15px}
-.ag-flap{display:inline-flex;gap:2px}
-.ag-flap-c{display:inline-block;min-width:.72em;text-align:center;background:var(--flap);border-radius:3px;padding:2px 1px;
-  animation:ag-flip .5s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 50%}
-@keyframes ag-flip{0%{transform:rotateX(90deg);opacity:0}60%{transform:rotateX(-12deg);opacity:1}100%{transform:rotateX(0)}}
-.ag-bar{grid-column:1/-1;height:3px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
-.ag-bar span{display:block;height:100%;background:var(--signal);transform-origin:left;animation:ag-grow 1.1s cubic-bezier(.2,.7,.2,1) both}
-@keyframes ag-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.ag-board figcaption{font-size:12.5px;color:#7F8781;padding-top:12px}
-.ag-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.ag-sec{padding:clamp(72px,10vw,136px) 0;border-top:1px solid var(--line)}
-.ag-sec-alt{background:var(--stone2)}
-.ag-dark{background:var(--board);color:var(--flapt);border-top:0}
-.ag-dark .ag-body{color:#C9CDC6}
-.ag-h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.02;letter-spacing:-.02em;margin:0 0 28px}
-.ag-body{color:var(--ink2);margin:0 0 20px;max-width:62ch}
-.ag-intro{margin-bottom:44px}
-.ag-punch{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.1;margin:28px 0 0}
-.ag-skip{list-style:none;padding:0;margin:0 0 36px;counter-reset:s}
-.ag-skip li{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);line-height:1.2;padding:16px 0 16px 48px;
-  border-bottom:1px solid var(--line);position:relative;counter-increment:s}
-.ag-skip li::before{content:'0' counter(s);position:absolute;left:0;top:22px;font-family:var(--mono);font-size:12px;color:var(--muted)}
-.ag-jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.ag-job{background:var(--stone);border:1px solid var(--line);border-radius:16px;padding:26px}
-.ag-job.is-lead,.ag-job.is-wide{grid-column:span 2}
-.ag-job.is-lead{background:var(--ink);color:var(--flapt);border-color:var(--ink)}
-.ag-job.is-lead p{color:#C9CDC6}
-.ag-job.is-lead .ag-num{color:var(--signal)}
-.ag-job h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin:10px 0 12px}
-.ag-job p{margin:0;color:var(--ink2);font-size:16px}
-.ag-split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,90px);align-items:center}
-.ag-notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ag-notes li{font-family:var(--mono);font-size:14px;background:var(--flap);border:1px solid rgba(255,255,255,.07);border-radius:10px;
-  padding:14px 16px;display:flex;gap:14px;align-items:baseline}
-.ag-notes span{color:var(--signal);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
-.ag-quote{font-family:var(--mono);font-size:15px;background:var(--stone2);border-left:3px solid var(--signal);padding:14px 18px;margin:0 0 20px;border-radius:0 10px 10px 0}
-.ag-ladder{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.ag-ladder li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);font-size:16px}
-.ag-ladder li:last-child{border-bottom:0}
-.ag-pill{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:999px;
-  border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.ag-ladder li.is-on .ag-pill{background:var(--signal);border-color:var(--signal);color:var(--ink)}
-.ag-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ag-compare>div{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--stone)}
-.ag-compare .is-us{background:var(--ink);color:var(--flapt);border-color:var(--ink)}
-.ag-compare h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 14px}
-.ag-compare ul{margin:0;padding-left:18px}
-.ag-compare li{padding:6px 0}
-.ag-compare .is-us li::marker{color:var(--signal)}
-.ag-weeks{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.ag-weeks li{border-top:3px solid var(--ink);padding-top:16px}
-.ag-weeks li:first-child{border-top-color:var(--muted)}
-.ag-weeks h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:8px 0 8px;line-height:1.05}
-.ag-weeks p{margin:0;font-size:15px;color:var(--ink2)}
-.ag-after{list-style:none;padding:0;margin:0}
-.ag-after li{font-size:clamp(18px,1.6vw,21px);padding:18px 0 18px 38px;border-bottom:1px solid var(--line);position:relative}
-.ag-price{background:var(--ink);color:var(--flapt);border-radius:22px;padding:clamp(26px,4vw,44px)}
-.ag-price .ag-tag{color:var(--signal);margin:0 0 18px}
-.ag-price-nums{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1)}
-.ag-price-big{font-family:var(--serif);font-size:clamp(52px,6vw,76px);line-height:1;display:inline-block;margin-right:12px}
-.ag-price s{font-family:var(--mono);color:#7F8781;font-size:16px}
-.ag-price-unit{display:block;color:#C9CDC6;font-size:15px;margin-top:8px}
-.ag-included{color:#C9CDC6;font-size:15.5px;margin:0 0 14px}
-.ag-included strong{color:var(--flapt);font-weight:500}
-.ag-price .ag-btn-ink{background:var(--signal);color:var(--ink)!important;border-color:var(--signal);margin-top:10px}
-.ag-faq details{border-bottom:1px solid var(--line);padding:4px 0}
-.ag-faq summary{cursor:pointer;list-style:none;font-size:19px;font-weight:500;padding:18px 40px 18px 0;position:relative}
-.ag-faq summary::-webkit-details-marker{display:none}
-.ag-faq summary::after{content:'+';position:absolute;right:4px;top:14px;font-family:var(--mono);font-size:22px;color:var(--muted)}
-.ag-faq details[open] summary::after{content:'–'}
-.ag-faq p{margin:0 0 20px;color:var(--ink2);max-width:62ch}
-.ag-form{display:grid;gap:14px;margin-top:28px}
-.ag-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ag-form label{display:grid;gap:6px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#9AA29C}
-.ag-form input{font:inherit;font-family:var(--sans);font-size:17px;text-transform:none;letter-spacing:0;color:var(--flapt);
-  background:var(--flap);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 14px;min-height:52px}
-.ag-form .ag-btn{justify-self:start;margin-top:6px}
-.ag-form-note{font-size:14px;color:#9AA29C;margin:0}
-.ag-form-done{font-family:var(--serif);font-size:30px;margin-top:24px}
-.ag-foot{padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.ag-foot .ag-wrap{display:flex;gap:20px;flex-wrap:wrap}
-@media (max-width:900px){
-  .ag-hero-grid,.ag-split{grid-template-columns:1fr}
-  .ag-jobs{grid-template-columns:1fr 1fr}
-  .ag-job.is-wide{grid-column:auto}
-  .ag-weeks{grid-template-columns:1fr;gap:0}
-  .ag-weeks li{padding:16px 0 20px}
-}
-@media (max-width:620px){
-  .ag{font-size:16px}
-  .ag-jobs,.ag-compare,.ag-form-row,.ag-price-nums{grid-template-columns:1fr}
-  .ag-job.is-lead,.ag-job.is-wide{grid-column:auto}
-  .ag-board{padding:18px 16px 12px}
-  .ag-cta-row .ag-btn{width:100%}
-  .ag-skip li{padding-left:40px}
-}
-@media (prefers-reduced-motion:reduce){.ag-flap-c,.ag-bar span{animation:none}.ag-btn{transition:none}}
+.ag{--red:#D52C26;--ox:#5A0F0C;--sun:#FFC93C;--cream:#FFF6EF;--ink:#160A08;--cob:#2D5BFF;--tom:#F2542D;--grn:#1B9C64;
+  background:var(--cream);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.ag *{box-sizing:border-box;min-width:0}
+.ag-pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ag-wrap{max-width:1240px;margin:0 auto}
+:where(.ag) :where(h1,h2,h3,p,ul,ol){margin:0}
+.ag-h1{font:700 clamp(46px,7vw,96px)/.98 "Familjen Grotesk",sans-serif;letter-spacing:-.03em}
+.ag-h2{font:700 clamp(32px,4.2vw,56px)/1.02 "Familjen Grotesk",sans-serif;letter-spacing:-.02em}
+.ag-shout{font:900 clamp(46px,6.6vw,96px)/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:-.005em}
+.ag-lede{font-size:clamp(18px,1.6vw,21px);max-width:34em;margin-top:18px}
+.ag-tiny{font-size:13px;opacity:.75;margin-top:12px}
+.ag-btn{display:inline-block;font:700 17px "DM Sans";padding:16px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.ag-btn-sun{background:var(--sun);color:var(--ink);margin-top:26px}
+.ag-btn-ink{background:var(--ink);color:var(--sun)}
+.ag-btn:focus-visible,.ag-tile:focus-visible,.ag summary:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
+
+.ag-top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;background:var(--red);color:var(--cream);padding-block:12px}
+.ag-mark{font:700 20px "Familjen Grotesk";color:inherit;text-decoration:none}
+.ag-top-cta{color:var(--ink);background:var(--sun);text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px}
+
+.ag-hero{background:var(--red);color:var(--cream);padding-block:clamp(24px,5vw,72px) 28px}
+.ag-hero-g{display:grid;gap:clamp(28px,4vw,56px)}
+.ag-price-line{margin-top:14px;font-weight:600}
+.ag-faces{display:flex;align-items:center;margin-top:20px;font-size:15px}
+.ag-faces img{width:36px;height:36px;border-radius:50%;border:2px solid var(--cream);object-fit:cover;margin-right:-8px}
+.ag-faces span{margin-left:18px}
+.ag-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/3.7;background:var(--ox)}
+.ag-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ag-count{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--sun);border-radius:999px;padding:8px 14px;font:600 14px "DM Sans"}
+.ag-pings{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
+.ag-ping{background:var(--cream);color:var(--ink);border-radius:16px;padding:10px 14px;font:500 15px/1.3 "DM Sans";display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(22,10,8,.25);animation:ag-pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.ag-ping b{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
+.ag-ping small{display:block;color:#7a5a55;font-size:13px}
+@keyframes ag-pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
+@media(min-width:900px){.ag-hero-g{grid-template-columns:1fr 1fr;align-items:center}}
+
+.ag-work{background:var(--sun);padding-block:clamp(48px,7vw,104px)}
+.ag-work-g{display:grid;gap:clamp(28px,4vw,48px)}
+.ag-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.ag-tile{font:600 16px/1.25 "DM Sans";text-align:left;padding:16px 14px;border-radius:16px;border:3px solid var(--ink);color:#fff;cursor:pointer;min-height:78px;display:flex;align-items:flex-end;transition:transform .15s}
+.ag-tile:nth-child(3n+1){background:var(--tom)}.ag-tile:nth-child(3n+2){background:var(--cob)}.ag-tile:nth-child(3n){background:var(--grn)}
+.ag-tile[aria-pressed=true]{background:var(--ink);color:var(--sun);transform:translateY(-3px)}
+.ag-receipt{background:var(--cream);border-radius:6px;padding:22px 20px 28px;font:500 15px "JetBrains Mono",monospace;align-self:start;box-shadow:0 14px 0 -6px var(--ink);-webkit-mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 100% repeat-x}
+.ag-receipt h3{font:900 34px/1 "Big Shoulders Display";text-transform:uppercase;margin-bottom:12px}
+.ag-receipt ul{list-style:none;padding:0}
+.ag-receipt li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #bbb}
+.ag-receipt li.on{background:#FFE9A8;margin:0 -8px;padding:8px}
+.ag-receipt small{display:block;font:400 14px/1.4 "DM Sans";color:#444;margin-top:4px}
+.ag-receipt .n{flex:none;text-align:right;font-weight:700}
+.ag-receipt .n i{display:block;font:400 12px "DM Sans";color:#666;font-style:normal}
+.ag-tot{display:flex;justify-content:space-between;font:900 28px "Big Shoulders Display";margin-top:12px;text-transform:uppercase}
+@media(min-width:900px){.ag-work-g{grid-template-columns:1.2fr .8fr;align-items:start}.ag-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.ag-learn{padding-block:clamp(48px,7vw,104px)}
+.ag-learn-g{display:grid;gap:clamp(28px,4vw,56px)}
+.ag-saved{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ag-saved li{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-size:15px}
+.ag-saved li::before{content:"✓ Saved · ";font-weight:700;color:var(--grn)}
+.ag-meter{background:var(--ink);color:var(--cream);border-radius:24px;padding:22px}
+.ag-meter-head{display:flex;justify-content:space-between;font-size:13px;opacity:.7;padding-bottom:8px;border-bottom:1px solid rgba(255,246,239,.2)}
+.ag-mrow{display:grid;grid-template-columns:minmax(0,10.5em) 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,246,239,.12);font-size:15px}
+.ag-bar{position:relative;height:30px;border-radius:8px;background:var(--grn)}
+.ag-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px 0 0 8px;background:var(--sun);width:0;font:700 12px/30px "DM Sans";font-style:normal;color:var(--ink);text-align:right;padding-right:8px;white-space:nowrap;overflow:hidden}
+.ag-js .ag-meter .ag-bar i{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.ag-js .ag-meter:not(.is-in) .ag-bar i{width:0!important}
+@media(max-width:520px){.ag-mrow{grid-template-columns:1fr}}
+@media(min-width:900px){.ag-learn-g{grid-template-columns:1fr 1fr;align-items:center}}
+
+.ag-bonus{background:var(--ink);color:var(--cream);padding-block:clamp(48px,7vw,104px)}
+.ag-compare{display:grid;gap:14px;margin-top:28px}
+.ag-msg{border-radius:20px;padding:20px;font-size:17px}
+.ag-msg-k{font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px!important}
+.ag-msg-ai{background:#2a1d1a;color:#b9aaa5;text-decoration:line-through;text-decoration-color:rgba(242,84,45,.7)}
+.ag-msg-ai .ag-msg-k{text-decoration:none;display:block}
+.ag-msg-you{background:var(--cream);color:var(--ink)}
+@media(min-width:800px){.ag-compare{grid-template-columns:1fr 1fr}}
+.ag-bgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:28px}
+.ag-bcard{background:#24130f;border:1px solid rgba(255,246,239,.14);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.ag-bnum{font:700 13px "DM Sans";color:var(--sun)}
+.ag-bcard h3{font:700 24px/1.15 "Familjen Grotesk"}
+.ag-bcard p{color:#e8dcd6;font-size:16px;flex:1}
+.ag-bval{align-self:flex-start;background:var(--sun);color:var(--ink);font:700 15px "DM Sans";padding:6px 12px;border-radius:999px}
+.ag-stack{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.ag-stack p:first-child{font-size:20px}
+.ag-stack-big{font:900 clamp(28px,3.4vw,44px)/1 "Big Shoulders Display";text-transform:uppercase;color:var(--sun)}
+
+.ag-weeks{padding-block:clamp(48px,7vw,104px)}
+.ag-wgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:28px}
+.ag-wgrid li{border:3px solid var(--ink);border-radius:20px;padding:20px;background:#fff}
+.ag-wgrid span{font:700 14px "DM Sans";color:var(--red)}
+.ag-wgrid h3{font:900 32px/1 "Big Shoulders Display";text-transform:uppercase;margin:6px 0 8px}
+.ag-wgrid p{font-size:16px}
+.ag-after{margin-top:22px;font-weight:600;max-width:40em}
+
+.ag-who{background:var(--red);color:var(--cream);padding-block:clamp(40px,6vw,80px)}
+.ag-who-g{display:grid;gap:24px;align-items:center}
+.ag-who-pics{display:flex}
+.ag-who-pics img{width:clamp(96px,12vw,140px);height:clamp(96px,12vw,140px);border-radius:50%;object-fit:cover;border:4px solid var(--cream);margin-right:-18px}
+@media(min-width:800px){.ag-who-g{grid-template-columns:auto 1fr;gap:56px}}
+
+.ag-seat{background:var(--sun);padding-block:clamp(48px,7vw,104px)}
+.ag-seat-g{display:grid;gap:clamp(28px,4vw,56px)}
+.ag-pricecard{background:var(--cream);border:3px solid var(--ink);border-radius:24px;padding:24px;box-shadow:8px 8px 0 var(--ink)}
+.ag-big{font:900 clamp(48px,6vw,76px)/1 "Big Shoulders Display";margin-top:18px!important}
+.ag-big small{font:600 18px "DM Sans"}
+.ag-big-2{font-size:clamp(36px,4.4vw,56px)}
+.ag-was{font-size:15px;color:#555;margin-top:4px!important}
+.ag-incl{margin-top:18px!important;font-size:16px}
+@media(min-width:900px){.ag-seat-g{grid-template-columns:1fr 1fr;align-items:start}}
+.ag-form{margin-top:22px;display:grid;gap:12px}
+.ag-row2{display:grid;gap:12px}
+@media(min-width:520px){.ag-row2{grid-template-columns:1fr 1fr}}
+.ag-form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.ag-form input{font:400 16px "DM Sans";padding:13px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--cream);color:var(--ink)}
+.ag-form button{justify-self:start}
+.ag-note{font-size:14px}
+.ag-done{margin-top:22px!important;font-size:20px;font-weight:600;background:var(--cream);border:2px solid var(--ink);border-radius:16px;padding:18px}
+
+.ag-faq{padding-block:clamp(48px,7vw,96px)}
+.ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
+.ag-faq details:first-of-type{margin-top:20px}
+.ag-faq summary{font:700 19px "Familjen Grotesk";cursor:pointer}
+.ag-faq details p{margin-top:10px!important;max-width:40em}
+.ag-foot{background:var(--ink);color:var(--cream);padding-block:28px;font-size:14px}
+.ag-foot a{color:var(--sun)}
+
+.ag-js .ag-reveal{transition:opacity .6s,transform .6s}
+.ag-js .ag-reveal:not(.is-in){opacity:0;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){.ag *{animation:none!important;transition:none!important}.ag-js .ag-reveal{opacity:1!important;transform:none!important}}
 `;
