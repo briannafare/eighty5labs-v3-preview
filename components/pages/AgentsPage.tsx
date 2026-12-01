@@ -176,7 +176,7 @@ export const AgentsPage: React.FC = () => {
           </div>
           <figure className="ag-photo">
             <img src="/agents/dinner.jpg" alt="An agent laughing at dinner with friends" width={1200} height={900} />
-            <span className="ag-count">Done while you've been here: {pings}</span>
+            <span className="ag-count">Example · done while you've been here: {pings}</span>
             <div className="ag-pings" aria-live="polite">
               {shown.map(({ n, p: [i, t, s] }) => (
                 <div className="ag-ping" key={n}><b aria-hidden="true">{i}</b><span>{t}<small>{s}</small></span></div>
