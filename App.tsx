@@ -28,6 +28,7 @@ const BlogPage       = lazy(() => import('./components/pages/BlogPage'));
 const BlogPostPage   = lazy(() => import('./components/pages/BlogPostPage'));
 const GlossaryPage   = lazy(() => import('./components/pages/GlossaryPage'));
 const WorkPage       = lazy(() => import('./components/pages/WorkPage').then(m => ({ default: m.WorkPage })));
+const AgentsPage     = lazy(() => import('./components/pages/AgentsPage').then(m => ({ default: m.AgentsPage })));
 
 const PageLoader: React.FC = () => (
   <div style={{
@@ -53,8 +54,10 @@ const BlogPostRoute: React.FC = () => {
   return postByPath(pathname) ? <BlogPostPage /> : <NotFoundPage />;
 };
 
-const NO_FOOTER_ROUTES = ['/optin'];
-const FULL_BLEED_ROUTES = ['/', '/optin'];
+const NO_FOOTER_ROUTES = ['/optin', '/agents'];
+const FULL_BLEED_ROUTES = ['/', '/optin', '/agents'];
+// Pages with their own header (the /agents sales page leads the next look)
+const NO_NAV_ROUTES = ['/agents'];
 
 // Scroll to top on route change
 const ScrollToTop: React.FC = () => {
@@ -75,11 +78,12 @@ const App: React.FC = () => {
 
   const showFooter = !NO_FOOTER_ROUTES.includes(pathname);
   const fullBleed = FULL_BLEED_ROUTES.includes(pathname);
+  const showNav = !NO_NAV_ROUTES.includes(pathname);
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg0)' }}>
       <ScrollToTop />
-      <Navbar />
+      {showNav && <Navbar />}
       <main id="main-content" role="main" style={{ flex: 1, paddingTop: fullBleed ? 0 : 'var(--nav-h)' }}>
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -98,6 +102,7 @@ const App: React.FC = () => {
             <Route path="/blog/:slug" element={<BlogPostRoute />} />
             <Route path="/glossary" element={<GlossaryPage />} />
             <Route path="/work" element={<WorkPage />} />
+            <Route path="/agents" element={<AgentsPage />} />
             <Route path="/audit" element={<AuditPage />} />
             <Route path="/optin" element={<OptInPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />

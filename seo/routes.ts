@@ -45,6 +45,11 @@ const STATIC_META: Record<string, PageMeta> = {
     title: `AI for Law Firms — Capture After-Hours Leads Automatically | ${BASE}`,
     description: 'Voice AI captures every after-hours inquiry, qualifies by practice area, and books consultations before competing firms open. Built for personal injury, family law, and criminal defense.',
   },
+  '/agents': {
+    title: `The Team You'd Hire to Grow, for Real Estate Agents | ${BASE}`,
+    description: 'Every past client, every listing, every lead and every closing handled under your name. Set up in four weeks with a small group of agents, then run and improved by eighty5labs.',
+    noindex: true,
+  },
   '/realestate': {
     title: `AI for Real Estate Agents — Speed-to-Lead That Wins Deals | ${BASE}`,
     description: 'AI-powered lead capture and follow-up for real estate agents. Respond to inquiries in seconds, automate showing requests, and never miss a buyer or seller lead.',

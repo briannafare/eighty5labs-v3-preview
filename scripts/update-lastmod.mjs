@@ -36,6 +36,7 @@ const SOURCES = {
   '/glossary': [`${P}GlossaryPage.tsx`],
   '/resources': [`${P}ResourcesPage.tsx`],
   '/audit': [`${P}AuditPage.tsx`],
+  '/agents': [`${P}AgentsPage.tsx`, `${P}agents/offer.ts`],
   '/optin': [`${P}OptInPage.tsx`],
   '/privacy': [`${P}PrivacyPage.tsx`],
   '/terms': [`${P}TermsPage.tsx`],
