@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Icon, MOCKS, JOB_ICONS, YearChart, Feed, OrgChart, VCSS } from './agents/Visuals';
 import { OFFER, money, price, cohortLine } from './agents/offer';
 
 // /agents — the sales page for real estate agents.
@@ -142,13 +143,25 @@ const SeatForm: React.FC = () => {
 
 export const AgentsPage: React.FC = () => {
   const p = price();
+  const root = useRef<HTMLDivElement>(null);
+  // Sections fade in as they scroll into view. Without JS (or with reduced motion) everything just shows.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    el.classList.add('ag-js');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    el.querySelectorAll('.ag-reveal').forEach(n => io.observe(n));
+    return () => io.disconnect();
+  }, []);
   const full = { join: OFFER.join.full, monthly: OFFER.monthly.full };
 
   return (
-    <div className="ag">
+    <div className="ag" ref={root}>
       <link rel="stylesheet" precedence="default"
         href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
-      <style>{CSS}</style>
+      <style>{CSS + VCSS}</style>
 
       <header className="ag-top">
         <a className="ag-mark" href="/">eighty5labs</a>
@@ -169,12 +182,17 @@ export const AgentsPage: React.FC = () => {
               <a className="ag-btn ag-btn-ink" href="#seat">Request a seat in the next cohort</a>
               <a className="ag-btn ag-btn-ghost" href="#work">See the team and the price</a>
             </div>
+            <p className="ag-hero-trust">
+              <img src="/agents/bri.jpg" alt="Bri Lindley" width={34} height={34} />
+              <img src="/agents/david.jpg" alt="David Chandler" width={34} height={34} />
+              <span>Bri and David run every cohort, live.</span>
+            </p>
             <p className="ag-small">{cohortLine()} Four weeks, online, with a small group of agents.</p>
           </div>
 
           <figure className="ag-board" aria-label="Example: your team's week, by role">
             <div className="ag-board-head">
-              <span>Your team this week · AI, run by eighty5labs</span><span>Example</span>
+              <span>Your team this week · AI, run by eighty5labs</span><span className="ag-board-tag">Example</span>
             </div>
             {TEAM.map((t, ti) => (
               <div key={t.role} className="ag-role">
@@ -213,6 +231,7 @@ export const AgentsPage: React.FC = () => {
           <ol className="ag-skip">
             {SKIPPED.map(s => <li key={s}>{s}</li>)}
           </ol>
+          <div className="ag-reveal"><YearChart /></div>
           <p className="ag-body">
             Nobody does all of that alone. The agents who manage it have a team: someone on marketing, someone on client care,
             someone on follow-up and a coordinator on every file. Most agents put off hiring that team for years, and in the
@@ -232,14 +251,29 @@ export const AgentsPage: React.FC = () => {
           </p>
           <div className="ag-jobs">
             {JOBS.map((j, i) => (
-              <article key={j.t} className={`ag-job ${i === 0 ? 'is-lead' : i === JOBS.length - 1 ? 'is-wide' : ''}`}>
-                <span className="ag-num">{String(i + 1).padStart(2, '0')}</span>
+              <article key={j.t} className={`ag-job ag-reveal ${i === 0 ? 'is-lead' : i === JOBS.length - 1 ? 'is-wide' : ''}`}>
+                {React.createElement(MOCKS[i])}
+                <span className="ag-job-ico"><Icon name={JOB_ICONS[i]} size={20} /></span>
                 <h3>{j.t}</h3>
                 <p>{j.b}</p>
               </article>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* WHILE YOU'RE WITH CLIENTS */}
+      <section className="ag-photo">
+        <img src="/agents/house-irvington.jpg" alt="A craftsman house in Portland's Irvington neighborhood" loading="lazy" />
+        <div className="ag-wrap ag-reveal">
+          <div>
+            <p className="ag-eyebrow" style={{ color: 'var(--signal)' }}>Saturday, 2:14 pm</p>
+            <h2>You're opening a door for a buyer.</h2>
+            <p>While you're with clients, the rest of the business keeps moving. This is what your team did in the next sixteen minutes. Example only.</p>
+          </div>
+          <Feed />
+        </div>
+        <span className="ag-photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Harrigan_House_-_Irvington_HD_-_Portland_Oregon.jpg" rel="noopener" target="_blank">Ipoellet</a>, CC BY-SA 4.0</span>
       </section>
 
       {/* MEMORY */}
@@ -279,11 +313,11 @@ export const AgentsPage: React.FC = () => {
               your relationships.
             </p>
           </div>
-          <ol className="ag-ladder" aria-label="Example: which jobs run on their own">
+          <ol className="ag-ladder ag-reveal" aria-label="Example: which jobs run on their own">
             {LADDER.map(l => (
               <li key={l.job} className={l.on ? 'is-on' : ''}>
                 <span>{l.job}</span>
-                <span className="ag-pill">{l.on ? 'Runs on its own' : 'Asks you first'}</span>
+                <span className={`ag-switch ${l.on ? 'is-on' : ''}`}><b aria-hidden="true" />{l.on ? 'Runs on its own' : 'Asks you first'}</span>
               </li>
             ))}
           </ol>
@@ -295,8 +329,9 @@ export const AgentsPage: React.FC = () => {
         <div className="ag-wrap">
           <h2 className="ag-h2">What it would take to hire this team.</h2>
           <div className="ag-compare">
-            <div>
+            <div className="ag-reveal">
               <h3>Hiring the team</h3>
+              <OrgChart hired />
               <ul>
                 <li>Recruiting for several roles</li>
                 <li>Training each person on how you work</li>
@@ -305,8 +340,9 @@ export const AgentsPage: React.FC = () => {
                 <li>Becoming their manager</li>
               </ul>
             </div>
-            <div className="is-us">
+            <div className="is-us ag-reveal">
               <h3>With eighty5labs</h3>
+              <OrgChart />
               <ul>
                 <li>Set up in four weeks alongside other agents</li>
                 <li>Trained on your book, your voice and your rules</li>
@@ -329,7 +365,8 @@ export const AgentsPage: React.FC = () => {
           </p>
           <ol className="ag-weeks">
             {WEEKS.map(w => (
-              <li key={w.k}>
+              <li key={w.k} className="ag-reveal">
+                <span className="ag-week-ico"><Icon name={['clipboard', 'book', 'send', 'home', 'calendar'][WEEKS.indexOf(w)]} /></span>
                 <span className="ag-num">{w.k}</span>
                 <h3>{w.t}</h3>
                 <p>{w.b}</p>
@@ -345,11 +382,28 @@ export const AgentsPage: React.FC = () => {
         <div className="ag-wrap ag-narrow">
           <h2 className="ag-h2">After week four, it keeps getting better.</h2>
           <ul className="ag-after">
-            <li>Two live group calls a month. One adds the newest job we've built, and the other fixes whatever came up.</li>
-            <li>Every new job we build is included.</li>
-            <li>A one-page report every Friday showing what got done, what it learned and what's waiting on you.</li>
-            <li>When it gets stuck, it tells us, and one of us answers.</li>
+            <li className="ag-reveal"><Icon name="video" />Two live group calls a month. One adds the newest job we've built, and the other fixes whatever came up.</li>
+            <li className="ag-reveal"><Icon name="sparkle" />Every new job we build is included.</li>
+            <li className="ag-reveal"><Icon name="file" />A one-page report every Friday showing what got done, what it learned and what's waiting on you.</li>
+            <li className="ag-reveal"><Icon name="lifebuoy" />When it gets stuck, it tells us, and one of us answers.</li>
           </ul>
+        </div>
+      </section>
+
+      {/* WHO */}
+      <section className="ag-sec">
+        <div className="ag-wrap ag-founders ag-reveal">
+          <div className="ag-faces">
+            <img src="/agents/bri.jpg" alt="Bri Lindley" width={112} height={112} loading="lazy" />
+            <img src="/agents/david.jpg" alt="David Chandler" width={112} height={112} loading="lazy" />
+          </div>
+          <div>
+            <h2 className="ag-h2" style={{ marginBottom: 14 }}>Who's behind it.</h2>
+            <p className="ag-body" style={{ margin: 0 }}>
+              We're Bri Lindley and David Chandler. We run our own businesses on systems like this one, and we run every
+              cohort call ourselves, so you're never handed off to a help desk.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -421,6 +475,10 @@ const CSS = `
   --serif:'Instrument Serif',Georgia,serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;
   background:var(--stone);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .ag *{box-sizing:border-box}
+.ag{position:relative}
+.ag::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.045;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.ag-compare .ag-org{border:0;background:transparent;padding:4px 0 20px;color:inherit}
 .ag a{color:inherit}
 .ag-wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(20px,4vw,40px)}
 .ag-narrow>*{max-width:820px}
@@ -448,7 +506,8 @@ const CSS = `
 .ag-board{margin:0;background:var(--board);color:var(--flapt);border-radius:18px;padding:22px 22px 16px;
   box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .ag-board ul{list-style:none;margin:0;padding:0}
-.ag-board-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;
+.ag-board-tag{flex:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px 8px;color:#B9BFB9}
+.ag-board-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;
   letter-spacing:.1em;color:#8B938E;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
 .ag-role{padding-top:12px}
 .ag-role-name{margin:0 0 2px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--signal)}
@@ -514,8 +573,7 @@ const CSS = `
 .ag-weeks h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:8px 0 8px;line-height:1.05}
 .ag-weeks p{margin:0;font-size:15px;color:var(--ink2)}
 .ag-after{list-style:none;padding:0;margin:0}
-.ag-after li{font-size:clamp(18px,1.6vw,21px);padding:18px 0 18px 30px;border-bottom:1px solid var(--line);position:relative}
-.ag-after li::before{content:'';position:absolute;left:0;top:28px;width:12px;height:12px;border-radius:50%;background:var(--signal)}
+.ag-after li{font-size:clamp(18px,1.6vw,21px);padding:18px 0 18px 38px;border-bottom:1px solid var(--line);position:relative}
 .ag-price{background:var(--ink);color:var(--flapt);border-radius:22px;padding:clamp(26px,4vw,44px)}
 .ag-price .ag-tag{color:var(--signal);margin:0 0 18px}
 .ag-price-nums{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1)}
