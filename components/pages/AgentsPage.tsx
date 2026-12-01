@@ -3,24 +3,24 @@ import { OFFER, money, price, cohortLine } from './agents/offer';
 
 // Hero notifications: what the team finished while the agent was out. All example names.
 const PINGS = [
-  ['✉', 'Seller update sent', 'Friday report · 2231 NE Knott St'],
-  ['↩', 'Dana replied: "Thinking spring."', 'Past client since 2019 · your move'],
-  ['⚡', 'New lead answered in 8 seconds', 'Website inquiry · Maple Ave'],
-  ['★', '5-star review from the Parks', 'Closed two weeks ago'],
-  ['⏰', 'Inspection ends Thursday', 'Buyer and title reminded'],
+  ['✉', 'Friday update sent to your sellers', 'The Garcias at 2231 NE Knott St'],
+  ['↩', 'Dana replied: "We\'re thinking about selling in the spring."', 'Past client since 2019. Ready for you to call her.'],
+  ['⚡', 'New lead answered in 8 seconds', 'A buyer asking about your listing on Maple Ave'],
+  ['★', 'The Parks left you a 5-star review', 'Their home closed two weeks ago'],
+  ['⏰', 'The inspection period ends Thursday', 'Your buyer and the title company were reminded'],
 ];
 
 // The work the team takes off the agent's plate. Counts are an example week for one agent.
 const JOBS = [
-  ['Past-client check-ins', 'A note from you with a real reason to write: their closing anniversary, a sale on their street, a home a friend of theirs might like.', 18, 'past clients'],
-  ['Friday seller updates', 'Showings, what buyers said, what sold nearby and what happens next week, sent to every seller every Friday.', 6, 'sellers'],
-  ['New lead replies', 'Every inquiry answered in your voice within seconds, day or night, and ranked so you know who to call first.', 17, 'leads'],
-  ['Open-house follow-up', 'Every visitor who signed in gets a note that evening, before another agent calls them.', 31, 'visitors'],
-  ['Listing launch', 'MLS remarks, flyer copy, social posts, an email to your list and a shot list for the photographer.', 4, 'listings'],
-  ['Reviews and referrals', 'A review request and a referral ask, timed for the week your client is happiest.', 3, 'closings'],
-  ['Listing appointment prep', 'Your comps written up in plain English, plus the questions the seller will likely ask and how to answer them.', 4, 'appointments'],
-  ['Showing-day notes', 'Notes on every home on the tour and how each one fits your buyer.', 12, 'homes'],
-  ['Contract deadlines', 'Every date on your calendar, with the lender, title and your client reminded before anything is due.', 41, 'dates'],
+  ['Past-client check-ins', 'A note from you with a real reason to write: their closing anniversary, a sale on their street, a home a friend of theirs might like.', 18, 'past clients contacted'],
+  ['Friday seller updates', 'Showings, what buyers said, what sold nearby and what happens next week, sent to every seller every Friday.', 6, 'sellers updated'],
+  ['New lead replies', 'Every inquiry answered in your voice within seconds, day or night, and ranked so you know who to call first.', 17, 'leads answered'],
+  ['Open-house follow-up', 'Every visitor who signed in gets a note that evening, before another agent calls them.', 31, 'visitors followed up'],
+  ['Listing launch', 'MLS remarks, flyer copy, social posts, an email to your list and a shot list for the photographer.', 4, 'listings launched'],
+  ['Reviews and referrals', 'A review request and a referral ask, timed for the week your client is happiest.', 3, 'clients asked'],
+  ['Listing appointment prep', 'Your comps written up in plain English, plus the questions the seller will likely ask and how to answer them.', 4, 'appointments prepared'],
+  ['Showing-day notes', 'Notes on every home on the tour and how each one fits your buyer.', 12, 'homes with notes'],
+  ['Contract deadlines', 'Every date on your calendar, with the lender, title and your client reminded before anything is due.', 41, 'dates tracked'],
 ] as const;
 
 // When each job stopped needing a look, in an example rollout.
@@ -28,11 +28,11 @@ const LEARN = [
   ['Contract deadlines', 2], ['Friday seller updates', 3], ['New lead replies', 3],
   ['Open-house follow-up', 4], ['Reviews and referrals', 5], ['Past-client check-ins', 7],
 ] as const;
-const SAVED = ['Says "showing," never "tour"', 'The Lees: nothing until after the holidays', 'Dana prefers a text to an email', 'Never mention price drops by text'];
+const SAVED = ['Use the word "showing," never "tour"', "Don't contact the Lee family until after the holidays", 'Dana prefers a text over an email', 'Never mention a price drop in a text'];
 
 const WEEKS = [
-  ['Week one', 'Your past clients', 'Connect your email, calendar and CRM. We build your voice and your past-client list, and the first notes go out.'],
-  ['Week two', 'Leads', 'Instant replies to new inquiries, who to call first, and open-house follow-up.'],
+  ['Week one', 'Your past clients', 'Connect your email, calendar and CRM. We build your voice and your past-client list, and the first messages to your past clients go out.'],
+  ['Week two', 'Leads', 'Instant replies to new inquiries, which leads to call first, and open-house follow-up.'],
   ['Week three', 'Listings', 'Launch materials, Friday seller updates and listing appointment prep.'],
   ['Week four', 'Closings', 'Contract dates, review and referral asks, and your first Friday report on everything the team did.'],
 ];
@@ -45,7 +45,7 @@ const FAQ = [
   ['Which CRM and email does it work with?', 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.'],
   ["What happens to my clients' information?", 'It stays in your own accounts and your own AI plan. We never sell it or use it for anyone else.'],
   ['What else will I pay for?', 'Your own AI plan, paid directly to the provider. Nothing else.'],
-  ["We're a team.", "Each agent gets their own seat at a team price, which we'll quote when you request seats."],
+  ["What if we're a team of agents?", "Each agent gets their own seat at a team price. We'll quote it when you ask about seats for your team."],
 ];
 
 // GoHighLevel only saves a phone given as +<country><number>. US numbers typed as 10 digits get +1.
@@ -137,10 +137,10 @@ export const AgentsPage: React.FC = () => {
   const BONUS = [
     ['Sounds like you, not a robot', 'We study how you write, pick the three to five voices from our library of 457 writers, speakers and brands that suit you, and blend them into your own. Every message is also checked against the patterns that make writing sound machine-made before anyone sees it.', 1500],
     ['It never makes things up', "Your team never invents a price, a number or a date. Every market figure comes with its source, and anything about a home's value or a loan comes to you instead of being guessed.", 500],
-    ['The Listing Appointment Playbook', 'Answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." Your team adds the right ones to every appointment prep.', 197],
-    ["What's working in real estate content", 'Our study of 100 top real estate creators and brands, plus 44 accounts outside real estate and our library of proven opening lines. Your team writes your listing posts from it, and you get the readable version.', 500],
+    ['The Listing Appointment Playbook', 'Answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." Your team adds the right answers to the notes it prepares for each listing appointment.', 197],
+    ["What's working in real estate content", 'Our study of 100 top real estate creators and brands, plus 44 accounts outside real estate and our library of proven opening lines for posts and videos. Your team writes your listing posts from it, and you get your own copy to read.', 500],
     ['Founding price, locked', `You keep ${money(OFFER.monthly.founding)} a month for as long as you stay. Agents who join later pay ${money(OFFER.monthly.full)}.`, lockValue],
-    ['A seat for your assistant', 'Bring your assistant or a teammate to all four weeks, free, so the person who already helps you knows how it all runs.', OFFER.join.founding],
+    ['A seat for your assistant', 'Bring your assistant or a teammate to all four weeks, free, so the person who already helps you knows how the whole system runs.', OFFER.join.founding],
   ] as const;
   const bonusTotal = BONUS.reduce((a, b) => a + b[2], 0);
 
@@ -176,7 +176,7 @@ export const AgentsPage: React.FC = () => {
           </div>
           <figure className="ag-photo">
             <img src="/agents/dinner.jpg" alt="An agent laughing at dinner with friends" width={1200} height={900} />
-            <span className="ag-count">Example · done while you've been here: {pings}</span>
+            <span className="ag-count">Example: tasks your team finished since you opened this page: {pings}</span>
             <div className="ag-pings" aria-live="polite">
               {shown.map(({ n, p: [i, t, s] }) => (
                 <div className="ag-ping" key={n}><b aria-hidden="true">{i}</b><span>{t}<small>{s}</small></span></div>
@@ -184,7 +184,7 @@ export const AgentsPage: React.FC = () => {
             </div>
           </figure>
         </div>
-        <p className="ag-wrap ag-tiny">Example activity.</p>
+        <p className="ag-wrap ag-tiny">These are examples of what your team does.</p>
       </section>
 
       {/* THE WORK */}
@@ -193,8 +193,8 @@ export const AgentsPage: React.FC = () => {
           <div>
             <h2 className="ag-h2 ag-shout">Top teams have people for all of this. Now you do too.</h2>
             <p className="ag-lede">
-              Most agents can't get to all of it. Between showings, offers and closings, there aren't enough hours in the
-              week. Your team does this work every week, in your voice. Tap any job to see what gets done.
+              Most agents can't get to all of this work. Between showings, offers and closings, there aren't enough hours in the
+              week. Your team does this work every week, in your voice. Tap any job to see exactly what your team does for it.
             </p>
             <div className="ag-tiles">
               {JOBS.map((j, i) => (
@@ -212,7 +212,7 @@ export const AgentsPage: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <div className="ag-tot"><span>Done for you</span><span>{total}</span></div>
+            <div className="ag-tot"><span>Tasks done for you</span><span>{total}</span></div>
             <p className="ag-tiny">Example week for one agent.</p>
           </aside>
         </div>
@@ -222,7 +222,7 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-learn ag-pad">
         <div className="ag-wrap ag-learn-g">
           <div>
-            <h2 className="ag-h2">Every edit teaches it. Soon you stop checking.</h2>
+            <h2 className="ag-h2">Every edit you make teaches your team. Soon you stop checking its work.</h2>
             <p className="ag-lede">
               At first you look over what it writes. It remembers every change you make, from a word you never use to a
               client who needs a little space this year. You check less each week, and one by one the jobs run on their own.
@@ -232,7 +232,7 @@ export const AgentsPage: React.FC = () => {
             </ul>
           </div>
           <div className="ag-meter ag-reveal" aria-label="Example: the week each job started running on its own">
-            <div className="ag-meter-head"><span>Job</span><span>Weeks 1 to 8</span></div>
+            <div className="ag-meter-head"><span>Job</span><span>Weeks until it runs on its own</span></div>
             {LEARN.map(([job, wk], i) => (
               <div className="ag-mrow" key={job}>
                 <span>{job}</span>
@@ -241,7 +241,7 @@ export const AgentsPage: React.FC = () => {
                 </span>
               </div>
             ))}
-            <p className="ag-tiny">Example. Yellow is the weeks you still look things over. Green is when the job runs on its own.</p>
+            <p className="ag-tiny">This is an example. Yellow shows the weeks you still look things over. Green shows when the job runs on its own.</p>
           </div>
         </div>
       </section>
@@ -249,7 +249,8 @@ export const AgentsPage: React.FC = () => {
       {/* BONUSES */}
       <section className="ag-bonus ag-pad">
         <div className="ag-wrap">
-          <h2 className="ag-h2">Founding members also get</h2>
+          <h2 className="ag-h2">Founding members also get six bonuses</h2>
+          <p className="ag-lede">Here is the difference the first one makes.</p>
           <div className="ag-compare ag-reveal">
             <div className="ag-msg ag-msg-ai">
               <p className="ag-msg-k">What most AI writes</p>
@@ -257,7 +258,7 @@ export const AgentsPage: React.FC = () => {
             </div>
             <div className="ag-msg ag-msg-you">
               <p className="ag-msg-k">What your team writes</p>
-              <p>"Dana, three years in the house this week. Did the maple out front ever come back after the ice storm? If you two ever wonder what the place is worth now, I'll pull it for you."</p>
+              <p>"Hi Dana, it's been three years this week since you and Chris got the keys to your house. Did the maple tree in your front yard ever recover after last winter's ice storm? If you're ever curious what your home is worth now, I'd be happy to put together a free market report for you."</p>
             </div>
           </div>
           <ol className="ag-bgrid">
@@ -271,7 +272,7 @@ export const AgentsPage: React.FC = () => {
             ))}
           </ol>
           <div className="ag-stack">
-            <p>Bonuses alone: <s>{money(bonusTotal)}</s></p>
+            <p>The six bonuses together are worth <s>{money(bonusTotal)}</s></p>
             <p className="ag-stack-big">Included when you join the founding cohort.</p>
           </div>
         </div>
@@ -314,10 +315,10 @@ export const AgentsPage: React.FC = () => {
           <div className="ag-pricecard">
             <h2 className="ag-h2 ag-shout">The founding cohort</h2>
             <p className="ag-big">{money(p.join)}<small> to join</small></p>
-            {p.founding && <p className="ag-was">Later cohorts: <s>{money(OFFER.join.full)}</s></p>}
+            {p.founding && <p className="ag-was">Agents who join later pay <s>{money(OFFER.join.full)}</s></p>}
             <p className="ag-big ag-big-2">{money(p.monthly)}<small> a month {OFFER.monthlyStarts}</small></p>
-            {p.founding && <p className="ag-was">Later cohorts: <s>{money(OFFER.monthly.full)} a month</s></p>}
-            <p className="ag-incl">Includes the four live weeks, your whole team, all six bonuses worth {money(bonusTotal)}, two live calls a month and every new job we build. Your own AI plan is the only other cost, and you own that account.</p>
+            {p.founding && <p className="ag-was">Agents who join later pay <s>{money(OFFER.monthly.full)} a month</s></p>}
+            <p className="ag-incl">Includes the four live weeks, your whole team, all six bonuses worth {money(bonusTotal)}, two live calls a month and every new job we build. Your only other cost is your own AI subscription, which you pay for directly and own.</p>
           </div>
           <div>
             <h2 className="ag-h2">Request a seat</h2>
