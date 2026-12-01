@@ -228,7 +228,7 @@ export const AgentsPage: React.FC = () => {
             </p>
           </div>
           <figure className="ag-photo">
-            <img src="/agents/dinner.jpg" alt="An agent laughing with friends and neighbors at a backyard dinner" width={1200} height={900} />
+            <img src="/agents/porch.jpg" alt="A lit front porch with a red door at dusk" width={1400} height={933} />
             <span className="ag-count">Example: tasks your team finished since you opened this page: {pings}</span>
             <div className="ag-pings" aria-live="polite">
               {shown.map(({ n, p: [i, t, s] }) => (
@@ -237,7 +237,7 @@ export const AgentsPage: React.FC = () => {
             </div>
           </figure>
         </div>
-        <p className="ag-wrap ag-tiny">These are examples of what your team does.</p>
+        <p className="ag-wrap ag-tiny">These are examples of what your team does. Photo by Brett Sayles on Pexels.</p>
       </section>
 
       {/* THE WORK */}
