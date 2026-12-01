@@ -33,19 +33,19 @@ const JOBS = [
 // The 29 core specialists (David's final suite, 2026-11-30). Seven more are add-ons, named in the FAQ.
 const DEPTS = [
   ['Your daily rhythm', 'Your Chief of Staff sends a 6 AM brief, builds your call list, sets Monday priorities and sends a Friday scorecard.',
-    ['Chief of Staff', 'Market Report']],
+    [['Chief of Staff', 'Avery'], ['Market Report', 'Theo']]],
   ['New leads', 'Every inquiry is captured, cleaned up, sorted by your rules and ranked so you know who to call first.',
-    ['Lead Intake', 'Lead Router', 'Lead Scorer', 'Missed Call Reply']],
+    [['Lead Intake', 'Priya'], ['Lead Router', 'Marcus'], ['Lead Scorer', 'Jun'], ['Missed Call Reply', 'Rosa']]],
   ['Follow-up', 'First replies go out in seconds, and past clients, leads who stopped replying and open-house visitors all hear from you.',
-    ['First Reply', 'Campaign Builder', 'Reactivation', 'Open House Reply', 'Past Client Check-In']],
+    [['First Reply', 'Eli'], ['Campaign Builder', 'Nadia'], ['Reactivation', 'Sam'], ['Open House Reply', 'Leah'], ['Past Client Check-In', 'Grace']]],
   ['Listings and sellers', 'Everything from the listing appointment packet to the Friday seller update, with every number sourced.',
-    ['Listing Packet', 'Seller Update', 'Feedback Summary', 'Pricing Analyst', 'Neighborhood Brief', 'Listing Copy', 'Open House Planner']],
+    [['Listing Packet', 'Omar'], ['Seller Update', 'Ruby'], ['Feedback Summary', 'Felix'], ['Pricing Analyst', 'Imani'], ['Neighborhood Brief', 'Diego'], ['Listing Copy', 'Clara'], ['Open House Planner', 'Rafi']]],
   ['Buyers and deals', 'Matches for your buyers, offer comparisons, inspection notes, contract dates and a deal folder for every closing.',
-    ['Buyer Match', 'Offer Comparison', 'Inspection Notes', 'Deadline Tracker', 'Deal Folder', 'Transaction Digest', 'Scheduler']],
+    [['Buyer Match', 'Mei'], ['Offer Comparison', 'Owen'], ['Inspection Notes', 'Tess'], ['Deadline Tracker', 'Ravi'], ['Deal Folder', 'Nora'], ['Transaction Digest', 'Wes'], ['Scheduler', 'Lena']]],
   ['Content', 'A short weekly interview with you becomes a month of posts, captions and video scripts in your voice.',
-    ['Content Calendar', 'Social Posts']],
+    [['Content Calendar', 'Kai'], ['Social Posts', 'Zoe']]],
   ['Safeguards', 'Nobody on your do-not-contact list hears from your team, your CRM stays clean, and every ad and post is checked for your license number and brokerage name.',
-    ['Do Not Contact Guard', 'CRM Cleanup', 'Ad Check']],
+    [['Do Not Contact Guard', 'Hugo'], ['CRM Cleanup', 'Ada'], ['Ad Check', 'Iris']]],
 ] as const;
 
 // When each job stopped needing a look, in an example rollout.
@@ -209,6 +209,7 @@ export const AgentsPage: React.FC = () => {
     ['Bring your assistant, free', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full],
   ] as const;
   const bonusTotal = BONUS.reduce((a, b) => a + b[2], 0);
+  let mate = 0; // runs across all 30 team pills so their colors and shapes vary
 
   return (
     <div className="ag" ref={root}>
@@ -253,8 +254,7 @@ export const AgentsPage: React.FC = () => {
             </div>
           </figure>
         </div>
-        <p className="ag-wrap ag-tiny">These are examples of what your team does. Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels.</p>
-      </section>
+              </section>
 
       {/* THE WORK */}
       <section className="ag-work ag-pad" id="work">
@@ -300,7 +300,21 @@ export const AgentsPage: React.FC = () => {
               <div className="ag-dept ag-reveal" key={name}>
                 <h3>{name}</h3>
                 <p>{line}</p>
-                <ul>{people.map(x => <li key={x}>{x}</li>)}</ul>
+                {name === 'Your daily rhythm' && (
+                  <div className="ag-chief">
+                    <img src="/agents/team/avery.svg" alt="" width={112} height={112} />
+                    <p><b>Meet Avery, your Chief of Staff.</b> Every other teammate reports to Avery, so you get one brief, one list and one place to say yes.</p>
+                  </div>
+                )}
+                <ul>{people.map(([role, name]) => {
+                  const k = mate++;
+                  return (
+                    <li key={role} className={`ag-mate c${k % 5} s${k % 3}`}>
+                      <img src={`/agents/team/${name.toLowerCase()}.svg`} alt="" width={34} height={34} loading="lazy" />
+                      <span><b>{name}</b>{role}</span>
+                    </li>
+                  );
+                })}</ul>
               </div>
             ))}
           </div>
@@ -463,7 +477,7 @@ export const AgentsPage: React.FC = () => {
       </section>
 
       <footer className="ag-foot ag-pad">
-        <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon</div>
+        <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon<span className="ag-credit">Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels. Team portraits from Notionists by Zoish.</span></div>
       </footer>
     </div>
   );
@@ -587,7 +601,17 @@ const CSS = `
 .ag-dept h3{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase}
 .ag-dept p{font-size:16px}
 .ag-dept ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto!important}
-.ag-dept li{background:var(--ink);color:var(--cream);border-radius:999px;padding:6px 12px;font:600 14px "DM Sans"}
+.ag-chief{display:flex;gap:16px;align-items:center;margin-top:6px}
+.ag-chief img{width:112px;height:112px;flex:none;border-radius:50%;background:var(--cream);border:3px solid var(--ink)}
+.ag-chief p{font-size:17px;max-width:28em}
+.ag-mate{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;font:600 14px/1.15 "DM Sans";border-radius:999px;background:var(--ink);color:var(--cream)}
+.ag-mate img{width:34px;height:34px;flex:none;border-radius:50%;background:var(--cream);border:2px solid currentColor}
+.ag-mate span{display:flex;flex-direction:column}
+.ag-mate b{font:700 15px "Familjen Grotesk"}
+.ag-mate.c1{background:var(--cob);color:#fff}.ag-mate.c2{background:var(--grn);color:#fff}.ag-mate.c3{background:var(--tom);color:#fff}
+.ag-mate.c4{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.ag-mate.s1{border-radius:14px}.ag-mate.s2{border-radius:14px 999px 999px 14px}
+.ag-credit{display:block;margin-top:6px;opacity:.7;font-size:12px}
 .ag-learn{padding-block:clamp(48px,7vw,104px)}
 .ag-learn-g{display:grid;gap:clamp(28px,4vw,56px)}
 .ag-saved{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
