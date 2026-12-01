@@ -2,6 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { OFFER, money, price } from './agents/offer';
 
 // Hero notifications: what the team finished while the agent was out. All example names.
+// Real moments an agent gets back while the team works (candid photos, Pexels license). The hero cross-fades between them.
+const LIFE = [
+  ['/agents/life1.jpg', 'A couple laughing over dinner at home'],
+  ['/agents/life2.jpg', 'A woman laughing with a friend over coffee'],
+  ['/agents/life3.jpg', 'A dad helping his daughter learn to ride a bike'],
+] as const;
+
 const PINGS = [
   ['✉', 'Friday update sent to your sellers', 'The Garcias at 2231 NE Knott St'],
   ['↩', 'Dana replied: "We\'re thinking about selling in the spring."', 'Past client since 2019. Ready for you to call her.'],
@@ -157,6 +164,12 @@ export const AgentsPage: React.FC = () => {
   const p = price();
   const root = useRef<HTMLDivElement>(null);
   const [pings, setPings] = useState(1);
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setSlide(s => (s + 1) % LIFE.length), 5200);
+    return () => clearInterval(t);
+  }, []);
   const [sel, setSel] = useState(0);
   const [daysLeft, setDaysLeft] = useState<number | null>(null);
   useEffect(() => {
@@ -228,7 +241,10 @@ export const AgentsPage: React.FC = () => {
             </p>
           </div>
           <figure className="ag-photo">
-            <img src="/agents/porch.jpg" alt="A lit front porch with a red door at dusk" width={1400} height={933} />
+            {LIFE.map(([src, alt], i) => (
+              <img key={src} src={src} alt={alt} width={1400} height={933} className={i === slide ? 'on' : ''}
+                loading={i === 0 ? 'eager' : 'lazy'} />
+            ))}
             <span className="ag-count">Example: tasks your team finished since you opened this page: {pings}</span>
             <div className="ag-pings" aria-live="polite">
               {shown.map(({ n, p: [i, t, s] }) => (
@@ -237,7 +253,7 @@ export const AgentsPage: React.FC = () => {
             </div>
           </figure>
         </div>
-        <p className="ag-wrap ag-tiny">These are examples of what your team does. Photo by Brett Sayles on Pexels.</p>
+        <p className="ag-wrap ag-tiny">These are examples of what your team does. Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels.</p>
       </section>
 
       {/* THE WORK */}
@@ -535,7 +551,8 @@ const CSS = `
 .ag-faces img{width:36px;height:36px;border-radius:50%;border:2px solid var(--cream);object-fit:cover;margin-right:-8px}
 .ag-faces span{margin-left:18px}
 .ag-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/3.7;background:var(--ox)}
-.ag-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ag-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.4s ease}
+.ag-photo img.on{opacity:1}
 .ag-count{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--sun);border-radius:999px;padding:8px 14px;font:600 14px "DM Sans"}
 .ag-pings{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
 .ag-ping{background:var(--cream);color:var(--ink);border-radius:16px;padding:10px 14px;font:500 15px/1.3 "DM Sans";display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(22,10,8,.25);animation:ag-pop .45s cubic-bezier(.2,1.4,.4,1) both}
