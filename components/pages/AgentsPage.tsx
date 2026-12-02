@@ -484,7 +484,7 @@ export const AgentsPage: React.FC = () => {
       {/* THE TEAM */}
       <section className="ag-roster ag-pad">
         <div className="ag-wrap">
-          <h2 className="ag-h2">Meet your team: <span className="ag-num">{DEPTS.reduce((n, d) => n + d[2].length, 0)}</span> specialists.</h2>
+          <h2 className="ag-h2">Meet your team: <span className="ag-num ag-num-line">{DEPTS.reduce((n, d) => n + d[2].length, 0)} specialists.</span></h2>
           <p className="ag-lede">
             Avery, your Chief of Staff, is the only one you talk to. Tell Avery what you need and the right specialist prepares it.
             You approve it or make an edit, and Avery saves that preference for next time. One brief instead of a dozen apps.
@@ -944,6 +944,7 @@ const CSS = `
 
 .ag-roster{padding-block:clamp(48px,7vw,104px)}
 .ag-num{font:900 1.25em/1 "Big Shoulders Display";color:var(--red)}
+.ag-num-line{display:block;font-size:clamp(44px,12vw,112px);line-height:.95;text-transform:uppercase;letter-spacing:.005em;margin-top:4px;white-space:nowrap}
 .ag-depts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:28px}
 .ag-dept{border:3px solid var(--ink);border-radius:20px;padding:20px;background:#fff;display:flex;flex-direction:column;gap:10px}
 .ag-dept:first-child{background:var(--sun)}
