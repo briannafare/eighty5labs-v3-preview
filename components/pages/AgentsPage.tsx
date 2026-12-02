@@ -557,12 +557,12 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-guides ag-pad">
         <div className="ag-wrap ag-guides-wrap">
           <div>
-          <h2 className="ag-h2">Your guides: two people who've spent their careers next to agents.</h2>
+          <h2 className="ag-h2">Your guides: three real people behind your AI team.</h2>
           <p className="ag-lede">
-            Between us, we've worked beside real estate agents for more than 30 years as mortgage loan officers. We know your week
+            Two of us have worked beside real estate agents for more than 30 years as mortgage loan officers. We know your week
             because we're on the other end of it: the Friday seller calls, the Sunday open houses, the past clients you meant to call.
             Then we built AI teams for our own businesses first. Our mortgage team's AI answers borrowers day and night, and Rinse It Off,
-            the exterior cleaning company Bri co-owns, books jobs through its own AI receptionist. Everything we set up for you, we use
+            the exterior cleaning company Bri and Alstun co-own, books jobs through its own AI receptionist. Everything we set up for you, we use
             ourselves. One of us is on every live call.
           </p>
           </div>
@@ -579,6 +579,13 @@ export const AgentsPage: React.FC = () => {
               <figcaption>
                 <b>David Chandler</b>
                 <span>Co-founder. More than 20 years as a mortgage loan officer, working with agents on jumbo, new construction and self-employed buyers. He leads strategy and client relationships.</span>
+              </figcaption>
+            </figure>
+            <figure className="ag-guide">
+              <img src="/agents/alstun-lg.jpg" alt="Alstun Thurman" width={800} height={800} loading="lazy" />
+              <figcaption>
+                <b>Alstun Thurman</b>
+                <span>Operations. Alstun co-runs Rinse It Off and handles the details behind everything we build, from setup to the connections that keep your team running. If a detail matters, he's already on it. He's who you'll hear from most while your team gets set up.</span>
               </figcaption>
             </figure>
           </div>
@@ -1004,7 +1011,7 @@ const CSS = `
 .ag-guides .ag-lede{color:#f1e4dc}
 .ag-guides .ag-lede{max-width:44em}
 .ag-guides-wrap{display:grid;gap:clamp(24px,4vw,48px)}
-@media(min-width:1000px){.ag-guides-wrap{grid-template-columns:1.1fr 1fr;align-items:center}}
+@media(min-width:1000px){.ag-guides .ag-guides-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ag-guides .ag-lede{max-width:52em}}
 .ag-guides-g{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:520px){.ag-guides-g{grid-template-columns:1fr}.ag-guides .ag-guide{display:grid;grid-template-columns:118px 1fr}.ag-guides .ag-guide img{height:100%;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}.ag-guide figcaption{padding:12px 14px;font-size:14px}.ag-guide b{font-size:19px}}
 .ag-guide{margin:0;background:#fff;color:var(--ink);border:3px solid var(--cream);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--sun)}
