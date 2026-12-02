@@ -669,7 +669,7 @@ const CSS = `
 .ag-hero{background:var(--red);color:var(--cream);padding-block:clamp(24px,5vw,72px) 28px}
 .ag-hero-g{display:grid;gap:18px clamp(28px,4vw,56px);grid-template-areas:"h" "p" "c"}
 .ag-hero-h{grid-area:h}.ag-hero-copy{grid-area:c}.ag-hero-g .ag-photo{grid-area:p}
-@media(max-width:899px){.ag-hero .ag-h1{font-size:clamp(36px,9.6vw,56px)}.ag-hero .ag-photo{aspect-ratio:16/10}.ag-hero-copy{display:flex;flex-direction:column;align-items:flex-start}.ag-hero-copy .ag-lede{order:3;margin-top:18px}.ag-hero-copy .ag-btn{margin-top:0}.ag-hero-copy .ag-price-line{margin-top:10px}.ag-ping:nth-child(n+2),.ag-count{display:none}.ag-pings{left:10px;right:10px;bottom:10px}.ag-ping{padding:8px 12px;font-size:14px}.ag-ping small{font-size:12px}}
+@media(max-width:899px){.ag-hero .ag-h1{font-size:clamp(36px,9.6vw,56px)}.ag-hero .ag-photo{aspect-ratio:16/10}.ag-hero-copy{display:flex;flex-direction:column;align-items:flex-start}.ag-hero-copy .ag-lede{order:3;margin-top:18px}.ag-hero-copy .ag-btn{margin-top:0}.ag-hero-copy .ag-price-line{margin-top:10px}.ag-ping:nth-child(n+2),.ag-count{display:none}.ag-hero .ag-pings{left:10px;right:10px;bottom:10px}.ag-hero .ag-ping{padding:8px 12px;font-size:14px;line-height:1.25}.ag-hero .ag-ping small{font-size:12px}}
 .ag-price-line{margin-top:14px;font-weight:600}
 .ag-faces{display:flex;align-items:center;margin-top:20px;font-size:15px}
 .ag-faces img{width:36px;height:36px;border-radius:50%;border:2px solid var(--cream);object-fit:cover;margin-right:-8px}
