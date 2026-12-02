@@ -229,8 +229,8 @@ export const AgentsPage: React.FC = () => {
     ['Lead follow-up, past-client care and reactivation, the work of a part-time assistant', 11940],
     ['Contract dates, deal folders and transaction updates for 12 closings', 4800],
     ['Listing launches, social posts and video scripts', 6000],
-    ['Four live setup calls with Bri and David', OFFER.setup.full],
-    ['Two live group calls every month', 1788],
+    ['Four weeks of live, guided setup', OFFER.setup.full],
+    ['Live group coaching, twice a month, all year', 1788],
     ['Every new specialist and tool we build', 'Included'],
   ];
   const stackTotal = STACK.reduce((a, [, v]) => a + (typeof v === 'number' ? v : 0), 0) + bonusTotal;
@@ -260,11 +260,7 @@ export const AgentsPage: React.FC = () => {
             <p className="ag-price-line">
               Founding members: {money(p.monthly)} a month, no setup fee. The price goes up after {OFFER.foundingEnds}.
             </p>
-            <p className="ag-faces">
-              <img src="/agents/bri.jpg" alt="Bri Lindley" width={36} height={36} />
-              <img src="/agents/david.jpg" alt="David Chandler" width={36} height={36} />
-              <span>Bri and David run every session, live.</span>
-            </p>
+            <p className="ag-hero-real">Real people set it up with you on live calls.</p>
           </div>
           <figure className="ag-photo">
             {LIFE.map(([src, alt], i) => (
@@ -418,7 +414,7 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-weeks ag-pad">
         <div className="ag-wrap">
           <h2 className="ag-h2">It's already built. Four live calls show you how to use it.</h2>
-          <p className="ag-lede">Start with your past clients. On the first call, Bri and David connect your email, calendar and CRM, and you read Avery's first drafts together. You approve or edit each one. The next three calls add leads, listings and closings, one at a time. Bring your assistant at no extra charge, and every session is recorded.</p>
+          <p className="ag-lede">Start with your past clients. On the first call, we connect your email, calendar and CRM, and you read Avery's first drafts together. You approve or edit each one. The next three calls add leads, listings and closings, one at a time. Bring your assistant at no extra charge, and every session is recorded.</p>
           <ol className="ag-wgrid">
             {WEEKS.map(([k, t, b]) => (
               <li key={k} className="ag-reveal"><span>{k}</span><h3>{t}</h3><p>{b}</p></li>
@@ -428,19 +424,34 @@ export const AgentsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* WHO */}
-      <section className="ag-who ag-pad">
-        <div className="ag-wrap ag-who-g">
-          <div className="ag-who-pics">
-            <img src="/agents/bri.jpg" alt="Bri Lindley" width={240} height={240} loading="lazy" />
-            <img src="/agents/david.jpg" alt="David Chandler" width={240} height={240} loading="lazy" />
-          </div>
+      {/* YOUR GUIDES */}
+      <section className="ag-guides ag-pad">
+        <div className="ag-wrap ag-guides-wrap">
           <div>
-            <h2 className="ag-h2">Who's behind it</h2>
-            <p className="ag-lede">
-              We're Bri Lindley and David Chandler. We run our own businesses on systems like this one, and we run every
-              cohort call ourselves, so you're never handed off to a help desk.
-            </p>
+          <h2 className="ag-h2">Your guides: two people who've spent their careers next to agents.</h2>
+          <p className="ag-lede">
+            Between us, we've worked beside real estate agents for more than 30 years as mortgage loan officers. We know your week
+            because we're on the other end of it: the Friday seller calls, the Sunday open houses, the past clients you meant to call.
+            Then we built AI teams for our own businesses first. Our mortgage team's AI answers borrowers day and night, and Rinse It Off,
+            the exterior cleaning company Bri co-owns, books jobs through its own AI receptionist. Everything we set up for you, we use
+            ourselves. One of us is on every live call.
+          </p>
+          </div>
+          <div className="ag-guides-g">
+            <figure className="ag-guide">
+              <img src="/agents/bri-lg.jpg" alt="Bri Lindley" width={800} height={800} loading="lazy" />
+              <figcaption>
+                <b>Bri Lindley</b>
+                <span>Co-founder. Mortgage loan officer for 11 years, after nine years as a product manager building medical devices. She designs and builds every system eighty5labs runs.</span>
+              </figcaption>
+            </figure>
+            <figure className="ag-guide">
+              <img src="/agents/david-lg.jpg" alt="David Chandler" width={800} height={800} loading="lazy" />
+              <figcaption>
+                <b>David Chandler</b>
+                <span>Co-founder. More than 20 years as a mortgage loan officer, working with agents on jumbo, new construction and self-employed buyers. He leads strategy and client relationships.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -505,7 +516,7 @@ export const AgentsPage: React.FC = () => {
             {p.founding && <p className="ag-was">After {OFFER.foundingEnds}: <s>{money(OFFER.setup.full)}</s></p>}
             <ul className="ag-incl-list">
               <li>Your whole AI team, working every week in your voice</li>
-              <li>Four live calls with Bri and David to plug it in and learn it</li>
+              <li>Four weeks of live, guided setup</li>
               <li>Founding bonuses worth {money(bonusTotal)} in your first year</li>
               <li>Two live group calls a month and every new tool we build</li>
               <li>Your founding price, locked for as long as you stay: {money(lockValue)} a year you keep</li>
@@ -514,7 +525,7 @@ export const AgentsPage: React.FC = () => {
           </div>
           <div>
             <h2 className="ag-h2">Get your team</h2>
-            <p className="ag-lede">Founding pricing ends {OFFER.foundingEnds}. Pay today, and Bri or David texts you within one business day with your first call time.</p>
+            <p className="ag-lede">Founding pricing ends {OFFER.foundingEnds}. Pay today, and one of us texts you within one business day with your first call time.</p>
             <OrderForm bonusTotal={bonusTotal} />
             <div className="ag-promise">
               <span className="ag-promise-seal" aria-hidden="true">✓</span>
@@ -597,7 +608,7 @@ export const AgentsPromisePage: React.FC = () => (
         <p>Within 14 days of your fourth call, text or email us and tell us which of the three jobs isn't drafting in your voice yet. We'll book one-on-one sessions with you and work on it until it is. Your monthly payments pause from the day you tell us until it's working.</p>
         <h2>What "in your voice" means</h2>
         <p>Drafts that use your words and the changes you've saved, ready for you to approve or adjust. Your team keeps getting better with every edit you make, so early drafts improving over time is part of how it works.</p>
-        <p className="ag-tiny">Questions about the promise? Ask on your first call, or text Bri or David.</p>
+        <p className="ag-tiny">Questions about the promise? Ask on your first call, or text us.</p>
         <a className="ag-btn ag-btn-ink" href="/agents#join">Back to get your team</a>
       </div>
     </section>
@@ -621,7 +632,7 @@ export const AgentsWelcomePage: React.FC = () => (
           <p><b>Avery, your Chief of Staff, is getting your team ready.</b> After your first call, your 6 AM brief starts arriving every morning.</p>
         </div>
         <ol className="ag-next" id="next">
-          <li><b>Within one business day,</b> Bri or David will text you to set the time for your first live call.</li>
+          <li><b>Within one business day,</b> one of us will text you to set the time for your first live call.</li>
           <li><b>On that first call,</b> we plug your team into your email, calendar and CRM, and you'll see it write to your past clients.</li>
           <li><b>Over the next three weeks,</b> we add your leads, listings and closings, one call at a time, and every call is recorded.</li>
         </ol>
@@ -757,11 +768,6 @@ const CSS = `
 .ag-wgrid p{font-size:16px}
 .ag-after{margin-top:22px;font-weight:600;max-width:40em}
 
-.ag-who{background:var(--red);color:var(--cream);padding-block:clamp(40px,6vw,80px)}
-.ag-who-g{display:grid;gap:24px;align-items:center}
-.ag-who-pics{display:flex}
-.ag-who-pics img{width:clamp(96px,12vw,140px);height:clamp(96px,12vw,140px);border-radius:50%;object-fit:cover;border:4px solid var(--cream);margin-right:-18px}
-@media(min-width:800px){.ag-who-g{grid-template-columns:auto 1fr;gap:56px}}
 
 .ag-seat{background:var(--sun);padding-block:clamp(48px,7vw,104px)}
 .ag-seat-g{display:grid;gap:clamp(28px,4vw,56px)}
@@ -840,6 +846,17 @@ const CSS = `
 .ag-av{display:inline-block;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--ink)}
 .ag-av-lg{border-width:3px}
 .ag-av img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12) brightness(1.06);mix-blend-mode:multiply}
+.ag-hero-real{margin-top:14px;font-size:15px;opacity:.9}
+.ag-guides{padding-block:clamp(48px,7vw,104px)}
+.ag-guides .ag-lede{max-width:44em}
+.ag-guides-wrap{display:grid;gap:clamp(24px,4vw,48px)}
+@media(min-width:1000px){.ag-guides-wrap{grid-template-columns:1.1fr 1fr;align-items:center}}
+.ag-guides-g{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:520px){.ag-guides-g{grid-template-columns:1fr}}
+.ag-guide{margin:0;background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden}
+.ag-guide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:3px solid var(--ink)}
+.ag-guide figcaption{padding:14px 16px 18px;display:grid;gap:6px;font-size:15px}
+.ag-guide b{font:700 22px "Familjen Grotesk"}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
