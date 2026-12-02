@@ -680,7 +680,7 @@ export const AgentsPage: React.FC = () => {
               <img src="/agents/alstun-lg.jpg" alt="Alstun Thurman" width={800} height={800} loading="lazy" />
               <figcaption>
                 <b>Alstun Thurman</b>
-                <span>Operations. Alstun co-runs Rinse It Off and handles the details behind everything we build, from setup to the connections that keep your team running. If a detail matters, he's already on it. He's who you'll hear from most while your team gets set up.</span>
+                <span>Operations. Alstun co-owns Rinse It Off, an exterior cleaning company in the Portland area, and runs its field operations: the crews, the schedule and every job on the calendar. Here he handles the details behind everything we build, from setup to the connections that keep your team running. If a detail matters, he's already on it, and he's who you'll hear from most while your team gets set up.</span>
               </figcaption>
             </figure>
           </div>
