@@ -217,7 +217,7 @@ const StickyBuy: React.FC = () => {
 // A buy button between sections, for readers who are ready before the end of the page.
 const InlineCTA: React.FC<{ label: string; dark?: boolean }> = ({ label, dark }) => (
   <div className={`ag-wrap ag-icta${dark ? ' ag-icta-dark' : ''}`}>
-    <a className={`ag-btn ${dark ? 'ag-btn-sun' : 'ag-btn-ink'}`} href="#join">{label}</a>
+    <a className="ag-btn ag-buy" href="#join">{label}<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
     <span>Founding price: {money(price().monthly)} a month, no setup fee, until {OFFER.foundingEnds}.</span>
   </div>
 );
@@ -624,7 +624,7 @@ export const AgentsPage: React.FC = () => {
             <p className="ag-vsave"><span>You save {money(bonusTotal)}</span> in your first year. Every bonus is included with your {money(p.monthly)} a month membership.</p>
           </div>
         </div>
-        <InlineCTA label="Lock in my bonuses and $497 price" dark />
+        <InlineCTA label="Lock in my bonuses" dark />
       </section>
 
       {/* FOUR WEEKS */}
@@ -794,7 +794,7 @@ export const AgentsPage: React.FC = () => {
       </section>
 
       <footer className="ag-foot ag-pad">
-        <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon<span className="ag-credit">Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels. Teammate portraits are AI-generated.</span></div>
+        <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon<span className="ag-credit">Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels.</span></div>
       </footer>
       <StickyBuy />
       <ExitNudge />
@@ -1123,9 +1123,9 @@ const CSS = `
 .ag-guides .ag-lede{color:#f1e4dc}
 .ag-guides .ag-lede{max-width:44em}
 .ag-guides-wrap{display:grid;gap:clamp(24px,4vw,48px)}
-@media(min-width:1000px){.ag-guides .ag-guides-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ag-guides .ag-lede{max-width:52em}}
+@media(min-width:700px){.ag-guides .ag-guides-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ag-guides .ag-lede{max-width:52em}}
 .ag-guides-g{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:520px){.ag-guides-g{grid-template-columns:1fr}.ag-guides .ag-guide{display:grid;grid-template-columns:118px 1fr}.ag-guides .ag-guide img{height:100%;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}.ag-guide figcaption{padding:12px 14px;font-size:14px}.ag-guide b{font-size:19px}}
+@media(max-width:520px){.ag-guides-g{grid-template-columns:1fr}.ag-guides .ag-guide{display:grid;grid-template-columns:118px 1fr}.ag-guides .ag-guide img{width:118px;height:118px;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%;align-self:start;border-bottom:3px solid var(--ink);border-right:3px solid var(--ink);border-bottom-right-radius:14px}.ag-guide figcaption{padding:12px 14px;font-size:14px}.ag-guide b{font-size:19px}}
 .ag-guide{margin:0;background:#fff;color:var(--ink);border:3px solid var(--cream);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--sun)}
 .ag-guide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:3px solid var(--ink)}
 .ag-guide figcaption{padding:14px 16px 18px;display:grid;gap:6px;font-size:15px}
@@ -1210,10 +1210,16 @@ const CSS = `
 .ag-r2-est{margin-top:10px!important;font-size:12.5px;color:#7a6a65}
 @media(max-width:520px){.ag-receipt2 li{grid-template-columns:1fr 1fr}.ag-receipt2 li b{grid-column:1/-1}}
 .ag-promise + .ag-promise{margin-top:10px}
-.ag-icta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:clamp(26px,4vw,40px)}
-.ag-icta .ag-btn{margin:0!important}
-.ag-icta span{font-size:14px;font-weight:600;color:#5a4a45}
-.ag-icta-dark span{color:#f1e4dc}
+.ag-icta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:clamp(28px,4vw,44px)}
+.ag-buy{margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--red);color:#fff;font:700 18px/1.2 "DM Sans";padding:18px 30px;border-radius:999px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.ag-buy:hover{transform:translate(-1px,-1px);box-shadow:7px 7px 0 var(--ink)}
+.ag-buy:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.ag-buy-arrow{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--red);font-size:18px;flex:none}
+.ag-icta-dark .ag-buy{border-color:var(--cream);box-shadow:5px 5px 0 var(--sun)}
+.ag-icta-dark .ag-buy:hover{box-shadow:7px 7px 0 var(--sun)}.ag-icta-dark .ag-buy:active{box-shadow:1px 1px 0 var(--sun)}
+.ag-icta span:not(.ag-buy-arrow){font-size:14px;font-weight:600;color:#5a4a45}
+.ag-icta-dark span:not(.ag-buy-arrow){color:#f1e4dc}
+@media(max-width:699px){.ag-icta{flex-direction:column;align-items:stretch;text-align:center}.ag-buy{width:100%;font-size:18px;padding:18px 20px}.ag-icta span:not(.ag-buy-arrow){font-size:13.5px}}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
