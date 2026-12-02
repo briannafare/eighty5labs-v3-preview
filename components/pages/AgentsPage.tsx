@@ -439,6 +439,7 @@ export const AgentsPage: React.FC = () => {
                     <p><b>Meet Avery, your Chief of Staff.</b> Every other teammate reports to Avery, so you get one brief, one list and one place to say yes.</p>
                   </div>
                 )}
+                <p className="ag-mates-k">{people.length === 1 ? 'The AI teammate who handles this' : `The ${people.length} AI teammates who handle this`}</p>
                 <ul>{people.map(([task, name]) => {
                   const k = mate++;
                   return (
@@ -1063,6 +1064,7 @@ const CSS = `
 .ag-log ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
 .ag-log li{display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:14px;line-height:1.4;border-left:2px solid var(--sun);padding-left:10px}
 .ag-log time{font:500 12px "JetBrains Mono",monospace;color:var(--sun);padding-top:2px}
+.ag-mates-k{font:700 11.5px "DM Sans"!important;text-transform:uppercase;letter-spacing:.06em;color:#6b5a55;margin-top:6px!important;padding-top:10px;border-top:1px dashed rgba(22,10,8,.25)}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
