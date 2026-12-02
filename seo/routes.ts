@@ -50,6 +50,11 @@ const STATIC_META: Record<string, PageMeta> = {
     description: 'Past-client check-ins, seller updates, instant lead replies and more, done every week in your voice by an AI team that eighty5labs builds, runs and keeps improving.',
     noindex: true,
   },
+  '/agents/promise': {
+    title: `The Up-and-Running Promise | ${BASE}`,
+    description: 'How the eighty5labs AI team promise works.',
+    noindex: true,
+  },
   '/agents/welcome': {
     title: `Welcome to your team | ${BASE}`,
     description: 'What happens next after you join.',

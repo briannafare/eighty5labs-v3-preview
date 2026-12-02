@@ -165,6 +165,7 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
           <div className="ag-sum-row ag-sum-tot"><span>Due today</span><span>{money(today)}</span></div>
           <p className="ag-note">Then {money(p.monthly)} a month, locked for as long as you stay.</p>
           <a className="ag-btn ag-btn-ink ag-btn-wide" href={pay}>Pay {money(today)} and start my team</a>
+          <p className="ag-note"><b>Covered by the Up-and-Running Promise.</b></p>
           <p className="ag-secure">🔒 Secure checkout. Your card statement will say RINSE IT OFF, the other company Bri co-owns.</p>
           <button type="button" className="ag-back" onClick={() => setStep(1)}>Change my details</button>
         </div>
@@ -215,7 +216,7 @@ export const AgentsPage: React.FC = () => {
   const total = JOBS.reduce((a, j) => a + j[2], 0);
   const lockValue = (OFFER.monthly.full - OFFER.monthly.founding) * 12;
   const BONUS = [
-    ['The Voice Vault', '457 researched copywriting voices, from Paul Arden to Oatly to Ramit Sethi, each broken down into the moves that make it work. We pick the ones that fit you and build your personal voice guide from them, and that guide is yours to keep.', 1500, 'one time', 'What a freelance copywriter charges for a brand voice guide'],
+    ['The Voice Vault', '457 researched copywriting voices, from Paul Arden to Oatly to Ramit Sethi, each broken down into the moves that make it work. We pick the ones that fit you and build your personal voice guide from them, and that guide is yours to keep.', 2500, 'one time', 'What a freelance copywriter charges for a brand voice guide, plus the library'],
     ['The Robot-Writing Scrubber', 'Our checklist of more than 40 patterns that make writing sound like AI. It is built into your team, so every message is checked before you see it. You can use it on your own writing too: hand Avery any draft, and it comes back without the robot phrases.', 12, 'a month', 'What writing-check tools charge'],
     ['The Listing Appointment Playbook', 'For every objection a seller raises, from "Another agent will list it higher" to "We\'ll wait until spring," it shows the worry underneath it, the psychology behind it, and how the best negotiators handle it, drawn from our research on negotiation, influence and behavior. Before each appointment, your team tailors it to that house, that street and your comps, and it keeps improving as we learn which answers win listings.', 259, 'one time', 'What a real estate negotiation certification costs'],
     ['The Weekly Trend Report', 'Every week, the posts outperforming inside and outside real estate, with why each one worked and how to use the format. It brings in new creators as trends change, and your team writes your posts from it.', 29, 'a month', 'Priced like a paid weekly newsletter'],
@@ -223,6 +224,16 @@ export const AgentsPage: React.FC = () => {
   ] as const;
   // First-year value: one-time prices once, monthly prices for 12 months.
   const bonusTotal = BONUS.reduce((a, b) => a + (b[3] === 'a month' ? b[2] * 12 : b[2]), 0);
+  // The core work, valued at what it costs to hire it done for a year.
+  const STACK: [string, number | string][] = [
+    ['Lead follow-up, past-client care and reactivation, the work of a part-time assistant', 11940],
+    ['Contract dates, deal folders and transaction updates for 12 closings', 4800],
+    ['Listing launches, social posts and video scripts', 6000],
+    ['Four live setup calls with Bri and David', OFFER.setup.full],
+    ['Two live group calls every month', 1788],
+    ['Every new specialist and tool we build', 'Included'],
+  ];
+  const stackTotal = STACK.reduce((a, [, v]) => a + (typeof v === 'number' ? v : 0), 0) + bonusTotal;
   let mate = 0; // runs across all 30 team pills so their colors and shapes vary
 
   return (
@@ -240,7 +251,7 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-hero ag-pad">
         <div className="ag-wrap ag-hero-g">
           <div>
-            <h1 className="ag-h1">Your past clients miss you. Probably.</h1>
+            <h1 className="ag-h1">Keep your past clients close, even when your calendar is full.</h1>
             <p className="ag-lede">
               They'd hear from you every month if you had a spare afternoon. You don't. So we built you an AI team that
               keeps working while you're at a showing, at dinner or asleep.
@@ -434,6 +445,27 @@ export const AgentsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* EVERYTHING YOU GET */}
+      <section className="ag-work ag-pad">
+        <div className="ag-wrap ag-stack-g">
+          <div>
+            <h2 className="ag-h2 ag-shout">Everything you get.</h2>
+            <p className="ag-lede">This is the work most agents would need to hire three people and a coach to get done. Your team does it every week, and it gets better at it every month.</p>
+          </div>
+          <aside className="ag-receipt">
+            <h3>Your first year</h3>
+            <ul>
+              {STACK.map(([item, v]) => (
+                <li key={item}><span>{item}</span><span className="n">{typeof v === 'number' ? money(v) : v}</span></li>
+              ))}
+              <li><span>Five founding bonuses</span><span className="n">{money(bonusTotal)}</span></li>
+            </ul>
+            <div className="ag-tot"><span>Total value</span><span><s>{money(stackTotal)}</s></span></div>
+            <div className="ag-tot ag-tot-you"><span>Your founding price</span><span>{money(p.monthly)}/mo</span></div>
+          </aside>
+        </div>
+      </section>
+
       {/* FOUNDING PRICE, LOCKED */}
       {p.founding && (
         <section className="ag-lock ag-pad">
@@ -484,6 +516,10 @@ export const AgentsPage: React.FC = () => {
             <h2 className="ag-h2">Get your team</h2>
             <p className="ag-lede">Founding pricing ends {OFFER.foundingEnds}. Pay today, and Bri or David texts you within one business day with your first call time.</p>
             <OrderForm bonusTotal={bonusTotal} />
+            <div className="ag-promise">
+              <span className="ag-promise-seal" aria-hidden="true">✓</span>
+              <p><b>The Up-and-Running Promise.</b> By the end of your fourth call, your team will be drafting your past-client check-ins, Friday seller updates and new-lead replies in your voice. If it isn't, we keep working with you one-on-one at no charge, and you don't pay another month until it is. <a className="ag-terms-link" href="/agents/promise">See the terms</a></p>
+            </div>
           </div>
         </div>
       </section>
@@ -537,6 +573,36 @@ const Upsell: React.FC = () => {
     </div>
   );
 };
+
+// Terms of the Up-and-Running Promise, linked from the order section.
+export const AgentsPromisePage: React.FC = () => (
+  <div className="ag">
+    <link rel="stylesheet" precedence="default"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" />
+    <style>{CSS}</style>
+    <header className="ag-top ag-pad"><a className="ag-mark" href="/agents">eighty5labs</a><a className="ag-top-cta" href="/agents#join">Get your team</a></header>
+    <section className="ag-terms ag-pad">
+      <div className="ag-wrap">
+        <h1 className="ag-h2">The Up-and-Running Promise</h1>
+        <p className="ag-lede">By the end of your fourth live call, your team will be drafting your past-client check-ins, Friday seller updates and new-lead replies in your voice. If it isn't, we keep working with you one-on-one at no charge, and you don't pay another month until it is.</p>
+        <h2>What you do</h2>
+        <p>Your team learns from you, so the promise covers members who take part in the setup:</p>
+        <ol>
+          <li>Join all four live calls, or watch each recording within 7 days of the call.</li>
+          <li>Connect your email, calendar and CRM during week one.</li>
+          <li>Share at least 10 emails or texts you've written to clients, so your team can learn how you write.</li>
+          <li>Review and edit your team's drafts at least twice a week during the four weeks.</li>
+        </ol>
+        <h2>How to use it</h2>
+        <p>Within 14 days of your fourth call, text or email us and tell us which of the three jobs isn't drafting in your voice yet. We'll book one-on-one sessions with you and work on it until it is. Your monthly payments pause from the day you tell us until it's working.</p>
+        <h2>What "in your voice" means</h2>
+        <p>Drafts that use your words and the changes you've saved, ready for you to approve or adjust. Your team keeps getting better with every edit you make, so early drafts improving over time is part of how it works.</p>
+        <p className="ag-tiny">Questions about the promise? Ask on your first call, or text Bri or David.</p>
+        <a className="ag-btn ag-btn-ink" href="/agents#join">Back to get your team</a>
+      </div>
+    </section>
+  </div>
+);
 
 // Where the GoHighLevel checkout sends a buyer after they pay (payment link redirect).
 export const AgentsWelcomePage: React.FC = () => (
@@ -729,6 +795,19 @@ const CSS = `
 .ag-sum-tot{font:900 26px "Big Shoulders Display";text-transform:uppercase;border-bottom:0}
 .ag-secure{font-size:13px;color:#555}
 .ag-back{background:none;border:0;padding:0;font:600 14px "DM Sans";color:var(--ink);text-decoration:underline;cursor:pointer;justify-self:start}
+.ag-stack-g{display:grid;gap:clamp(28px,4vw,48px)}
+@media(min-width:900px){.ag-stack-g{grid-template-columns:1fr 1fr;align-items:start}}
+.ag-tot-you{color:var(--red)}
+.ag-promise{display:flex;gap:14px;align-items:flex-start;margin-top:22px;background:var(--cream);border:3px dashed var(--ink);border-radius:18px;padding:16px}
+.ag-promise-seal{flex:none;width:46px;height:46px;border-radius:50%;background:var(--grn);color:#fff;display:grid;place-items:center;font:900 24px "Big Shoulders Display";border:3px solid var(--ink)}
+.ag-promise p{font-size:16px}
+.ag-terms-link{display:block;margin-top:6px;font-size:13px;color:var(--ink);text-decoration:underline}
+.ag-terms{padding-block:clamp(40px,7vw,96px)}
+.ag-terms .ag-wrap{max-width:760px}
+.ag-terms h2{font:700 24px "Familjen Grotesk";margin-top:32px!important}
+.ag-terms p,.ag-terms li{font-size:17px;margin-top:10px!important}
+.ag-terms ol{padding-left:1.2em;margin-top:10px!important}
+.ag-terms .ag-btn{margin-top:28px}
 .ag-incl-list{margin-top:18px!important;padding-left:0;list-style:none;display:grid;gap:8px;font-size:16px}
 .ag-incl-list li::before{content:"✓ ";font-weight:700;color:var(--grn)}
 .ag-welcome{min-height:80svh;padding-block:clamp(40px,8vw,120px)}
