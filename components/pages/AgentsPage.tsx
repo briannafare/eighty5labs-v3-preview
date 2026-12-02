@@ -64,12 +64,12 @@ const WEEKS = [
 ];
 
 const FAQ = [
-  ['Will it sound like me?', "Yes. It learns from emails you've already sent and from every change you make, and every message goes through our check for AI-sounding writing first."],
+  ['Will it sound like me?', "Yes. It learns from emails you've already sent and from every change you make."],
   ['Will it send things without asking me?', "Only if you want it to. Every job starts by showing you its work for your okay. As it learns your edits you'll check less, and if a job ever earns your trust, you can let it run on its own. If you'd rather approve everything forever, that works too."],
   ['Are these real people?', "No. It's AI we've built for real estate agents and set up for your business. Our own agents watch over it in the background, fix anything that breaks and add new tools as we build them."],
   ['Do I need to be technical?', "No. It's already built. On the calls we plug it in with you and show you how to use it. If you can sign in to your CRM and your email, you're set."],
   ['Which CRM and email does it work with?', 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.'],
-  ["What happens to my clients' information?", 'It stays in your own accounts and your own AI plan. We never sell it or use it for anyone else.'],
+  ["What happens to my clients' information?", 'It stays in your own accounts and your own AI plan.'],
   ['What else will I pay for?', 'Your own AI plan, paid directly to the provider. Nothing else.'],
   ['Can I add more specialists?', 'Yes. At checkout you can add the Listing Appointment Roleplay pack ($49 once), and right after you join you can add local search and AI visibility ($149 a month). Once your team is running, you can also add an expired-listings finder ($149 a month), an AI video version of you ($99 a month), advanced CRM workflows ($79 a month) and a lead router for teams ($149 a month per team).'],
   ["What if we're a team of agents?", "Every agent on your team gets their own AI team, at a team price. Text or email us and we'll quote it."],
@@ -217,7 +217,7 @@ export const AgentsPage: React.FC = () => {
   const BONUS = [
     ['The Voice Vault', '457 researched copywriting voices, from Paul Arden to Oatly to Ramit Sethi, each broken down into the moves that make it work. We pick the ones that fit you and build your personal voice guide from them, and that guide is yours to keep.', 1500, 'one time', 'What a freelance copywriter charges for a brand voice guide'],
     ['The Robot-Writing Scrubber', 'Our checklist of more than 40 patterns that make writing sound like AI. It is built into your team, so every message is checked before you see it. You can use it on your own writing too: hand Avery any draft, and it comes back without the robot phrases.', 12, 'a month', 'What writing-check tools charge'],
-    ['The Listing Appointment Playbook', 'Not a script sheet. For every objection a seller raises, from "Another agent will list it higher" to "We\'ll wait until spring," it shows what the seller is really worried about, the psychology behind it, and how the best negotiators handle it, drawn from our research on negotiation, influence and behavior. Before each appointment, your team tailors it to that house, that street and your comps, and it keeps improving as we learn which answers win listings.', 259, 'one time', 'What a real estate negotiation certification costs'],
+    ['The Listing Appointment Playbook', 'For every objection a seller raises, from "Another agent will list it higher" to "We\'ll wait until spring," it shows what the seller is really worried about, the psychology behind it, and how the best negotiators handle it, drawn from our research on negotiation, influence and behavior. Before each appointment, your team tailors it to that house, that street and your comps, and it keeps improving as we learn which answers win listings.', 259, 'one time', 'What a real estate negotiation certification costs'],
     ['The Weekly Trend Report', 'Every week, the posts outperforming inside and outside real estate, with why each one worked and how to use the format. It brings in new creators as trends change, and your team writes your posts from it.', 29, 'a month', 'Priced like a paid weekly newsletter'],
     ['A free spot for your assistant', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full, 'one time', `What a second spot costs after ${OFFER.foundingEnds}`],
   ] as const;
@@ -358,7 +358,7 @@ export const AgentsPage: React.FC = () => {
                 </span>
               </div>
             ))}
-            <p className="ag-tiny">This is an example. Yellow shows the weeks you still look things over. Green shows when you chose to let the job run on its own.</p>
+            <p className="ag-tiny">Example. Yellow: weeks you review. Green: you let it run.</p>
           </div>
         </div>
       </section>
@@ -379,13 +379,12 @@ export const AgentsPage: React.FC = () => {
             </div>
           </div>
           <ol className="ag-bgrid">
-            {BONUS.map(([t, b, v, per, basis], i) => (
+            {BONUS.map(([t, b, v, per], i) => (
               <li key={t} className="ag-bcard ag-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
                 <span className="ag-bnum">Bonus {i + 1}</span>
                 <h3>{t}</h3>
                 <p>{b}</p>
-                <span className="ag-bval">Worth {money(v)} {per}</span>
-                <span className="ag-bbasis">{basis}</span>
+                <span className="ag-bval">Worth {per === 'a month' ? `${money(v * 12)} a year` : money(v)}</span>
               </li>
             ))}
           </ol>
@@ -660,7 +659,6 @@ const CSS = `
 .ag-bnum{font:700 13px "DM Sans";color:var(--red)}
 .ag-bcard h3{font:700 24px/1.15 "Familjen Grotesk"}
 .ag-bcard p{color:#3b2a25;font-size:16px;flex:1}
-.ag-bbasis{font-size:13px;color:#6b5a55;margin-top:-4px}
 .ag-bval{align-self:flex-start;background:var(--sun);color:var(--ink);font:700 15px "DM Sans";padding:6px 12px;border-radius:999px}
 .ag-stack{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 .ag-stack p:first-child{font-size:20px}
