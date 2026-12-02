@@ -176,8 +176,22 @@ const StickyBuy: React.FC = () => {
     io.observe(hero); io.observe(join);
     return () => io.disconnect();
   }, []);
+  // Slides away while the reader scrolls down, comes back when they pause or scroll up.
+  const [reading, setReading] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY, t: number | undefined;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY + 4) setReading(true); else if (y < lastY - 4) setReading(false);
+      lastY = y;
+      window.clearTimeout(t);
+      t = window.setTimeout(() => setReading(false), 700);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); window.clearTimeout(t); };
+  }, []);
   return (
-    <div className={`ag-sticky${show ? ' on' : ''}`} aria-hidden={!show}>
+    <div className={`ag-sticky${show && !reading ? ' on' : ''}`} aria-hidden={!show}>
       <span><b>{money(price().monthly)}/mo</b> founding price</span>
       <a className="ag-btn ag-btn-sun" href="#join" tabIndex={show ? 0 : -1}>Get my AI team</a>
     </div>
@@ -1019,10 +1033,10 @@ const CSS = `
 .ag-guide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:3px solid var(--ink)}
 .ag-guide figcaption{padding:14px 16px 18px;display:grid;gap:6px;font-size:15px}
 .ag-guide b{font:700 22px "Familjen Grotesk"}
-.ag-sticky{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--cream);border-radius:18px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgba(22,10,8,.35);font-size:14px;transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ag-sticky{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(22,10,8,.76);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:var(--cream);border:1px solid rgba(255,246,239,.18);border-radius:16px;padding:6px 6px 6px 14px;box-shadow:0 6px 20px rgba(22,10,8,.22);font-size:13px;transform:translateY(160%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ag-sticky.on{transform:none}
-.ag-sticky b{color:var(--sun);font-size:17px}
-.ag-sticky .ag-btn{margin:0!important;padding:12px 18px;font-size:16px;white-space:nowrap}
+.ag-sticky b{color:var(--sun);font-size:15px}
+.ag-sticky .ag-btn{margin:0!important;padding:9px 16px;font-size:15px;white-space:nowrap}
 @media(min-width:900px){.ag-sticky{display:none}}
 @media(max-width:899px){.ag:has(.ag-sticky.on) .ag-top-cta{opacity:0;pointer-events:none}}
 .ag-top-cta{transition:opacity .25s}
