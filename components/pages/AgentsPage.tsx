@@ -250,17 +250,14 @@ export const AgentsPage: React.FC = () => {
       {/* HERO */}
       <section className="ag-hero ag-pad">
         <div className="ag-wrap ag-hero-g">
-          <div>
-            <h1 className="ag-h1">Keep your past clients close, even when your calendar is full.</h1>
+          <h1 className="ag-h1 ag-hero-h">Keep your past clients close, even when your calendar is full.</h1>
+          <div className="ag-hero-copy">
             <p className="ag-lede">
               They'd hear from you every month if you had a spare afternoon. You don't. So we built you an AI team that
               keeps working while you're at a showing, at dinner or asleep.
             </p>
             <a className="ag-btn ag-btn-sun" href="#join">Get my AI team</a>
-            <p className="ag-price-line">
-              Founding members: {money(p.monthly)} a month, no setup fee. The price goes up after {OFFER.foundingEnds}.
-            </p>
-            <p className="ag-hero-real">Real people set it up with you on live calls.</p>
+            <p className="ag-price-line">{money(p.monthly)} a month for founding members. No setup fee.</p>
           </div>
           <figure className="ag-photo">
             {LIFE.map(([src, alt], i) => (
@@ -670,7 +667,9 @@ const CSS = `
 .ag-top-cta{color:var(--ink);background:var(--sun);text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px}
 
 .ag-hero{background:var(--red);color:var(--cream);padding-block:clamp(24px,5vw,72px) 28px}
-.ag-hero-g{display:grid;gap:clamp(28px,4vw,56px)}
+.ag-hero-g{display:grid;gap:18px clamp(28px,4vw,56px);grid-template-areas:"h" "p" "c"}
+.ag-hero-h{grid-area:h}.ag-hero-copy{grid-area:c}.ag-hero-g .ag-photo{grid-area:p}
+@media(max-width:899px){.ag-hero .ag-h1{font-size:clamp(36px,9.6vw,56px)}.ag-hero .ag-photo{aspect-ratio:16/10}.ag-hero-copy{display:flex;flex-direction:column;align-items:flex-start}.ag-hero-copy .ag-lede{order:3;margin-top:18px}.ag-hero-copy .ag-btn{margin-top:0}.ag-hero-copy .ag-price-line{margin-top:10px}.ag-ping:nth-child(n+2),.ag-count{display:none}.ag-pings{left:10px;right:10px;bottom:10px}.ag-ping{padding:8px 12px;font-size:14px}.ag-ping small{font-size:12px}}
 .ag-price-line{margin-top:14px;font-weight:600}
 .ag-faces{display:flex;align-items:center;margin-top:20px;font-size:15px}
 .ag-faces img{width:36px;height:36px;border-radius:50%;border:2px solid var(--cream);object-fit:cover;margin-right:-8px}
@@ -683,7 +682,7 @@ const CSS = `
 .ag-ping{background:var(--cream);color:var(--ink);border-radius:16px;padding:10px 14px;font:500 15px/1.3 "DM Sans";display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(22,10,8,.25);animation:ag-pop .45s cubic-bezier(.2,1.4,.4,1) both}
 .ag-ping small{display:block;color:#7a5a55;font-size:13px}
 @keyframes ag-pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
-@media(min-width:900px){.ag-hero-g{grid-template-columns:1fr 1fr;align-items:center}}
+@media(min-width:900px){.ag-hero-g{grid-template-columns:1fr 1fr;grid-template-areas:"h p" "c p";align-items:center}.ag-hero-h{align-self:end}.ag-hero-copy{align-self:start}}
 
 .ag-work{background:var(--sun);padding-block:clamp(48px,7vw,104px)}
 .ag-work-g{display:grid;gap:clamp(28px,4vw,48px)}
@@ -846,7 +845,6 @@ const CSS = `
 .ag-av{display:inline-block;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--ink)}
 .ag-av-lg{border-width:3px}
 .ag-av img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12) brightness(1.06);mix-blend-mode:multiply}
-.ag-hero-real{margin-top:14px;font-size:15px;opacity:.9}
 .ag-guides{padding-block:clamp(48px,7vw,104px)}
 .ag-guides .ag-lede{max-width:44em}
 .ag-guides-wrap{display:grid;gap:clamp(24px,4vw,48px)}
