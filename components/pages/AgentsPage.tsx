@@ -137,7 +137,7 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
           </div>
           <label>Mobile<input required type="tel" autoComplete="tel" inputMode="tel" value={f.phone} onChange={set('phone')} /></label>
           <label>Email<input required type="email" autoComplete="email" value={f.email} onChange={set('email')} /></label>
-          <button className="ag-btn ag-btn-ink ag-btn-wide" type="submit" disabled={sending}>
+          <button className="ag-btn ag-buy ag-buy-ink ag-btn-wide" type="submit" disabled={sending}>
             {sending ? 'One moment…' : 'Continue to my order'}
           </button>
         </form>
@@ -209,7 +209,7 @@ const StickyBuy: React.FC = () => {
   return (
     <div className={`ag-sticky${show && !reading ? ' on' : ''}`} aria-hidden={!show}>
       <span><b>{money(price().monthly)}/mo</b> founding price</span>
-      <a className="ag-btn ag-btn-sun" href="#join" tabIndex={show ? 0 : -1}>Get my AI team</a>
+      <a className="ag-btn ag-buy ag-buy-sun ag-buy-sm" href="#join" tabIndex={show ? 0 : -1}>Get my AI team</a>
     </div>
   );
 };
@@ -271,7 +271,7 @@ const ExitNudge: React.FC = () => {
             ? <p className="ag-exit-msg">Hi! Saw you were looking at the founding membership. Want me to hold the {money(price().monthly)} a month price for you? It goes up after {OFFER.foundingEnds}.</p>
             : <p className="ag-exit-typing" aria-label="Avery is typing"><i /><i /><i /></p>}
         </div>
-        <a className="ag-btn ag-btn-sun ag-btn-wide" href="#join" onClick={() => setOpen(false)}>Ha. Okay, hold my spot</a>
+        <a className="ag-btn ag-buy ag-btn-wide" href="#join" onClick={() => setOpen(false)}>Ha. Okay, hold my spot<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
         <button type="button" className="ag-exit-no" onClick={() => setOpen(false)}>I'll risk it</button>
       </div>
     </div>
@@ -399,7 +399,7 @@ export const AgentsPage: React.FC = () => {
 
       <header className="ag-top ag-pad">
         <a className="ag-mark" href="/">eighty5labs</a>
-        <a className="ag-top-cta" href="#join">Get my AI team</a>
+        <a className="ag-top-cta ag-buy ag-buy-sun ag-buy-sm" href="#join">Get my AI team</a>
       </header>
 
       {/* HERO */}
@@ -412,7 +412,7 @@ export const AgentsPage: React.FC = () => {
               contract date, keeping deal paperwork complete, researching your market and checking in with past clients. Nothing
               slips while you're at a showing, at dinner or asleep.
             </p>
-            <a className="ag-btn ag-btn-sun" href="#join">Get my AI team</a>
+            <a className="ag-btn ag-buy ag-buy-sun" href="#join">Get my AI team<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
             <p className="ag-price-line">{money(p.monthly)} a month for founding members. No setup fee.</p>
           </div>
           <figure className="ag-photo">
@@ -732,7 +732,7 @@ export const AgentsPage: React.FC = () => {
               Founding members keep {money(lockValue)} a year, every year they stay, and skip the {money(OFFER.setup.full)} setup fee.
               Your price never goes up, even as we add new specialists and tools.
             </p>
-            <a className="ag-btn ag-btn-sun" href="#join">Lock in my {money(OFFER.monthly.founding)} price</a>
+            <a className="ag-btn ag-buy ag-buy-sun" href="#join">Lock in my {money(OFFER.monthly.founding)} price<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
           </div>
         </section>
       )}
@@ -789,7 +789,7 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-close ag-pad">
         <div className="ag-wrap">
           <h2 className="ag-h1">Your past clients are going to hear from an agent this year. Make sure it's you.</h2>
-          <a className="ag-btn ag-btn-sun" href="#join">Lock in my {money(p.monthly)} price</a>
+          <a className="ag-btn ag-buy ag-buy-sun" href="#join">Lock in my {money(p.monthly)} price<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
         </div>
       </section>
 
@@ -816,7 +816,7 @@ export const AgentsPromisePage: React.FC = () => (
     <link rel="stylesheet" precedence="default"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" />
     <style>{CSS}</style>
-    <header className="ag-top ag-pad"><a className="ag-mark" href="/agents">eighty5labs</a><a className="ag-top-cta" href="/agents#join">Get my AI team</a></header>
+    <header className="ag-top ag-pad"><a className="ag-mark" href="/agents">eighty5labs</a><a className="ag-top-cta ag-buy ag-buy-sun ag-buy-sm" href="/agents#join">Get my AI team</a></header>
     <section className="ag-terms ag-pad">
       <div className="ag-wrap">
         <h1 className="ag-h2">The Up-and-Running Promise</h1>
@@ -846,7 +846,7 @@ export const AgentsPromisePage: React.FC = () => (
         <h2>How it's scored</h2>
         <p>Each job is checked over the calendar month. If more than 1 in 20 of any job slips, your next month's invoice is $0. It happens automatically, and you don't have to ask.</p>
         <p className="ag-tiny">Questions about either promise? Ask on your first call, or text us.</p>
-        <a className="ag-btn ag-btn-ink" href="/agents#join">Back to get your team</a>
+        <a className="ag-btn ag-buy" href="/agents#join">Back to get your team<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
       </div>
     </section>
   </div>
@@ -1212,15 +1212,22 @@ const CSS = `
 @media(max-width:520px){.ag-receipt2 li{grid-template-columns:1fr 1fr}.ag-receipt2 li b{grid-column:1/-1}}
 .ag-promise + .ag-promise{margin-top:10px}
 .ag-icta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:clamp(28px,4vw,44px)}
-.ag-buy{margin:0!important;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--red);color:#fff;font:700 18px/1.2 "DM Sans";padding:18px 30px;border-radius:999px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
-.ag-buy:hover{transform:translate(-1px,-1px);box-shadow:7px 7px 0 var(--ink)}
-.ag-buy:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
-.ag-buy-arrow{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--red);font-size:18px;flex:none}
-.ag-icta-dark .ag-buy{border-color:var(--cream);box-shadow:5px 5px 0 var(--sun)}
-.ag-icta-dark .ag-buy:hover{box-shadow:7px 7px 0 var(--sun)}.ag-icta-dark .ag-buy:active{box-shadow:1px 1px 0 var(--sun)}
+.ag-buy{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--red);color:#fff;font:700 18px/1.2 "DM Sans";padding:17px 24px;border-radius:6px!important;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);text-decoration:none;letter-spacing:.01em;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.ag-buy:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.ag-buy:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--ink)}
+.ag-buy-arrow{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:4px;background:#fff;color:var(--red);font-size:18px;font-weight:800;flex:none;border:2px solid var(--ink)}
+.ag-buy-sun{background:var(--sun);color:var(--ink)}
+.ag-buy-sun .ag-buy-arrow{background:var(--ink);color:var(--sun);border-color:var(--ink)}
+.ag-buy-ink{background:var(--ink);color:var(--sun);box-shadow:6px 6px 0 var(--red)}
+.ag-buy-ink:hover{box-shadow:8px 8px 0 var(--red)}.ag-buy-ink:active{box-shadow:1px 1px 0 var(--red)}
+.ag-buy-sm{font-size:14px;padding:9px 14px;box-shadow:3px 3px 0 var(--ink);border-width:2px}
+.ag-buy-sm:hover{box-shadow:4px 4px 0 var(--ink)}
+.ag-icta .ag-buy{margin:0!important}
+.ag-icta-dark .ag-buy{border-color:var(--cream);box-shadow:6px 6px 0 var(--sun)}
+.ag-icta-dark .ag-buy:hover{box-shadow:8px 8px 0 var(--sun)}.ag-icta-dark .ag-buy:active{box-shadow:1px 1px 0 var(--sun)}
 .ag-icta span:not(.ag-buy-arrow){font-size:14px;font-weight:600;color:#5a4a45}
 .ag-icta-dark span:not(.ag-buy-arrow){color:#f1e4dc}
-@media(max-width:699px){.ag-icta{flex-direction:column;align-items:stretch;text-align:center}.ag-buy{width:100%;font-size:18px;padding:18px 20px}.ag-icta span:not(.ag-buy-arrow){font-size:13.5px}}
+@media(max-width:699px){.ag-icta{flex-direction:column;align-items:stretch;text-align:center}.ag-icta .ag-buy{width:100%;font-size:18px;padding:18px 20px}.ag-icta span:not(.ag-buy-arrow){font-size:13.5px}}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
