@@ -18,8 +18,8 @@ export const OFFER = {
   // ClickFunnels-style add-ons (built by ~/brain/assets/eighty5labs/agent-bots/ghl_addons_checkout.py).
   // Order bump: a checkbox on the order step. The checkout link switches to the one that includes it.
   bump: {
-    name: 'Listing Appointment Roleplay pack', price: 49,
-    line: 'Five practice sessions for your listing presentation and the objections sellers raise, each scored with notes on what to change.',
+    name: 'Roleplay Coach for your team', price: 49,
+    line: 'A Roleplay Coach added to your team: unlimited listing appointment practice, a scorecard after every session and your objection tally.',
     anchor: 'Coaching programs that include roleplay start around $749 a month.',
     checkout: 'https://links.eighty5labs.com/payment-link/6b0e6131906a8b62055db540',
   },
