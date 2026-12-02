@@ -145,6 +145,23 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
   );
 };
 
+// "On your own" vs "with your membership", row by row. The log is real, dated changes to the shared system.
+const VS: [string, string][] = [
+  ['Test AI models until you find ones that write well without costing a fortune.', 'Every job already routed to the model that does it best for the least.'],
+  ['Teach it your voice from scratch.', 'Your voice guide, built from your own writing and 457 studied voices.'],
+  ['Find, sign up for and pay for each data source.', 'More than 3,000 live data sources, ready to use.'],
+  ['Read every draft for the phrases that give AI away.', '144 checks run on every draft before you see it.'],
+  ["Keep up with what's working online this month.", 'Trend research refreshed twice a week.'],
+  ['Hire a consultant when you want a second opinion.', "Big plans checked by AI advisors built from real marketers' and sales leaders' published thinking."],
+  ['Fix it yourself when something breaks.', 'We watch it, and we fix it.'],
+];
+const LOG: [string, string][] = [
+  ['Dec 2', 'New creators swapped into the trend research.'],
+  ['Nov 30', 'Trend research now replaces any creator who goes quiet for four weeks.'],
+  ['Nov 15', 'Every blog post now gets its own on-brand cover image.'],
+  ['Oct 12', 'A writing check was re-tuned after testing it against 485 real writers, so it stops flagging normal English.'],
+];
+
 // Phones: a buy bar pinned to the bottom once the hero is gone, hidden while the order form is on screen.
 const StickyBuy: React.FC = () => {
   const [show, setShow] = useState(false);
@@ -465,6 +482,34 @@ export const AgentsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* WHAT THE MEMBERSHIP PLUGS YOU INTO */}
+      <section className="ag-hood ag-pad">
+        <div className="ag-wrap">
+          <p className="ag-kicker">What your membership plugs you into</p>
+          <h2 className="ag-h2">Everyone has AI now. Your team gets the judgment behind it.</h2>
+          <p className="ag-lede ag-hood-lede">
+            Your team is wired into everything we research, test and fix while running our own businesses. When we find a better
+            way to do a job, every member's team gets it that week. That connection is what your membership pays for, and it gets
+            better the longer you're in.
+          </p>
+          <div className="ag-hood-g">
+            <div className="ag-vs">
+              <p className="ag-vs-q">You could build a basic AI assistant yourself. Here's what you'd still be on the hook for.</p>
+              <div className="ag-vs-t" role="table" aria-label="On your own compared with your membership">
+                <div className="ag-vs-h" role="row"><span role="columnheader">On your own</span><span role="columnheader">With your membership</span></div>
+                {VS.map(([a, b]) => (
+                  <div className="ag-vs-r" role="row" key={a}><span role="cell">{a}</span><span role="cell">{b}</span></div>
+                ))}
+              </div>
+            </div>
+            <aside className="ag-log">
+              <p className="ag-log-k">Recent upgrades to the system your team runs on</p>
+              <ol>{LOG.map(([d, x]) => <li key={d}><time>{d}</time><span>{x}</span></li>)}</ol>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       {/* BONUSES */}
       <section className="ag-bonus ag-pad">
         <div className="ag-wrap">
@@ -622,10 +667,14 @@ export const AgentsPage: React.FC = () => {
       {/* FAQ */}
       <section className="ag-faq ag-pad">
         <div className="ag-wrap">
-          <h2 className="ag-h2">Questions agents ask</h2>
-          {FAQ.map(([q, a]) => (
-            <details key={q}><summary>{q}</summary><p>{a}</p></details>
-          ))}
+          <div className="ag-faq-g">
+            <h2 className="ag-h2">Questions agents ask</h2>
+            <div>
+              {FAQ.map(([q, a]) => (
+                <details key={q}><summary>{q}</summary><p>{a}</p></details>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -782,7 +831,7 @@ const CSS = `
 @media(min-width:1180px){.ag-depts{grid-template-columns:repeat(4,minmax(0,1fr))}.ag-dept:first-child{grid-column:span 2}}
 .ag-dept h3{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase}
 .ag-dept p{font-size:16px}
-.ag-dept ul{list-style:none;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto!important}
+.ag-dept ul{list-style:none;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:4px!important}
 .ag-chief{display:flex;gap:16px;align-items:center;margin-top:6px}
 .ag-chief p{font-size:17px;max-width:28em}
 .ag-mate{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--ink);color:var(--cream)}
@@ -793,7 +842,7 @@ const CSS = `
 .ag-mate.c4{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .ag-mate.s1{border-radius:14px}.ag-mate.s2{border-radius:14px 999px 999px 14px}
 .ag-credit{display:block;margin-top:6px;opacity:.7;font-size:12px}
-.ag-learn{padding-block:clamp(48px,7vw,104px)}
+.ag-learn{padding-block:clamp(48px,7vw,104px);background:#E6EDFF}
 .ag-learn-g{display:grid;gap:clamp(28px,4vw,56px)}
 .ag-saved{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .ag-saved li{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 14px 4px 4px;font-size:15px}
@@ -951,13 +1000,14 @@ const CSS = `
 .ag-av{display:inline-block;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--ink)}
 .ag-av-lg{border-width:3px}
 .ag-av img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12) brightness(1.06);mix-blend-mode:multiply}
-.ag-guides{padding-block:clamp(48px,7vw,104px)}
+.ag-guides{padding-block:clamp(48px,7vw,104px);background:var(--ink);color:var(--cream)}
+.ag-guides .ag-lede{color:#f1e4dc}
 .ag-guides .ag-lede{max-width:44em}
 .ag-guides-wrap{display:grid;gap:clamp(24px,4vw,48px)}
 @media(min-width:1000px){.ag-guides-wrap{grid-template-columns:1.1fr 1fr;align-items:center}}
 .ag-guides-g{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:520px){.ag-guides-g{grid-template-columns:1fr}}
-.ag-guide{margin:0;background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden}
+@media(max-width:520px){.ag-guides-g{grid-template-columns:1fr}.ag-guides .ag-guide{display:grid;grid-template-columns:118px 1fr}.ag-guides .ag-guide img{height:100%;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}.ag-guide figcaption{padding:12px 14px;font-size:14px}.ag-guide b{font-size:19px}}
+.ag-guide{margin:0;background:#fff;color:var(--ink);border:3px solid var(--cream);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--sun)}
 .ag-guide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:3px solid var(--ink)}
 .ag-guide figcaption{padding:14px 16px 18px;display:grid;gap:6px;font-size:15px}
 .ag-guide b{font:700 22px "Familjen Grotesk"}
@@ -986,9 +1036,30 @@ const CSS = `
 @keyframes ag-drop{from{opacity:0;transform:translateY(-40px) rotate(-3deg) scale(.9)}}
 @keyframes ag-dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.ag-exit,.ag-exit-card,.ag-exit-msg,.ag-exit-typing i{animation:none}}
+.ag-hood{padding-block:clamp(48px,7vw,104px)}
+.ag-hood-lede{max-width:46em}
+.ag-kicker{font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:8px!important}
+.ag-hood-g{display:grid;gap:18px;margin-top:26px}
+@media(min-width:1000px){.ag-hood-g{grid-template-columns:2fr 1fr;align-items:start}}
+.ag-vs{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px}
+.ag-vs-q{font:700 18px/1.3 "Familjen Grotesk";margin-bottom:12px!important}
+.ag-vs-t{display:grid}
+.ag-vs-h,.ag-vs-r{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.ag-vs-h span{font:700 12px "DM Sans";text-transform:uppercase;letter-spacing:.05em;padding:6px 10px;border-radius:999px;justify-self:start}
+.ag-vs-h span:first-child{background:#eee;color:#6b5a55}.ag-vs-h span:last-child{background:var(--ink);color:var(--sun)}
+.ag-vs-r{border-top:1px dashed #d9cbc4;padding:10px 0;font-size:14.5px;line-height:1.4}
+.ag-vs-r span:first-child{color:#7a6a65}
+.ag-vs-r span:last-child{font-weight:600;color:var(--ink);padding-left:20px;position:relative}
+.ag-vs-r span:last-child::before{content:"✓";position:absolute;left:0;color:var(--grn);font-weight:800}
+.ag-log{background:var(--ink);color:var(--cream);border-radius:20px;padding:18px}
+.ag-log-k{font:700 12px "DM Sans";text-transform:uppercase;letter-spacing:.05em;color:var(--sun)}
+.ag-log ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
+.ag-log li{display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:14px;line-height:1.4;border-left:2px solid var(--sun);padding-left:10px}
+.ag-log time{font:500 12px "JetBrains Mono",monospace;color:var(--sun);padding-top:2px}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
+@media(min-width:900px){.ag-faq-g{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}.ag-faq-g details:first-of-type{margin-top:0;padding-top:4px}}
 .ag-faq summary{font:700 19px "Familjen Grotesk";cursor:pointer}
 .ag-faq details p{margin-top:10px!important;max-width:40em}
 .ag-foot{background:var(--ink);color:var(--cream);padding-block:28px;font-size:14px}
