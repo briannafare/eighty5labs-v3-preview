@@ -138,9 +138,14 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
           <label>Mobile<input required type="tel" autoComplete="tel" inputMode="tel" value={f.phone} onChange={set('phone')} /></label>
           <label>Email<input required type="email" autoComplete="email" value={f.email} onChange={set('email')} /></label>
           <button className="ag-btn ag-buy ag-buy-ink ag-btn-wide" type="submit" disabled={sending}>
-            {sending ? 'One moment…' : 'Continue to my order'}
+            {sending ? 'One moment…' : 'Lock in my founding price'}
           </button>
         </form>
+      <div className="ag-promises">
+        <p><span className="ag-seal-sm" aria-hidden="true">✓</span><span><b>Up-and-Running Promise.</b> Your team drafts in your voice by your fourth call, or you don't pay until it does.</span></p>
+        <p><span className="ag-seal-sm" aria-hidden="true">✓</span><span><b>Time-Back Guarantee.</b> Use your team for 60 days. If it hasn't given you real time back, we'll refund every dollar you've paid.</span></p>
+        <a className="ag-terms-link" href="/agents/promise">See the full terms</a>
+      </div>
     </div>
   );
 };
@@ -412,7 +417,7 @@ export const AgentsPage: React.FC = () => {
               contract date, keeping deal paperwork complete, researching your market and checking in with past clients. Nothing
               slips while you're at a showing, at dinner or asleep.
             </p>
-            <a className="ag-btn ag-buy ag-buy-sun" href="#join">Get my AI team<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
+            <a className="ag-btn ag-buy ag-buy-sun" href="#join">Put my AI team to work<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
             <p className="ag-price-line">{money(p.monthly)} a month for founding members. No setup fee.</p>
           </div>
           <figure className="ag-photo">
@@ -460,7 +465,7 @@ export const AgentsPage: React.FC = () => {
             <p className="ag-tiny">Example week for one agent.</p>
           </aside>
         </div>
-        <InlineCTA label="Get my AI team" />
+        <InlineCTA label="Take this off my plate" />
       </section>
 
       {/* SEE IT WORK */}
@@ -526,7 +531,7 @@ export const AgentsPage: React.FC = () => {
             ))}
           </div>
         </div>
-        <InlineCTA label="Put this team to work for me" />
+        <InlineCTA label="Hire my 30 specialists" />
       </section>
 
       {/* IT LEARNS */}
@@ -594,7 +599,7 @@ export const AgentsPage: React.FC = () => {
             </aside>
           </div>
         </div>
-        <InlineCTA label="Plug my team in" />
+        <InlineCTA label="Plug my business in" />
       </section>
 
       {/* BONUSES */}
@@ -624,7 +629,7 @@ export const AgentsPage: React.FC = () => {
             <p className="ag-vsave"><span>You save {money(bonusTotal)}</span> in your first year. Every bonus is included with your {money(p.monthly)} a month membership.</p>
           </div>
         </div>
-        <InlineCTA label="Lock in my bonuses" dark />
+        <InlineCTA label={`Claim my ${money(bonusTotal)} in bonuses`} dark />
       </section>
 
       {/* FOUR WEEKS */}
@@ -685,7 +690,7 @@ export const AgentsPage: React.FC = () => {
             </figure>
           </div>
         </div>
-        <InlineCTA label="Start with us" dark />
+        <InlineCTA label="Get my time back" dark />
       </section>
 
       {/* EVERYTHING YOU GET */}
@@ -759,14 +764,6 @@ export const AgentsPage: React.FC = () => {
             <h2 className="ag-h2">Get your team</h2>
             <p className="ag-lede">Founding pricing ends {OFFER.foundingEnds}. Pay today, and one of us texts you within one business day with your first call time.</p>
             <OrderForm bonusTotal={bonusTotal} />
-            <div className="ag-promise">
-              <span className="ag-promise-seal" aria-hidden="true">✓</span>
-              <p><b>The Up-and-Running Promise.</b> By the end of your fourth call, your team will be drafting your past-client check-ins, Friday seller updates and new-lead replies in your voice. If it isn't, we keep working with you one-on-one at no charge, and you don't pay another month until it is. <a className="ag-terms-link" href="/agents/promise">See the terms</a></p>
-            </div>
-            <div className="ag-promise">
-              <span className="ag-promise-seal" aria-hidden="true">✓</span>
-              <p><b>The Nothing-Slips Promise.</b> Once your team is up and running, every new lead gets a reply drafted within 5 minutes, every active seller gets a Friday update, every past client who's due gets a check-in, and every contract date gets a reminder 3 days ahead. Every Monday you get a receipt showing what came in and what got done. If more than 1 in 20 of any of those slips in a month, your next month is free. You don't have to ask. <a className="ag-terms-link" href="/agents/promise">See the terms</a></p>
-            </div>
           </div>
         </div>
       </section>
@@ -789,7 +786,7 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-close ag-pad">
         <div className="ag-wrap">
           <h2 className="ag-h1">Your past clients are going to hear from an agent this year. Make sure it's you.</h2>
-          <a className="ag-btn ag-buy ag-buy-sun" href="#join">Lock in my {money(p.monthly)} price<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
+          <a className="ag-btn ag-buy ag-buy-sun" href="#join">Make sure it's me<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
         </div>
       </section>
 
@@ -833,19 +830,11 @@ export const AgentsPromisePage: React.FC = () => (
         <p>Within 14 days of your fourth call, text or email us and tell us which of the three jobs isn't drafting in your voice yet. We'll book one-on-one sessions with you and work on it until it is. Your monthly payments pause from the day you tell us until it's working.</p>
         <h2>What "in your voice" means</h2>
         <p>Drafts that use your words and the changes you've saved, ready for you to approve or adjust. Your team keeps getting better with every edit you make, so early drafts improving over time is part of how it works.</p>
-        <h1 className="ag-h2" style={{ marginTop: 48 }}>The Nothing-Slips Promise</h1>
-        <p className="ag-lede">Starting the week after your fourth call, and every month you're a member, your team drafts a reply to every new lead within 5 minutes, a Friday update for every active seller, a check-in for every past client who's due that month, and a reminder 3 days before every contract date. Every Monday you get a receipt showing what came in and what got done.</p>
-        <h2>What counts</h2>
-        <p>A new lead is any inquiry that arrives in the inbox or CRM you've connected. An active seller is any listing marked active in your CRM by Thursday noon. A draft that's waiting on your approval isn't counted as missed.</p>
-        <h2>What you do</h2>
-        <ol>
-          <li>Keep your email, calendar and CRM connected.</li>
-          <li>Add new listings and contracts to your CRM within 24 hours.</li>
-          <li>Approve or edit drafts within one business day, or let that job run on its own.</li>
-        </ol>
-        <h2>How it's scored</h2>
-        <p>Each job is checked over the calendar month. If more than 1 in 20 of any job slips, your next month's invoice is $0. It happens automatically, and you don't have to ask.</p>
-        <p className="ag-tiny">Questions about either promise? Ask on your first call, or text us.</p>
+        <h1 className="ag-h2" style={{ marginTop: 48 }}>The Time-Back Guarantee</h1>
+        <p className="ag-lede">You're buying this to get hours of your week back. Use your team for your first 60 days. If you don't feel it's given you real time back, tell us by text or email and we'll refund every dollar you've paid. You don't have to prove anything or fill out a form, and you keep the personal voice guide we built for you either way.</p>
+        <h2>How to use it</h2>
+        <p>Text or email us within 60 days of your first payment. We refund every payment you've made to the card you used, within 5 business days. We'd love one sentence on what didn't work so we can fix it for the next agent, but it isn't required.</p>
+        <p className="ag-tiny">Questions about the promise or the guarantee? Ask on your first call, or text us.</p>
         <a className="ag-btn ag-buy" href="/agents#join">Back to get your team<span aria-hidden="true" className="ag-buy-arrow">→</span></a>
       </div>
     </section>
@@ -1228,6 +1217,24 @@ const CSS = `
 .ag-icta span:not(.ag-buy-arrow){font-size:14px;font-weight:600;color:#5a4a45}
 .ag-icta-dark span:not(.ag-buy-arrow){color:#f1e4dc}
 @media(max-width:699px){.ag-icta{flex-direction:column;align-items:stretch;text-align:center}.ag-icta .ag-buy{width:100%;font-size:18px;padding:18px 20px}.ag-icta span:not(.ag-buy-arrow){font-size:13.5px}}
+.ag-promises{margin-top:16px;padding-top:14px;border-top:2px dashed #d9cbc4;display:grid;gap:10px}
+.ag-promises p{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4;margin:0!important}
+.ag-seal-sm{flex:none;width:26px;height:26px;border-radius:50%;background:var(--grn);color:#fff;display:grid;place-items:center;font:900 15px/1 "DM Sans";border:2px solid var(--ink);margin-top:1px}
+.ag-promises .ag-terms-link{margin-top:2px;justify-self:start}
+@media(max-width:899px){.ag-seat-g .ag-pricecard{order:2}}
+#join{scroll-margin-top:62px}
+@media(max-width:519px){
+.ag-seat{padding-block:28px 48px}
+.ag-seat .ag-h2{font-size:30px}
+.ag-seat .ag-lede{font-size:15px;line-height:1.45}
+.ag-order{padding:14px;margin-top:14px;border-radius:18px;box-shadow:6px 6px 0 var(--ink)}
+.ag-steps li{padding:7px 10px;font-size:13px}
+.ag-form{margin-top:12px;gap:9px}
+.ag-row2{grid-template-columns:1fr 1fr;gap:9px}
+.ag-form label{gap:4px;font-size:13.5px}
+.ag-form input{padding:10px 12px}
+.ag-form button{justify-self:stretch}
+}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
