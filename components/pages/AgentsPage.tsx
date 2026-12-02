@@ -162,28 +162,6 @@ const LOG: [string, string][] = [
   ['Oct 12', 'A writing check was re-tuned after testing it against 485 real writers, so it stops flagging normal English.'],
 ];
 
-// Phones: a buy bar pinned to the bottom once the hero is gone, hidden while the order form is on screen.
-const StickyBuy: React.FC = () => {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const hero = document.querySelector('.ag-hero .ag-btn'), join = document.getElementById('join');
-    if (!hero || !join || !('IntersectionObserver' in window)) return;
-    const vis = new Map<Element, boolean>([[hero, true], [join, false]]);
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => vis.set(e.target, e.isIntersecting));
-      setShow(!vis.get(hero) && !vis.get(join));
-    });
-    io.observe(hero); io.observe(join);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div className={`ag-sticky${show ? ' on' : ''}`} aria-hidden={!show}>
-      <span><b>{money(price().monthly)}/mo</b> founding price</span>
-      <a className="ag-btn ag-btn-sun" href="#join" tabIndex={show ? 0 : -1}>Get my AI team</a>
-    </div>
-  );
-};
-
 // Exit nudge, once per visit: the pop-up is the product working on the visitor (a lead leaving, caught by a follow-up).
 // Desktop: the mouse leaves through the top of the window. Phones: a fast flick back up after reading a good way down.
 const ExitNudge: React.FC = () => {
@@ -439,7 +417,7 @@ export const AgentsPage: React.FC = () => {
                     <p><b>Meet Avery, your Chief of Staff.</b> Every other teammate reports to Avery, so you get one brief, one list and one place to say yes.</p>
                   </div>
                 )}
-                <p className="ag-mates-k">{people.length === 1 ? 'The AI teammate who handles this' : `The ${people.length} AI teammates who handle this`}</p>
+                <p className="ag-mates-k">{`The ${people.length} AI teammates who handle this`}</p>
                 <ul>{people.map(([task, name]) => {
                   const k = mate++;
                   return (
@@ -697,7 +675,6 @@ export const AgentsPage: React.FC = () => {
       <footer className="ag-foot ag-pad">
         <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon<span className="ag-credit">Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels. Teammate portraits are AI-generated.</span></div>
       </footer>
-      <StickyBuy />
       <ExitNudge />
     </div>
   );
@@ -1019,14 +996,7 @@ const CSS = `
 .ag-guide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:3px solid var(--ink)}
 .ag-guide figcaption{padding:14px 16px 18px;display:grid;gap:6px;font-size:15px}
 .ag-guide b{font:700 22px "Familjen Grotesk"}
-.ag-sticky{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(22,10,8,.76);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);color:var(--cream);border:1px solid rgba(255,246,239,.18);border-radius:16px;padding:6px 6px 6px 14px;box-shadow:0 6px 20px rgba(22,10,8,.22);font-size:13px;transform:translateY(160%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.ag-sticky.on{transform:none}
-.ag-sticky b{color:var(--sun);font-size:15px}
-.ag-sticky .ag-btn{margin:0!important;padding:9px 16px;font-size:15px;white-space:nowrap}
-@media(min-width:900px){.ag-sticky{display:none}}
-@media(max-width:899px){.ag:has(.ag-sticky.on) .ag-top-cta{opacity:0;pointer-events:none}}
-.ag-top-cta{transition:opacity .25s}
-@media(max-width:899px){.ag-foot{padding-bottom:96px}}
+@media(min-width:900px){@media(max-width:899px){.ag:has(.ag-top-cta{transition:opacity .25s}
 .ag-exit{position:fixed;inset:0;z-index:80;background:rgba(22,10,8,.62);display:grid;place-items:center;padding:16px;animation:ag-fade .25s ease both}
 .ag-exit-card{position:relative;width:min(440px,100%);background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:24px;padding:26px 22px 18px;box-shadow:8px 8px 0 var(--sun);display:grid;gap:12px;animation:ag-drop .55s cubic-bezier(.2,1.5,.4,1) both}
 .ag-exit-card h2{font:700 30px/1.05 "Familjen Grotesk";padding-right:28px}
