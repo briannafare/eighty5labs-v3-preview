@@ -146,7 +146,7 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
           <label>Mobile<input required type="tel" autoComplete="tel" inputMode="tel" value={f.phone} onChange={set('phone')} /></label>
           <label>Email<input required type="email" autoComplete="email" value={f.email} onChange={set('email')} /></label>
           <button className="ag-btn ag-btn-ink ag-btn-wide" type="submit" disabled={sending}>
-            {sending ? 'One moment…' : 'Continue to payment'}
+            {sending ? 'One moment…' : 'Continue to my order'}
           </button>
         </form>
       ) : (
@@ -163,8 +163,8 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
             </span>
           </label>
           <div className="ag-sum-row ag-sum-tot"><span>Due today</span><span>{money(today)}</span></div>
-          <p className="ag-note">Then {money(p.monthly)} a month, locked for as long as you stay.</p>
-          <a className="ag-btn ag-btn-ink ag-btn-wide" href={pay}>Pay {money(today)} and start my team</a>
+          <a className="ag-btn ag-btn-ink ag-btn-wide" href={pay}>{bump ? `Start my team: ${money(today)} today` : `Start my team for ${money(p.monthly)}/month`}</a>
+          <p className="ag-note">Charged today, then {money(p.monthly)} a month, locked for as long as you stay. No setup fee.</p>
           <p className="ag-note"><b>Covered by the Up-and-Running Promise.</b></p>
           <p className="ag-secure">🔒 Secure checkout. Your card statement will say RINSE IT OFF, the other company Bri co-owns.</p>
           <button type="button" className="ag-back" onClick={() => setStep(1)}>Change my details</button>
@@ -244,7 +244,7 @@ export const AgentsPage: React.FC = () => {
 
       <header className="ag-top ag-pad">
         <a className="ag-mark" href="/">eighty5labs</a>
-        <a className="ag-top-cta" href="#join">Get your team</a>
+        <a className="ag-top-cta" href="#join">Get my AI team</a>
       </header>
 
       {/* HERO */}
@@ -256,7 +256,7 @@ export const AgentsPage: React.FC = () => {
               They'd hear from you every month if you had a spare afternoon. You don't. So we built you an AI team that
               keeps working while you're at a showing, at dinner or asleep.
             </p>
-            <a className="ag-btn ag-btn-sun" href="#join">Get your team</a>
+            <a className="ag-btn ag-btn-sun" href="#join">Get my AI team</a>
             <p className="ag-price-line">
               Founding members: {money(p.monthly)} a month, no setup fee. The price goes up after {OFFER.foundingEnds}.
             </p>
@@ -500,7 +500,7 @@ export const AgentsPage: React.FC = () => {
               Founding members keep {money(lockValue)} a year, every year they stay, and skip the {money(OFFER.setup.full)} setup fee.
               Your price never goes up, even as we add new specialists and tools.
             </p>
-            <a className="ag-btn ag-btn-sun" href="#join">Lock in {money(OFFER.monthly.founding)} a month</a>
+            <a className="ag-btn ag-btn-sun" href="#join">Lock in my {money(OFFER.monthly.founding)} price</a>
           </div>
         </section>
       )}
@@ -549,7 +549,7 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-close ag-pad">
         <div className="ag-wrap">
           <h2 className="ag-h1">Your past clients are going to hear from an agent this year. Make sure it's you.</h2>
-          <a className="ag-btn ag-btn-sun" href="#join">Lock in {money(p.monthly)} a month</a>
+          <a className="ag-btn ag-btn-sun" href="#join">Lock in my {money(p.monthly)} price</a>
         </div>
       </section>
 
@@ -591,7 +591,7 @@ export const AgentsPromisePage: React.FC = () => (
     <link rel="stylesheet" precedence="default"
       href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" />
     <style>{CSS}</style>
-    <header className="ag-top ag-pad"><a className="ag-mark" href="/agents">eighty5labs</a><a className="ag-top-cta" href="/agents#join">Get your team</a></header>
+    <header className="ag-top ag-pad"><a className="ag-mark" href="/agents">eighty5labs</a><a className="ag-top-cta" href="/agents#join">Get my AI team</a></header>
     <section className="ag-terms ag-pad">
       <div className="ag-wrap">
         <h1 className="ag-h2">The Up-and-Running Promise</h1>
