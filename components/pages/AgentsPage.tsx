@@ -145,6 +145,84 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
   );
 };
 
+// Phones: a buy bar pinned to the bottom once the hero is gone, hidden while the order form is on screen.
+const StickyBuy: React.FC = () => {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const hero = document.querySelector('.ag-hero'), join = document.getElementById('join');
+    if (!hero || !join || !('IntersectionObserver' in window)) return;
+    const vis = new Map<Element, boolean>([[hero, true], [join, false]]);
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => vis.set(e.target, e.isIntersecting));
+      setShow(!vis.get(hero) && !vis.get(join));
+    });
+    io.observe(hero); io.observe(join);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className={`ag-sticky${show ? ' on' : ''}`} aria-hidden={!show}>
+      <span><b>{money(price().monthly)}/mo</b> founding price</span>
+      <a className="ag-btn ag-btn-sun" href="#join" tabIndex={show ? 0 : -1}>Get my AI team</a>
+    </div>
+  );
+};
+
+// Exit nudge, once per visit: the pop-up is the product working on the visitor (a lead leaving, caught by a follow-up).
+// Desktop: the mouse leaves through the top of the window. Phones: a fast flick back up after reading a good way down.
+const ExitNudge: React.FC = () => {
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState(false);
+  useEffect(() => {
+    try { if (sessionStorage.getItem('ag-exit')) return; } catch { /* private mode: may show again next visit */ }
+    let armed = false;
+    const arm = setTimeout(() => { armed = true; }, 8000);
+    let lastY = window.scrollY, lastT = Date.now(), maxY = 0;
+    const onOut = (e: MouseEvent) => { if (!e.relatedTarget && e.clientY <= 0) fire(); };
+    const onScroll = () => {
+      const y = window.scrollY, now = Date.now();
+      maxY = Math.max(maxY, y);
+      if ((lastY - y) / Math.max(1, now - lastT) > 2.5 && maxY > innerHeight * 3 && y > innerHeight) fire();
+      lastY = y; lastT = now;
+    };
+    const stop = () => { document.removeEventListener('mouseout', onOut); window.removeEventListener('scroll', onScroll); };
+    function fire() {
+      if (!armed) return;
+      const j = document.getElementById('join')?.getBoundingClientRect();
+      if (j && j.top < innerHeight && j.bottom > 0) return; // never interrupt someone at the order form
+      try { sessionStorage.setItem('ag-exit', '1'); } catch { /* fine */ }
+      stop(); setOpen(true);
+    }
+    if (window.matchMedia('(pointer: coarse)').matches) window.addEventListener('scroll', onScroll, { passive: true });
+    else document.addEventListener('mouseout', onOut);
+    return () => { clearTimeout(arm); stop(); };
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const t = setTimeout(() => setTyped(true), 1900);
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', k);
+    return () => { clearTimeout(t); window.removeEventListener('keydown', k); };
+  }, [open]);
+  if (!open) return null;
+  return (
+    <div className="ag-exit" role="dialog" aria-modal="true" aria-labelledby="ag-exit-h" onClick={e => { if (e.target === e.currentTarget) setOpen(false); }}>
+      <div className="ag-exit-card">
+        <button type="button" className="ag-exit-x" aria-label="Close" onClick={() => setOpen(false)}>×</button>
+        <h2 id="ag-exit-h">Wait. You're doing the thing.</h2>
+        <p>Someone shows interest, then leaves before anyone follows up. That's the exact moment your AI team is built for. Watch:</p>
+        <div className="ag-exit-phone" aria-live="polite">
+          <div className="ag-exit-from"><Av n="Avery" s={32} /><span>Avery · your Chief of Staff</span></div>
+          {typed
+            ? <p className="ag-exit-msg">Hi! Saw you were looking at the founding membership. Want me to hold the {money(price().monthly)} a month price for you? It goes up after {OFFER.foundingEnds}.</p>
+            : <p className="ag-exit-typing" aria-label="Avery is typing"><i /><i /><i /></p>}
+        </div>
+        <a className="ag-btn ag-btn-sun ag-btn-wide" href="#join" onClick={() => setOpen(false)}>Ha. Okay, hold my spot</a>
+        <button type="button" className="ag-exit-no" onClick={() => setOpen(false)}>I'll risk it</button>
+      </div>
+    </div>
+  );
+};
+
 export const AgentsPage: React.FC = () => {
   const p = price();
   const root = useRef<HTMLDivElement>(null);
@@ -560,6 +638,8 @@ export const AgentsPage: React.FC = () => {
       <footer className="ag-foot ag-pad">
         <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon<span className="ag-credit">Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels. Teammate portraits are AI-generated.</span></div>
       </footer>
+      <StickyBuy />
+      <ExitNudge />
     </div>
   );
 };
@@ -854,6 +934,31 @@ const CSS = `
 .ag-guide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-bottom:3px solid var(--ink)}
 .ag-guide figcaption{padding:14px 16px 18px;display:grid;gap:6px;font-size:15px}
 .ag-guide b{font:700 22px "Familjen Grotesk"}
+.ag-sticky{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--cream);border-radius:18px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgba(22,10,8,.35);font-size:14px;transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ag-sticky.on{transform:none}
+.ag-sticky b{color:var(--sun);font-size:17px}
+.ag-sticky .ag-btn{margin:0!important;padding:12px 18px;font-size:16px;white-space:nowrap}
+@media(min-width:900px){.ag-sticky{display:none}}
+@media(max-width:899px){.ag:has(.ag-sticky.on) .ag-top-cta{opacity:0;pointer-events:none}}
+.ag-top-cta{transition:opacity .25s}
+@media(max-width:899px){.ag-foot{padding-bottom:96px}}
+.ag-exit{position:fixed;inset:0;z-index:80;background:rgba(22,10,8,.62);display:grid;place-items:center;padding:16px;animation:ag-fade .25s ease both}
+.ag-exit-card{position:relative;width:min(440px,100%);background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:24px;padding:26px 22px 18px;box-shadow:8px 8px 0 var(--sun);display:grid;gap:12px;animation:ag-drop .55s cubic-bezier(.2,1.5,.4,1) both}
+.ag-exit-card h2{font:700 30px/1.05 "Familjen Grotesk";padding-right:28px}
+.ag-exit-card > p{font-size:16px;color:#3b2a25}
+.ag-exit-x{position:absolute;top:10px;right:12px;background:none;border:0;font:400 30px/1 "DM Sans";color:var(--ink);cursor:pointer}
+.ag-exit-phone{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px;display:grid;gap:8px;min-height:120px;align-content:start}
+.ag-exit-from{display:flex;align-items:center;gap:8px;font:600 13px "DM Sans";color:#6b5a55}
+.ag-exit-msg{background:#E9E9EB;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:15px;line-height:1.4;animation:ag-pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.ag-exit-typing{display:inline-flex;gap:5px;background:#E9E9EB;border-radius:18px;padding:12px 14px;justify-self:start}
+.ag-exit-typing i{width:8px;height:8px;border-radius:50%;background:#8e8e93;animation:ag-dot 1s infinite}
+.ag-exit-typing i:nth-child(2){animation-delay:.15s}.ag-exit-typing i:nth-child(3){animation-delay:.3s}
+.ag-exit .ag-btn{margin:4px 0 0!important}
+.ag-exit-no{background:none;border:0;font:600 14px "DM Sans";color:#6b5a55;text-decoration:underline;cursor:pointer;justify-self:center;padding:6px}
+@keyframes ag-fade{from{opacity:0}}
+@keyframes ag-drop{from{opacity:0;transform:translateY(-40px) rotate(-3deg) scale(.9)}}
+@keyframes ag-dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ag-exit,.ag-exit-card,.ag-exit-msg,.ag-exit-typing i{animation:none}}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
