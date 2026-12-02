@@ -253,8 +253,9 @@ export const AgentsPage: React.FC = () => {
           <h1 className="ag-h1 ag-hero-h">Keep your past clients close, even when your calendar is full.</h1>
           <div className="ag-hero-copy">
             <p className="ag-lede">
-              They'd hear from you every month if you had a spare afternoon. You don't. So we built you an AI team that
-              keeps working while you're at a showing, at dinner or asleep.
+              Your clients want you face to face. Your AI team handles the rest: answering new leads in seconds, tracking every
+              contract date, keeping deal paperwork complete, researching your market and checking in with past clients. Nothing
+              slips while you're at a showing, at dinner or asleep.
             </p>
             <a className="ag-btn ag-btn-sun" href="#join">Get my AI team</a>
             <p className="ag-price-line">{money(p.monthly)} a month for founding members. No setup fee.</p>
