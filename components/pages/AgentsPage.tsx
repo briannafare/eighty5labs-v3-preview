@@ -485,9 +485,11 @@ export const AgentsPage: React.FC = () => {
               </li>
             ))}
           </ol>
-          <div className="ag-stack">
-            <p>Together worth <s>{money(bonusTotal)}</s> in your first year</p>
-            <p className="ag-stack-big">Included for founding members.</p>
+          <div className="ag-vstack">
+            <div><span className="ag-vk">Total value of all five bonuses</span><s className="ag-vbig ag-vwas">{money(bonusTotal)}</s></div>
+            <span className="ag-varrow" aria-hidden="true">→</span>
+            <div><span className="ag-vk">Your price as a founding member</span><b className="ag-vbig">$0</b></div>
+            <p className="ag-vsave"><span>You save {money(bonusTotal)}</span> in your first year. Every bonus is included with your {money(p.monthly)} a month membership.</p>
           </div>
         </div>
       </section>
@@ -821,6 +823,22 @@ const CSS = `
 .ag-bgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:28px}
 .ag-bcard{background:var(--cream);color:var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--sun)}
 @media(min-width:900px){.ag-bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-bcard-big{grid-column:1/-1}}
+@media(min-width:1100px){
+.ag-bgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.ag-bcard-big{grid-column:auto}
+.ag-bcard:nth-child(4){grid-column:span 2}
+.ag-bcard{padding:18px 18px 16px;gap:8px;border-radius:18px}
+.ag-bcard h3,.ag-bcard-big h3{font-size:22px}
+.ag-bnum{font-size:12px}
+.ag-blead{font-size:15px!important;line-height:1.45}
+.ag-bgrid .ag-bstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:2px 0}
+.ag-bgrid .ag-bstats div{padding:9px 11px;border-radius:12px}
+.ag-bgrid .ag-bstats dt{font-size:27px}
+.ag-bgrid .ag-bstats dd{font-size:12px;margin-top:4px}
+.ag-bgrid .ag-binside{font-size:13.5px;gap:5px;line-height:1.4}
+.ag-bcard:nth-child(4) .ag-binside{grid-template-columns:1fr 1fr;column-gap:28px}
+.ag-bval{font-size:13px;padding:5px 11px}
+}
 .ag-bnum{font:700 13px "DM Sans";color:var(--red)}
 .ag-bcard h3{font:700 24px/1.15 "Familjen Grotesk"}
 .ag-bcard p{color:#3b2a25;font-size:16px}
@@ -834,6 +852,15 @@ const CSS = `
 .ag-binside{margin:0;padding-left:1.1em;display:grid;gap:8px;align-content:start;color:#3b2a25;font-size:16px;flex:1}
 .ag-binside li::marker{color:var(--red)}
 .ag-bval{align-self:flex-start;background:var(--sun);color:var(--ink);font:700 15px "DM Sans";padding:6px 12px;border-radius:999px}
+.ag-vstack{margin-top:22px;background:var(--sun);color:var(--ink);border-radius:20px;padding:18px 22px;display:grid;gap:8px 22px;align-items:center;box-shadow:6px 6px 0 var(--red)}
+.ag-vstack > div{display:grid;gap:2px}
+.ag-vk{font:700 12px "DM Sans";text-transform:uppercase;letter-spacing:.05em}
+.ag-vbig{font:900 clamp(46px,5vw,66px)/1 "Big Shoulders Display";color:var(--ink)}
+.ag-vwas{color:var(--red);text-decoration-thickness:5px;text-decoration-color:var(--ink)}
+.ag-varrow{font:900 40px/1 "DM Sans";display:none}
+.ag-vsave{font-size:16px;line-height:1.4}
+.ag-vsave span{display:inline-block;background:var(--ink);color:var(--sun);font-weight:700;padding:2px 10px;border-radius:999px;margin-right:4px}
+@media(min-width:900px){.ag-vstack{grid-template-columns:auto auto auto 1fr;padding:20px 28px}.ag-varrow{display:block}.ag-vsave{font-size:17px;max-width:24em}}
 .ag-stack{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 .ag-stack p:first-child{font-size:20px}
 .ag-stack-big{font:900 clamp(28px,3.4vw,44px)/1 "Big Shoulders Display";text-transform:uppercase;color:var(--sun)}
