@@ -215,13 +215,14 @@ export const AgentsPage: React.FC = () => {
   const total = JOBS.reduce((a, j) => a + j[2], 0);
   const lockValue = (OFFER.monthly.full - OFFER.monthly.founding) * 12;
   const BONUS = [
-    ['The Voice Vault', '457 researched copywriting voices, from Paul Arden to Oatly to Ramit Sethi, each broken down into the moves that make it work. We pick the ones that fit you and build your personal voice guide from them, and that guide is yours to keep.', 1500],
-    ['The Robot-Writing Scrubber', 'Our checklist of more than 40 patterns that make writing sound like AI. It is built into your team, so every message is checked before you see it. You can use it on your own writing too: hand Avery any draft, and it comes back without the robot phrases.', 500],
-    ['The Listing Appointment Playbook', 'Word-for-word answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." It is yours to keep, and your team adds the right answers to every appointment prep.', 197],
-    ['The Weekly Trend Report', 'Every week, the posts outperforming inside and outside real estate, with why each one worked and how to use the format. It brings in new creators as trends change, and your team writes your posts from it.', 500],
-    ['A free spot for your assistant', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full],
+    ['The Voice Vault', '457 researched copywriting voices, from Paul Arden to Oatly to Ramit Sethi, each broken down into the moves that make it work. We pick the ones that fit you and build your personal voice guide from them, and that guide is yours to keep.', 1500, 'one time', 'What a freelance copywriter charges for a brand voice guide'],
+    ['The Robot-Writing Scrubber', 'Our checklist of more than 40 patterns that make writing sound like AI. It is built into your team, so every message is checked before you see it. You can use it on your own writing too: hand Avery any draft, and it comes back without the robot phrases.', 12, 'a month', 'What writing-check tools charge'],
+    ['The Listing Appointment Playbook', 'Word-for-word answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." It is yours to keep, and your team adds the right answers to every appointment prep.', 59, 'one time', 'What a real estate scripts-and-dialogues course sells for'],
+    ['The Weekly Trend Report', 'Every week, the posts outperforming inside and outside real estate, with why each one worked and how to use the format. It brings in new creators as trends change, and your team writes your posts from it.', 29, 'a month', 'Priced like a paid weekly newsletter'],
+    ['A free spot for your assistant', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full, 'one time', `What a second spot costs after ${OFFER.foundingEnds}`],
   ] as const;
-  const bonusTotal = BONUS.reduce((a, b) => a + b[2], 0);
+  // First-year value: one-time prices once, monthly prices for 12 months.
+  const bonusTotal = BONUS.reduce((a, b) => a + (b[3] === 'a month' ? b[2] * 12 : b[2]), 0);
   let mate = 0; // runs across all 30 team pills so their colors and shapes vary
 
   return (
@@ -378,17 +379,18 @@ export const AgentsPage: React.FC = () => {
             </div>
           </div>
           <ol className="ag-bgrid">
-            {BONUS.map(([t, b, v], i) => (
+            {BONUS.map(([t, b, v, per, basis], i) => (
               <li key={t} className="ag-bcard ag-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
                 <span className="ag-bnum">Bonus {i + 1}</span>
                 <h3>{t}</h3>
                 <p>{b}</p>
-                <span className="ag-bval">Value {money(v)}</span>
+                <span className="ag-bval">Worth {money(v)} {per}</span>
+                <span className="ag-bbasis">{basis}</span>
               </li>
             ))}
           </ol>
           <div className="ag-stack">
-            <p>The bonuses together are worth <s>{money(bonusTotal)}</s></p>
+            <p>Together worth <s>{money(bonusTotal)}</s> in your first year</p>
             <p className="ag-stack-big">Included for founding members.</p>
           </div>
         </div>
@@ -465,7 +467,7 @@ export const AgentsPage: React.FC = () => {
             <ul className="ag-incl-list">
               <li>Your whole AI team, working every week in your voice</li>
               <li>Four live calls with Bri and David to plug it in and learn it</li>
-              <li>Founding bonuses worth {money(bonusTotal)}</li>
+              <li>Founding bonuses worth {money(bonusTotal)} in your first year</li>
               <li>Two live group calls a month and every new tool we build</li>
               <li>Your founding price, locked for as long as you stay: {money(lockValue)} a year you keep</li>
             </ul>
@@ -658,6 +660,7 @@ const CSS = `
 .ag-bnum{font:700 13px "DM Sans";color:var(--red)}
 .ag-bcard h3{font:700 24px/1.15 "Familjen Grotesk"}
 .ag-bcard p{color:#3b2a25;font-size:16px;flex:1}
+.ag-bbasis{font-size:13px;color:#6b5a55;margin-top:-4px}
 .ag-bval{align-self:flex-start;background:var(--sun);color:var(--ink);font:700 15px "DM Sans";padding:6px 12px;border-radius:999px}
 .ag-stack{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 .ag-stack p:first-child{font-size:20px}
