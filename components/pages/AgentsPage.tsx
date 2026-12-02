@@ -64,15 +64,15 @@ const WEEKS = [
 ];
 
 const FAQ = [
-  ['Will it sound like me?', "Yes. It learns from emails you've already sent and from every change you make."],
-  ['Will it send things without asking me?', "Only if you want it to. Every job starts by showing you its work for your okay. As it learns your edits you'll check less, and if a job ever earns your trust, you can let it run on its own. If you'd rather approve everything forever, that works too."],
-  ['Are these real people?', "No. It's AI we've built for real estate agents and set up for your business. Our own agents watch over it in the background, fix anything that breaks and add new tools as we build them."],
-  ['Do I need to be technical?', "No. It's already built. On the calls we plug it in with you and show you how to use it. If you can sign in to your CRM and your email, you're set."],
-  ['Which CRM and email does it work with?', 'Gmail, Outlook and Google Calendar connect directly. For a CRM without a direct connection, such as KW Command, we connect it together in week one.'],
-  ["What happens to my clients' information?", 'It stays in your own accounts and your own AI plan.'],
-  ['What else will I pay for?', 'Your own AI plan, paid directly to the provider. Nothing else.'],
-  ['Can I add more specialists?', 'Yes. At checkout you can add the Listing Appointment Roleplay pack ($49 once), and right after you join you can add local search and AI visibility ($149 a month). Once your team is running, you can also add an expired-listings finder ($149 a month), an AI video version of you ($99 a month), advanced CRM workflows ($79 a month) and a lead router for teams ($149 a month per team).'],
-  ["What if we're a team of agents?", "Every agent on your team gets their own AI team, at a team price. Text or email us and we'll quote it."],
+  ["Will it sound like me?", "Yes, and it gets closer every week. On your first call, your team studies the emails and texts you've already sent: the words you use, how you open, how you sign off. We build your personal voice guide from your own best writing plus the two or three voices from our library of 457 that fit you. Every edit you make is saved, so a draft in week six already knows what you changed in week one. And every message runs through 144 checks for robot writing before you see it."],
+  ["Will it send things without asking me?", "Only when you say so. Every job starts by bringing you its work to approve with one tap on your phone. As it learns your edits, you'll change less, and your Monday receipt shows how often you sent its drafts as written. When a job earns your trust, you can let that one run on its own and keep approving the rest. If you'd rather approve everything forever, that works too."],
+  ["Are these real people?", "They're AI, built the way you'd train a new hire if you had years to do it. Each of the 30 has one job, a written playbook for it, and rules it can't break, like never making up a fact and never contacting anyone you've marked do-not-contact. They learned to write from 47 million words by the best writers and speakers, and they learn your preferences from every edit you make. Behind them are three real people, Bri, David and Alstun, who set it up with you on live calls, watch it in the background and fix anything that breaks."],
+  ["Do I need to be technical?", "Not at all. It's already built and tested. On your first call we connect your email, calendar and CRM with you, which takes about as long as signing in to each one. After that, everything happens in plain conversation: you text Avery what you need, and your team does the rest. The four live calls show you how to get the most out of it, and every call is recorded so you can rewatch any step."],
+  ["Which CRM and email does it work with?", "Gmail, Outlook and Google Calendar connect directly in a couple of taps. CRMs like Follow Up Boss and KW Command connect on your first call, and if you use something else, we set it up with you in week one. If you don't have a CRM you love, we can set you up with one, including a texting number, that wakes your team the moment a new lead arrives."],
+  ["What happens to my clients' information?", "It stays yours. Your team works inside your own email, calendar, CRM and AI plan, and your logins are kept in a secure vault that nobody can read back, including us. Nothing about your clients is shared with other members. Anyone on your do-not-contact list never hears from your team, and nothing goes out that breaks the rules you set."],
+  ["What else will I pay for?", "Just your own AI plan, paid directly to the provider, so you own it and it's never marked up. Everything else is in your membership: your team of 30, the four setup calls, two live group calls a month, the Monday receipt, both promises, and every update and new tool we build for the jobs your team already does."],
+  ["Can I add more specialists?", "Yes, and your team grows with you. At checkout you can add the Listing Appointment Roleplay Pack ($49 once), and right after you join you can add local search and AI visibility ($149 a month). Once your team is running, you can add specialists that take on new work: an expired-listings finder ($149 a month), an AI video version of you ($99 a month), advanced CRM workflows ($79 a month) and a lead router for teams ($149 a month per team)."],
+  ["What if we're a team of agents?", "Every agent on your team gets their own AI team, in their own voice. Add the lead router, and each new lead goes to the right agent by your team's rules, with an alert if one sits unclaimed. Team pricing depends on how many agents you have, so text or email us and we'll send you a quote."],
 ];
 
 // GoHighLevel only saves a phone given as +<country><number>. US numbers typed as 10 digits get +1.
@@ -145,6 +145,22 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
   );
 };
 
+// Visuals: one request moving through the team, what feeds the team, and an example Monday receipt.
+const FLOW: [string, string, string][] = [
+  ['You', 'Text Avery: "Friday update for the Garcias. Mention the two showings."', 'Sent'],
+  ['Avery', 'Hands it to Ruby, who writes your Friday seller updates.', 'Assigned'],
+  ['Ruby', "Drafts it from this week's showing notes, in your voice.", 'Draft ready'],
+  ['You', 'Approve it, or change a word. One tap.', 'Approved'],
+  ['Avery', "Remembers your change, so next Friday's draft already has it.", 'Learned'],
+];
+const HUB = ['457 studied voices', '3,000+ live data sources', 'Trend research twice a week', 'Expert advisor panels', '144 writing checks', 'Fixes from our own businesses'];
+const HUB_POS: [number, number][] = [[50, 6], [79, 24], [79, 76], [50, 94], [21, 76], [21, 24]];
+const RECEIPT: [string, string, string][] = [
+  ['New leads', '14 came in', '14 replies drafted'],
+  ['Friday seller updates', '6 active sellers', '6 sent'],
+  ['Past-client check-ins', '12 due', '12 sent'],
+  ['Contract reminders', '5 dates coming up', '5 set'],
+];
 // "On your own" vs "with your membership", row by row. The log is real, dated changes to the shared system.
 const VS: [string, string][] = [
   ['Test AI models until you find ones that write well without costing a fortune.', 'Every job already routed to the model that does it best for the least.'],
@@ -197,6 +213,14 @@ const StickyBuy: React.FC = () => {
     </div>
   );
 };
+
+// A buy button between sections, for readers who are ready before the end of the page.
+const InlineCTA: React.FC<{ label: string; dark?: boolean }> = ({ label, dark }) => (
+  <div className={`ag-wrap ag-icta${dark ? ' ag-icta-dark' : ''}`}>
+    <a className={`ag-btn ${dark ? 'ag-btn-sun' : 'ag-btn-ink'}`} href="#join">{label}</a>
+    <span>Founding price: {money(price().monthly)} a month, no setup fee, until {OFFER.foundingEnds}.</span>
+  </div>
+);
 
 // Exit nudge, once per visit: the pop-up is the product working on the visitor (a lead leaving, caught by a follow-up).
 // Desktop: the mouse leaves through the top of the window. Phones: a fast flick back up after reading a good way down.
@@ -275,6 +299,28 @@ export const AgentsPage: React.FC = () => {
   useEffect(() => {
     const t = setInterval(() => setPings(n => n + 1), 2600);
     return () => clearInterval(t);
+  }, []);
+
+  // Buy buttons scroll to the order form without putting #join in the address, so a copied or shared link opens at the top.
+  // An old #join link also opens at the top (Bri, 2026-12-02).
+  useEffect(() => {
+    if (window.location.hash === '#join') {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      // Safari jumps to the anchor after load, so reset again once it has.
+      const top = () => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      top(); requestAnimationFrame(top); setTimeout(top, 120); setTimeout(top, 450);
+      window.addEventListener('load', () => setTimeout(top, 0), { once: true });
+    }
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.('a[href="#join"], a[href="/agents#join"]');
+      if (!a || !window.location.pathname.startsWith('/agents')) return;
+      const join = document.getElementById('join');
+      if (!join) return;
+      e.preventDefault();
+      join.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
   }, []);
 
   // Sections animate as they scroll into view. Without JS everything just shows.
@@ -414,6 +460,7 @@ export const AgentsPage: React.FC = () => {
             <p className="ag-tiny">Example week for one agent.</p>
           </aside>
         </div>
+        <InlineCTA label="Get my AI team" />
       </section>
 
       {/* SEE IT WORK */}
@@ -442,6 +489,18 @@ export const AgentsPage: React.FC = () => {
             Avery, your Chief of Staff, is the only one you talk to. Tell Avery what you need and the right specialist prepares it.
             You approve it or make an edit, and Avery saves that preference for next time. One brief instead of a dozen apps.
           </p>
+          <figure className="ag-flow">
+            <figcaption className="ag-flow-k">How one request moves through your team</figcaption>
+            <ol>
+              {FLOW.map(([who, txt, chip], i) => (
+                <li key={i} className="ag-reveal" style={{ transitionDelay: `${i * 90}ms` }}>
+                  <span className="ag-flow-who">{who === 'You' ? <span className="ag-you">You</span> : <Av n={who} s={34} />}<b>{who}</b></span>
+                  <p>{txt}</p>
+                  <span className={`ag-chip ag-chip-${i}`}>{chip}</span>
+                </li>
+              ))}
+            </ol>
+          </figure>
           <div className="ag-depts">
             {DEPTS.map(([name, line, people]) => (
               <div className="ag-dept ag-reveal" key={name}>
@@ -467,6 +526,7 @@ export const AgentsPage: React.FC = () => {
             ))}
           </div>
         </div>
+        <InlineCTA label="Put this team to work for me" />
       </section>
 
       {/* IT LEARNS */}
@@ -500,13 +560,24 @@ export const AgentsPage: React.FC = () => {
       {/* WHAT THE MEMBERSHIP PLUGS YOU INTO */}
       <section className="ag-hood ag-pad">
         <div className="ag-wrap">
-          <p className="ag-kicker">What your membership plugs you into</p>
-          <h2 className="ag-h2">Everyone has AI now. Your team gets the judgment behind it.</h2>
-          <p className="ag-lede ag-hood-lede">
-            Your team is wired into everything we research, test and fix while running our own businesses. When we find a better
-            way to do a job, every member's team gets it that week. That connection is what your membership pays for, and it gets
-            better the longer you're in.
-          </p>
+          <div className="ag-hood-top">
+            <div>
+              <p className="ag-kicker">What your membership plugs you into</p>
+              <h2 className="ag-h2">Everyone has AI now. Your team gets the judgment behind it.</h2>
+              <p className="ag-lede ag-hood-lede">
+                Your team is wired into everything we research, test and fix while running our own businesses. When we find a better
+                way to do a job, every member's team gets it that week. That connection is what your membership pays for, and it gets
+                better the longer you're in.
+              </p>
+            </div>
+            <figure className="ag-hub" aria-label="What your team plugs into">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                {HUB_POS.map(([x, y]) => <line key={`${x}-${y}`} x1={x} y1={y} x2={50} y2={50} />)}
+              </svg>
+              <div className="ag-hub-core"><Av n="Avery" s={52} /><b>Your AI team</b></div>
+              {HUB.map((h, i) => <span key={h} className="ag-hub-n" style={{ left: `${HUB_POS[i][0]}%`, top: `${HUB_POS[i][1]}%` }}>{h}</span>)}
+            </figure>
+          </div>
           <div className="ag-hood-g">
             <div className="ag-vs">
               <p className="ag-vs-q">You could build a basic AI assistant yourself. Here's what you'd still be on the hook for.</p>
@@ -523,6 +594,7 @@ export const AgentsPage: React.FC = () => {
             </aside>
           </div>
         </div>
+        <InlineCTA label="Plug my team in" />
       </section>
 
       {/* BONUSES */}
@@ -552,6 +624,7 @@ export const AgentsPage: React.FC = () => {
             <p className="ag-vsave"><span>You save {money(bonusTotal)}</span> in your first year. Every bonus is included with your {money(p.monthly)} a month membership.</p>
           </div>
         </div>
+        <InlineCTA label="Lock in my bonuses and $497 price" dark />
       </section>
 
       {/* FOUR WEEKS */}
@@ -564,7 +637,14 @@ export const AgentsPage: React.FC = () => {
               <li key={k} className="ag-reveal"><span>{k}</span><h3>{t}</h3><p>{b}</p></li>
             ))}
           </ol>
-          <p className="ag-after">After week four, our own agents keep working in the background with yours. They check that everything runs properly and add new tools and jobs as we build them. You also get two live group calls a month and a report every Friday on what got done.</p>
+          <p className="ag-after">After week four, our own agents keep working in the background with yours. They check that everything runs properly and add new tools and jobs as we build them. You also get two live group calls a month and a receipt every Monday showing what came in and what got done.</p>
+          <figure className="ag-receipt2">
+            <div className="ag-r2-h"><b>Your Monday receipt</b><span>Example</span></div>
+            <ul>{RECEIPT.map(([job, inn, done]) => <li key={job}><span>{job}</span><span>{inn}</span><b>✓ {done}</b></li>)}</ul>
+            <p className="ag-r2-rate"><b>Drafts you sent as written:</b> 8 in 10 <small>up from 3 in 10 in week one</small></p>
+            <div className="ag-r2-bar" aria-hidden="true"><i /></div>
+            <p className="ag-r2-est">Estimated time saved this week: about 7 hours. This is an estimate based on the tasks done and the minutes each usually takes.</p>
+          </figure>
         </div>
       </section>
 
@@ -605,6 +685,7 @@ export const AgentsPage: React.FC = () => {
             </figure>
           </div>
         </div>
+        <InlineCTA label="Start with us" dark />
       </section>
 
       {/* EVERYTHING YOU GET */}
@@ -682,6 +763,10 @@ export const AgentsPage: React.FC = () => {
               <span className="ag-promise-seal" aria-hidden="true">✓</span>
               <p><b>The Up-and-Running Promise.</b> By the end of your fourth call, your team will be drafting your past-client check-ins, Friday seller updates and new-lead replies in your voice. If it isn't, we keep working with you one-on-one at no charge, and you don't pay another month until it is. <a className="ag-terms-link" href="/agents/promise">See the terms</a></p>
             </div>
+            <div className="ag-promise">
+              <span className="ag-promise-seal" aria-hidden="true">✓</span>
+              <p><b>The Nothing-Slips Promise.</b> Once your team is up and running, every new lead gets a reply drafted within 5 minutes, every active seller gets a Friday update, every past client who's due gets a check-in, and every contract date gets a reminder 3 days ahead. Every Monday you get a receipt showing what came in and what got done. If more than 1 in 20 of any of those slips in a month, your next month is free. You don't have to ask. <a className="ag-terms-link" href="/agents/promise">See the terms</a></p>
+            </div>
           </div>
         </div>
       </section>
@@ -748,7 +833,19 @@ export const AgentsPromisePage: React.FC = () => (
         <p>Within 14 days of your fourth call, text or email us and tell us which of the three jobs isn't drafting in your voice yet. We'll book one-on-one sessions with you and work on it until it is. Your monthly payments pause from the day you tell us until it's working.</p>
         <h2>What "in your voice" means</h2>
         <p>Drafts that use your words and the changes you've saved, ready for you to approve or adjust. Your team keeps getting better with every edit you make, so early drafts improving over time is part of how it works.</p>
-        <p className="ag-tiny">Questions about the promise? Ask on your first call, or text us.</p>
+        <h1 className="ag-h2" style={{ marginTop: 48 }}>The Nothing-Slips Promise</h1>
+        <p className="ag-lede">Starting the week after your fourth call, and every month you're a member, your team drafts a reply to every new lead within 5 minutes, a Friday update for every active seller, a check-in for every past client who's due that month, and a reminder 3 days before every contract date. Every Monday you get a receipt showing what came in and what got done.</p>
+        <h2>What counts</h2>
+        <p>A new lead is any inquiry that arrives in the inbox or CRM you've connected. An active seller is any listing marked active in your CRM by Thursday noon. A draft that's waiting on your approval isn't counted as missed.</p>
+        <h2>What you do</h2>
+        <ol>
+          <li>Keep your email, calendar and CRM connected.</li>
+          <li>Add new listings and contracts to your CRM within 24 hours.</li>
+          <li>Approve or edit drafts within one business day, or let that job run on its own.</li>
+        </ol>
+        <h2>How it's scored</h2>
+        <p>Each job is checked over the calendar month. If more than 1 in 20 of any job slips, your next month's invoice is $0. It happens automatically, and you don't have to ask.</p>
+        <p className="ag-tiny">Questions about either promise? Ask on your first call, or text us.</p>
         <a className="ag-btn ag-btn-ink" href="/agents#join">Back to get your team</a>
       </div>
     </section>
@@ -1079,6 +1176,44 @@ const CSS = `
 .ag-log li{display:grid;grid-template-columns:56px 1fr;gap:10px;font-size:14px;line-height:1.4;border-left:2px solid var(--sun);padding-left:10px}
 .ag-log time{font:500 12px "JetBrains Mono",monospace;color:var(--sun);padding-top:2px}
 .ag-mates-k{font:700 11.5px "DM Sans"!important;text-transform:uppercase;letter-spacing:.06em;color:#6b5a55;margin-top:6px!important;padding-top:10px;border-top:1px dashed rgba(22,10,8,.25)}
+.ag-flow{margin:26px 0 6px;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px}
+.ag-flow-k{font:700 12px "DM Sans";text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:12px}
+.ag-flow ol{list-style:none;padding:0;margin:0;display:grid;gap:10px;position:relative}
+.ag-flow li{position:relative;background:var(--cream);border-radius:14px;padding:12px 14px 12px;display:grid;gap:6px;align-content:start}
+.ag-flow-who{display:flex;align-items:center;gap:8px;font-size:14px}
+.ag-you{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font:700 11px "DM Sans";flex:none}
+.ag-flow li p{font-size:14.5px;line-height:1.4;color:#3b2a25}
+.ag-chip{justify-self:start;font:700 11px "DM Sans";padding:4px 10px;border-radius:999px;background:#eee;color:#6b5a55}
+.ag-chip-1{background:#E6EDFF;color:var(--cob)}.ag-chip-2{background:#FFF1C7;color:#8a5a00}.ag-chip-3{background:#DFF5EA;color:var(--grn)}.ag-chip-4{background:var(--ink);color:var(--sun)}
+@media(min-width:900px){.ag-flow ol{grid-template-columns:repeat(5,minmax(0,1fr))}.ag-flow li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);font:700 16px "DM Sans";color:var(--ink);z-index:1}}
+@media(max-width:899px){.ag-flow li:not(:last-child)::after{content:"↓";position:absolute;left:24px;bottom:-14px;font:700 14px "DM Sans";color:var(--ink);z-index:1}}
+.ag-hood-top{display:grid;gap:24px;align-items:center}
+@media(min-width:1000px){.ag-hood-top{grid-template-columns:1.15fr 1fr}}
+.ag-hub{position:relative;margin:0;aspect-ratio:1.25/1;max-width:520px;width:100%;justify-self:center}
+.ag-hub svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ag-hub line{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:3 7;animation:ag-flowdash 1.4s linear infinite;opacity:.55}
+@keyframes ag-flowdash{to{stroke-dashoffset:-20}}
+.ag-hub-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--sun);border:3px solid var(--ink);border-radius:50%;width:34%;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;box-shadow:5px 5px 0 var(--ink)}
+.ag-hub-core b{font:700 clamp(12px,1.6vw,16px)/1.1 "Familjen Grotesk";padding:0 6px}
+.ag-hub-n{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font:600 clamp(11px,1.3vw,13.5px)/1.25 "DM Sans";text-align:center;width:max-content;max-width:min(40%,180px);box-shadow:3px 3px 0 var(--sun)}
+@media(prefers-reduced-motion:reduce){.ag-hub line{animation:none}}
+.ag-receipt2{margin:22px 0 0;max-width:560px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 18px;box-shadow:6px 6px 0 var(--sun)}
+.ag-r2-h{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #d9cbc4;padding-bottom:10px}
+.ag-r2-h b{font:900 22px/1 "Big Shoulders Display";text-transform:uppercase}
+.ag-r2-h span{font:700 11px "DM Sans";text-transform:uppercase;letter-spacing:.06em;background:#eee;color:#6b5a55;padding:4px 9px;border-radius:999px}
+.ag-receipt2 ul{list-style:none;padding:0;margin:8px 0 0;display:grid}
+.ag-receipt2 li{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:8px;padding:8px 0;border-bottom:1px dashed #e7dbd5;font-size:13.5px;align-items:center}
+.ag-receipt2 li span:nth-child(2){color:#7a6a65}
+.ag-receipt2 li b{color:var(--grn);font-weight:700}
+.ag-r2-rate{margin-top:12px!important;font-size:14px}.ag-r2-rate small{color:#7a6a65;margin-left:4px}
+.ag-r2-bar{height:10px;border-radius:999px;background:#eee;margin-top:6px;overflow:hidden}.ag-r2-bar i{display:block;height:100%;width:80%;background:var(--grn);border-radius:999px}
+.ag-r2-est{margin-top:10px!important;font-size:12.5px;color:#7a6a65}
+@media(max-width:520px){.ag-receipt2 li{grid-template-columns:1fr 1fr}.ag-receipt2 li b{grid-column:1/-1}}
+.ag-promise + .ag-promise{margin-top:10px}
+.ag-icta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:clamp(26px,4vw,40px)}
+.ag-icta .ag-btn{margin:0!important}
+.ag-icta span{font-size:14px;font-weight:600;color:#5a4a45}
+.ag-icta-dark span{color:#f1e4dc}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
