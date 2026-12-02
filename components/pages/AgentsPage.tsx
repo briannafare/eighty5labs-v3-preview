@@ -9,43 +9,44 @@ const LIFE = [
   ['/agents/life3.jpg', 'A dad helping his daughter learn to ride a bike'],
 ] as const;
 
+// Each notification comes from the teammate who did the work.
 const PINGS = [
-  ['✉', 'Friday update sent to your sellers', 'The Garcias at 2231 NE Knott St'],
-  ['↩', 'Dana replied: "We\'re thinking about selling in the spring."', 'Past client since 2019. Ready for you to call her.'],
-  ['⚡', 'New lead answered in 8 seconds', 'A buyer asking about your listing on Maple Ave'],
-  ['★', 'The Parks left you a 5-star review', 'Their home closed two weeks ago'],
-  ['⏰', 'The inspection period ends Thursday', 'Your buyer and the title company were reminded'],
+  ['Ruby', 'Friday update sent to your sellers', 'The Garcias at 2231 NE Knott St'],
+  ['Grace', 'Dana replied: "We\'re thinking about selling in the spring."', 'Past client since 2019. Ready for you to call her.'],
+  ['Eli', 'New lead answered in 8 seconds', 'A buyer asking about your listing on Maple Ave'],
+  ['Grace', 'The Parks left you a 5-star review', 'Their home closed two weeks ago'],
+  ['Ravi', 'The inspection period ends Thursday', 'Your buyer and the title company were reminded'],
 ];
 
 // The work the team takes off the agent's plate. Counts are an example week for one agent.
 const JOBS = [
-  ['Past-client check-ins', 'A note from you with a real reason to write: their closing anniversary, a sale on their street, a home a friend of theirs might like.', 18, 'past clients contacted'],
-  ['Friday seller updates', 'Showings, what buyers said, what sold nearby and what happens next week, sent to every seller every Friday.', 6, 'sellers updated'],
-  ['New lead replies', 'Every inquiry answered in your voice within seconds, day or night, and ranked so you know who to call first.', 17, 'leads answered'],
-  ['Open-house follow-up', 'Every visitor who signed in gets a note that evening, before another agent calls them.', 31, 'visitors followed up'],
-  ['Listing launch', 'MLS remarks, flyer copy, social posts, an email to your list and a shot list for the photographer.', 4, 'listings launched'],
-  ['Reviews and referrals', 'A review request and a referral ask, timed for the week your client is happiest.', 3, 'clients asked'],
-  ['Listing appointment prep', 'Your comps written up in plain English, plus the questions the seller will likely ask and how to answer them.', 4, 'appointments prepared'],
-  ['Showing-day notes', 'Notes on every home on the tour and how each one fits your buyer.', 12, 'homes with notes'],
-  ['Contract deadlines', 'Every date on your calendar, with the lender, title and your client reminded before anything is due.', 41, 'dates tracked'],
+  ['Past-client check-ins', 'A note from you with a real reason to write: their closing anniversary, a sale on their street, a home a friend of theirs might like.', 18, 'past clients contacted', 'Grace'],
+  ['Friday seller updates', 'Showings, what buyers said, what sold nearby and what happens next week, sent to every seller every Friday.', 6, 'sellers updated', 'Ruby'],
+  ['New lead replies', 'Every inquiry answered in your voice within seconds, day or night, and ranked so you know who to call first.', 17, 'leads answered', 'Eli'],
+  ['Open-house follow-up', 'Every visitor who signed in gets a note that evening, before another agent calls them.', 31, 'visitors followed up', 'Leah'],
+  ['Listing launch', 'MLS remarks, flyer copy, social posts, an email to your list and a shot list for the photographer.', 4, 'listings launched', 'Clara'],
+  ['Reviews and referrals', 'A review request and a referral ask, timed for the week your client is happiest.', 3, 'clients asked', 'Grace'],
+  ['Listing appointment prep', 'Your comps written up in plain English, plus the questions the seller will likely ask and how to answer them.', 4, 'appointments prepared', 'Omar'],
+  ['Showing-day notes', 'Notes on every home on the tour and how each one fits your buyer.', 12, 'homes with notes', 'Mei'],
+  ['Contract deadlines', 'Every date on your calendar, with the lender, title and your client reminded before anything is due.', 41, 'dates tracked', 'Ravi'],
 ] as const;
 
 // The 29 core specialists (David's final suite, 2026-11-30). Seven more are add-ons, named in the FAQ.
 const DEPTS = [
   ['Your daily rhythm', 'Your Chief of Staff sends a 6 AM brief, builds your call list, sets Monday priorities and sends a Friday scorecard.',
-    [['Chief of Staff', 'Avery'], ['Market Report', 'Theo']]],
+    [['Runs your day and your 6 AM brief', 'Avery'], ['Writes your daily market report', 'Theo']]],
   ['New leads', 'Every inquiry is captured, cleaned up, sorted by your rules and ranked so you know who to call first.',
-    [['Lead Intake', 'Priya'], ['Lead Router', 'Marcus'], ['Lead Scorer', 'Jun'], ['Missed Call Reply', 'Rosa']]],
+    [['Captures every new lead', 'Priya'], ['Sorts leads by your rules', 'Marcus'], ['Tells you who to call first', 'Jun'], ['Replies to every missed call', 'Rosa']]],
   ['Follow-up', 'First replies go out in seconds, and past clients, leads who stopped replying and open-house visitors all hear from you.',
-    [['First Reply', 'Eli'], ['Campaign Builder', 'Nadia'], ['Reactivation', 'Sam'], ['Open House Reply', 'Leah'], ['Past Client Check-In', 'Grace']]],
+    [['Answers new leads in seconds', 'Eli'], ['Builds your follow-up campaigns', 'Nadia'], ['Reconnects with leads who stopped replying', 'Sam'], ['Follows up with open-house visitors', 'Leah'], ['Checks in with past clients and asks for reviews', 'Grace']]],
   ['Listings and sellers', 'Everything from the listing appointment packet to the Friday seller update, with every number sourced.',
-    [['Listing Packet', 'Omar'], ['Seller Update', 'Ruby'], ['Feedback Summary', 'Felix'], ['Pricing Analyst', 'Imani'], ['Neighborhood Brief', 'Diego'], ['Listing Copy', 'Clara'], ['Open House Planner', 'Rafi']]],
+    [['Preps your listing appointments', 'Omar'], ['Sends Friday seller updates', 'Ruby'], ['Sums up showing feedback', 'Felix'], ['Tracks competing listings and comps', 'Imani'], ['Writes neighborhood briefs', 'Diego'], ['Writes MLS remarks and flyers', 'Clara'], ['Plans your open houses', 'Rafi']]],
   ['Buyers and deals', 'Matches for your buyers, offer comparisons, inspection notes, contract dates and a deal folder for every closing.',
-    [['Buyer Match', 'Mei'], ['Offer Comparison', 'Owen'], ['Inspection Notes', 'Tess'], ['Deadline Tracker', 'Ravi'], ['Deal Folder', 'Nora'], ['Transaction Digest', 'Wes'], ['Scheduler', 'Lena']]],
+    [['Matches new listings to your buyers', 'Mei'], ['Compares offers side by side', 'Owen'], ['Turns inspection reports into clear lists', 'Tess'], ['Tracks every contract date', 'Ravi'], ['Sets up a folder for every deal', 'Nora'], ["Flags what's due in the next 72 hours", 'Wes'], ['Books showings and vendor visits', 'Lena']]],
   ['Content', 'A short weekly interview with you becomes a month of posts, captions and video scripts in your voice.',
-    [['Content Calendar', 'Kai'], ['Social Posts', 'Zoe']]],
+    [['Plans a month of content', 'Kai'], ['Writes your posts and video scripts', 'Zoe']]],
   ['Safeguards', 'Nobody on your do-not-contact list hears from your team, your CRM stays clean, and every ad and post is checked for your license number and brokerage name.',
-    [['Do Not Contact Guard', 'Hugo'], ['CRM Cleanup', 'Ada'], ['Ad Check', 'Iris']]],
+    [['Protects your do-not-contact list', 'Hugo'], ['Keeps your CRM clean', 'Ada'], ['Checks every ad before it runs', 'Iris']]],
 ] as const;
 
 // When each job stopped needing a look, in an example rollout.
@@ -202,11 +203,11 @@ export const AgentsPage: React.FC = () => {
   const total = JOBS.reduce((a, j) => a + j[2], 0);
   const lockValue = (OFFER.monthly.full - OFFER.monthly.founding) * 12;
   const BONUS = [
-    ['Sounds like you, not a robot', 'We study how you write, pick the three to five voices from our library of 457 writers, speakers and brands that suit you, and blend them into your own. Every message is also checked against the patterns that make writing sound machine-made before anyone sees it.', 1500],
-    ['It never makes things up', "Your team never invents a price, a number or a date. Every market figure comes with its source, and anything about a home's value or a loan comes to you instead of being guessed.", 500],
-    ['The Listing Appointment Playbook', 'Answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." Your team adds the right answers to the notes it prepares for each listing appointment.', 197],
-    ["What's working in content right now", "Every week our research finds the posts that are outperforming, inside and outside real estate, and works out why they work. It brings in new creators as trends change, so it never studies the same few people. Your team writes your posts from the latest findings, and you get them to read too.", 500],
-    ['Bring your assistant, free', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full],
+    ['The Voice Vault', '457 researched copywriting voices, from Paul Arden to Oatly to Ramit Sethi, each broken down into the moves that make it work. We pick the ones that fit you and build your personal voice guide from them, and that guide is yours to keep.', 1500],
+    ['The Robot-Writing Scrubber', 'Our checklist of more than 40 patterns that make writing sound like AI. It is built into your team, so every message is checked, and you get a printable copy to use on anything you write yourself.', 500],
+    ['The Listing Appointment Playbook', 'Word-for-word answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." It is yours to keep, and your team adds the right answers to every appointment prep.', 197],
+    ['The Weekly Trend Report', 'Every week, the posts outperforming inside and outside real estate, with why each one worked and how to use the format. It brings in new creators as trends change, and your team writes your posts from it.', 500],
+    ['A free spot for your assistant', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full],
   ] as const;
   const bonusTotal = BONUS.reduce((a, b) => a + b[2], 0);
   let mate = 0; // runs across all 30 team pills so their colors and shapes vary
@@ -249,7 +250,7 @@ export const AgentsPage: React.FC = () => {
             <span className="ag-count">Example: tasks your team finished since you opened this page: {pings}</span>
             <div className="ag-pings" aria-live="polite">
               {shown.map(({ n, p: [i, t, s] }) => (
-                <div className="ag-ping" key={n}><b aria-hidden="true">{i}</b><span>{t}<small>{s}</small></span></div>
+                <div className="ag-ping" key={n}><img src={`/agents/team/${i.toLowerCase()}.svg`} alt="" width={34} height={34} /><span>{t}<small>{i} · {s}</small></span></div>
               ))}
             </div>
           </figure>
@@ -276,7 +277,7 @@ export const AgentsPage: React.FC = () => {
             <ul>
               {JOBS.map((j, i) => (
                 <li key={j[0]} className={i === sel ? 'on' : ''}>
-                  <span>{j[0]}{i === sel && <small>{j[1]}</small>}</span>
+                  <span className="ag-rj"><img src={`/agents/team/${j[4].toLowerCase()}.svg`} alt="" width={26} height={26} loading="lazy" /><span>{j[0]}{i === sel && <small>{j[1]} {j[4]} handles this.</small>}</span></span>
                   <span className="n">{j[2]}<i>{j[3]}</i></span>
                 </li>
               ))}
@@ -306,12 +307,12 @@ export const AgentsPage: React.FC = () => {
                     <p><b>Meet Avery, your Chief of Staff.</b> Every other teammate reports to Avery, so you get one brief, one list and one place to say yes.</p>
                   </div>
                 )}
-                <ul>{people.map(([role, name]) => {
+                <ul>{people.map(([task, name]) => {
                   const k = mate++;
                   return (
-                    <li key={role} className={`ag-mate c${k % 5} s${k % 3}`}>
-                      <img src={`/agents/team/${name.toLowerCase()}.svg`} alt="" width={34} height={34} loading="lazy" />
-                      <span><b>{name}</b>{role}</span>
+                    <li key={task} className={`ag-mate c${k % 5} s${k % 3}`}>
+                      <img src={`/agents/team/${name.toLowerCase()}.svg`} alt="" width={40} height={40} loading="lazy" />
+                      <span><b>{task}</b><small>{name}</small></span>
                     </li>
                   );
                 })}</ul>
@@ -331,7 +332,7 @@ export const AgentsPage: React.FC = () => {
               client who needs a little space this year. You check less each week. When a job is ready, you can let it run on its own if you want to. That's always your call.
             </p>
             <ul className="ag-saved" aria-label="Things it remembered">
-              {SAVED.map(s => <li key={s}>{s}</li>)}
+              {SAVED.map(s => <li key={s}><img src="/agents/team/avery.svg" alt="" width={26} height={26} loading="lazy" /><span><b>Avery saved</b> {s}</span></li>)}
             </ul>
           </div>
           <div className="ag-meter ag-reveal" aria-label="Example: the week each job started running on its own">
@@ -360,7 +361,7 @@ export const AgentsPage: React.FC = () => {
               <p>"Hi Dana! I hope this message finds you well. As we navigate today's ever-changing market, I wanted to reach out and touch base. Don't hesitate to reach out with any questions!"</p>
             </div>
             <div className="ag-msg ag-msg-you">
-              <p className="ag-msg-k">What your team writes</p>
+              <p className="ag-msg-k ag-msg-by"><img src="/agents/team/grace.svg" alt="" width={30} height={30} loading="lazy" />What Grace, your past-client teammate, writes</p>
               <p>"Hi Dana, it's been three years this week since you and Chris got the keys to your house. Did the maple tree in your front yard ever recover after last winter's ice storm? If you're ever curious what your home is worth now, I'd be happy to put together a free market report for you."</p>
             </div>
           </div>
@@ -477,7 +478,7 @@ export const AgentsPage: React.FC = () => {
       </section>
 
       <footer className="ag-foot ag-pad">
-        <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon<span className="ag-credit">Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels. Team portraits from Notionists by Zoish.</span></div>
+        <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon<span className="ag-credit">Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels. Team portraits from Open Peeps by Pablo Stanley.</span></div>
       </footer>
     </div>
   );
@@ -520,6 +521,10 @@ export const AgentsWelcomePage: React.FC = () => (
         <h1 className="ag-h1">You're in. Welcome to your team.</h1>
         <p className="ag-lede">Your payment went through, and a receipt is on its way to your email. Here's what happens next.</p>
         <Upsell />
+        <div className="ag-avery-hi">
+          <img src="/agents/team/avery.svg" alt="" width={72} height={72} />
+          <p><b>Avery, your Chief of Staff, is getting your team ready.</b> After your first call, your 6 AM brief starts arriving every morning.</p>
+        </div>
         <ol className="ag-next" id="next">
           <li><b>Within one business day,</b> Bri or David will text you to set the time for your first live call.</li>
           <li><b>On that first call,</b> we plug your team into your email, calendar and CRM, and you'll see it write to your past clients.</li>
@@ -565,12 +570,12 @@ const CSS = `
 .ag-faces img{width:36px;height:36px;border-radius:50%;border:2px solid var(--cream);object-fit:cover;margin-right:-8px}
 .ag-faces span{margin-left:18px}
 .ag-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/3.7;background:var(--ox)}
-.ag-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.4s ease}
-.ag-photo img.on{opacity:1}
+.ag-photo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.4s ease}
+.ag-photo > img.on{opacity:1}
 .ag-count{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--sun);border-radius:999px;padding:8px 14px;font:600 14px "DM Sans"}
 .ag-pings{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
 .ag-ping{background:var(--cream);color:var(--ink);border-radius:16px;padding:10px 14px;font:500 15px/1.3 "DM Sans";display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(22,10,8,.25);animation:ag-pop .45s cubic-bezier(.2,1.4,.4,1) both}
-.ag-ping b{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
+.ag-ping img{width:34px;height:34px;flex:none;border-radius:50%;background:#FFE9A8;border:2px solid var(--ink)}
 .ag-ping small{display:block;color:#7a5a55;font-size:13px}
 @keyframes ag-pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
 @media(min-width:900px){.ag-hero-g{grid-template-columns:1fr 1fr;align-items:center}}
@@ -587,6 +592,8 @@ const CSS = `
 .ag-receipt li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #bbb}
 .ag-receipt li.on{background:#FFE9A8;margin:0 -8px;padding:8px}
 .ag-receipt small{display:block;font:400 14px/1.4 "DM Sans";color:#444;margin-top:4px}
+.ag-rj{display:flex;gap:8px;align-items:flex-start}
+.ag-rj img{width:26px;height:26px;flex:none;border-radius:50%;background:#FFE9A8;border:1.5px solid var(--ink)}
 .ag-receipt .n{flex:none;text-align:right;font-weight:700}
 .ag-receipt .n i{display:block;font:400 12px "DM Sans";color:#666;font-style:normal}
 .ag-tot{display:flex;justify-content:space-between;font:900 28px "Big Shoulders Display";margin-top:12px;text-transform:uppercase}
@@ -600,14 +607,15 @@ const CSS = `
 @media(min-width:1180px){.ag-depts{grid-template-columns:repeat(4,minmax(0,1fr))}.ag-dept:first-child{grid-column:span 2}}
 .ag-dept h3{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase}
 .ag-dept p{font-size:16px}
-.ag-dept ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto!important}
+.ag-dept ul{list-style:none;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto!important}
 .ag-chief{display:flex;gap:16px;align-items:center;margin-top:6px}
 .ag-chief img{width:112px;height:112px;flex:none;border-radius:50%;background:var(--cream);border:3px solid var(--ink)}
 .ag-chief p{font-size:17px;max-width:28em}
-.ag-mate{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;font:600 14px/1.15 "DM Sans";border-radius:999px;background:var(--ink);color:var(--cream)}
-.ag-mate img{width:34px;height:34px;flex:none;border-radius:50%;background:var(--cream);border:2px solid currentColor}
-.ag-mate span{display:flex;flex-direction:column}
-.ag-mate b{font:700 15px "Familjen Grotesk"}
+.ag-mate{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--ink);color:var(--cream)}
+.ag-mate img{width:40px;height:40px;flex:none;border-radius:50%;background:var(--cream);border:2px solid currentColor}
+.ag-mate span{display:flex;flex-direction:column;gap:1px}
+.ag-mate b{font:700 15px/1.2 "Familjen Grotesk"}
+.ag-mate small{font:400 12px/1.2 "DM Sans";opacity:.8}
 .ag-mate.c1{background:var(--cob);color:#fff}.ag-mate.c2{background:var(--grn);color:#fff}.ag-mate.c3{background:var(--tom);color:#fff}
 .ag-mate.c4{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .ag-mate.s1{border-radius:14px}.ag-mate.s2{border-radius:14px 999px 999px 14px}
@@ -615,8 +623,9 @@ const CSS = `
 .ag-learn{padding-block:clamp(48px,7vw,104px)}
 .ag-learn-g{display:grid;gap:clamp(28px,4vw,56px)}
 .ag-saved{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.ag-saved li{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;font-size:15px}
-.ag-saved li::before{content:"✓ Saved · ";font-weight:700;color:var(--grn)}
+.ag-saved li{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 14px 4px 4px;font-size:15px}
+.ag-saved img{width:26px;height:26px;flex:none;border-radius:50%;background:#FFE9A8;border:1.5px solid var(--ink)}
+.ag-saved b{color:var(--grn)}
 .ag-meter{background:var(--ink);color:var(--cream);border-radius:24px;padding:22px}
 .ag-meter-head{display:flex;justify-content:space-between;font-size:13px;opacity:.7;padding-bottom:8px;border-bottom:1px solid rgba(255,246,239,.2)}
 .ag-mrow{display:grid;grid-template-columns:minmax(0,10.5em) 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,246,239,.12);font-size:15px}
@@ -632,6 +641,8 @@ const CSS = `
 .ag-msg{border-radius:20px;padding:20px;font-size:17px}
 .ag-msg-k{font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px!important}
 .ag-msg-ai{background:#2a1d1a;color:#b9aaa5;text-decoration:line-through;text-decoration-color:rgba(242,84,45,.7)}
+.ag-msg-by{display:flex;align-items:center;gap:8px}
+.ag-msg-by img{width:30px;height:30px;border-radius:50%;background:#FFE9A8;border:1.5px solid var(--ink)}
 .ag-msg-ai .ag-msg-k{text-decoration:none;display:block}
 .ag-msg-you{background:var(--cream);color:var(--ink)}
 @media(min-width:800px){.ag-compare{grid-template-columns:1fr 1fr}}
@@ -695,6 +706,8 @@ const CSS = `
 .ag-incl-list{margin-top:18px!important;padding-left:0;list-style:none;display:grid;gap:8px;font-size:16px}
 .ag-incl-list li::before{content:"✓ ";font-weight:700;color:var(--grn)}
 .ag-welcome{min-height:80svh;padding-block:clamp(40px,8vw,120px)}
+.ag-avery-hi{display:flex;gap:14px;align-items:center;margin-top:28px!important;max-width:38em}
+.ag-avery-hi img{width:72px;height:72px;flex:none;border-radius:50%;background:var(--cream);border:3px solid var(--ink)}
 .ag-next{margin-top:28px!important;padding-left:1.2em;display:grid;gap:14px;max-width:38em;font-size:clamp(18px,1.6vw,21px)}
 .ag-bump{display:flex;gap:12px;align-items:flex-start;border:3px dashed var(--red);background:#FFF3C4;border-radius:16px;padding:14px;font-size:15px;cursor:pointer}
 .ag-bump input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
