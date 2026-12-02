@@ -217,7 +217,7 @@ export const AgentsPage: React.FC = () => {
   const BONUS = [
     ['The Voice Vault', '457 researched copywriting voices, from Paul Arden to Oatly to Ramit Sethi, each broken down into the moves that make it work. We pick the ones that fit you and build your personal voice guide from them, and that guide is yours to keep.', 1500, 'one time', 'What a freelance copywriter charges for a brand voice guide'],
     ['The Robot-Writing Scrubber', 'Our checklist of more than 40 patterns that make writing sound like AI. It is built into your team, so every message is checked before you see it. You can use it on your own writing too: hand Avery any draft, and it comes back without the robot phrases.', 12, 'a month', 'What writing-check tools charge'],
-    ['The Listing Appointment Playbook', 'For every objection a seller raises, from "Another agent will list it higher" to "We\'ll wait until spring," it shows what the seller is really worried about, the psychology behind it, and how the best negotiators handle it, drawn from our research on negotiation, influence and behavior. Before each appointment, your team tailors it to that house, that street and your comps, and it keeps improving as we learn which answers win listings.', 259, 'one time', 'What a real estate negotiation certification costs'],
+    ['The Listing Appointment Playbook', 'For every objection a seller raises, from "Another agent will list it higher" to "We\'ll wait until spring," it shows the worry underneath it, the psychology behind it, and how the best negotiators handle it, drawn from our research on negotiation, influence and behavior. Before each appointment, your team tailors it to that house, that street and your comps, and it keeps improving as we learn which answers win listings.', 259, 'one time', 'What a real estate negotiation certification costs'],
     ['The Weekly Trend Report', 'Every week, the posts outperforming inside and outside real estate, with why each one worked and how to use the format. It brings in new creators as trends change, and your team writes your posts from it.', 29, 'a month', 'Priced like a paid weekly newsletter'],
     ['A free spot for your assistant', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full, 'one time', `What a second spot costs after ${OFFER.foundingEnds}`],
   ] as const;
@@ -242,7 +242,7 @@ export const AgentsPage: React.FC = () => {
           <div>
             <h1 className="ag-h1">Your past clients miss you. Probably.</h1>
             <p className="ag-lede">
-              They'd hear from you every month if you had a spare afternoon. You don't. So we built you a team that
+              They'd hear from you every month if you had a spare afternoon. You don't. So we built you an AI team that
               keeps working while you're at a showing, at dinner or asleep.
             </p>
             <a className="ag-btn ag-btn-sun" href="#join">Get your team</a>
@@ -260,7 +260,7 @@ export const AgentsPage: React.FC = () => {
               <img key={src} src={src} alt={alt} width={1400} height={933} className={i === slide ? 'on' : ''}
                 loading={i === 0 ? 'eager' : 'lazy'} />
             ))}
-            <span className="ag-count">Example: tasks your team finished since you opened this page: {pings}</span>
+            <span className="ag-count">A sample of what your team does</span>
             <div className="ag-pings" aria-live="polite">
               {shown.map(({ n, p: [i, t, s] }) => (
                 <div className="ag-ping" key={n}><Av n={i} s={34} /><span>{t}<small>{i} · {s}</small></span></div>
@@ -276,8 +276,9 @@ export const AgentsPage: React.FC = () => {
           <div>
             <h2 className="ag-h2 ag-shout">Top teams have people for all of this. Now you do too.</h2>
             <p className="ag-lede">
-              Most agents can't get to all of this work. Between showings, offers and closings, there aren't enough hours in the
-              week. Your team does this work every week, in your voice. Tap any job to see exactly what your team does for it.
+              The agents who get referred for twenty years write to every past client with a real reason and update every seller
+              every Friday. Most agents can't get to all of it between showings, offers and closings. Your team does this work every
+              week, in your voice. Tap any job to see exactly what it does.
             </p>
             <div className="ag-tiles">
               {JOBS.map((j, i) => (
@@ -301,13 +302,31 @@ export const AgentsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* SEE IT WORK */}
+      <section className="ag-bonus ag-pad">
+        <div className="ag-wrap">
+          <h2 className="ag-h2">Ask most AI to write to a past client, and you get this.</h2>
+          <div className="ag-compare ag-reveal">
+            <div className="ag-msg ag-msg-ai">
+              <p className="ag-msg-k">What most AI writes</p>
+              <p>"Hi Dana! I hope this message finds you well. As we navigate today's ever-changing market, I wanted to reach out and touch base. Don't hesitate to reach out with any questions!"</p>
+            </div>
+            <div className="ag-msg ag-msg-you">
+              <p className="ag-msg-k ag-msg-by"><Av n="Grace" s={30} />What Grace, your past-client teammate, writes</p>
+              <p>"Hi Dana, it's been three years this week since you and Chris got the keys to your house. Did the maple tree in your front yard ever recover after last winter's ice storm? If you're ever curious what your home is worth now, I'd be happy to put together a free market report for you."</p>
+            </div>
+          </div>
+          <p className="ag-lede ag-why">Grace found the closing date in your CRM and the ice storm in an email Dana sent you last February. She writes past-client notes and nothing else, she remembers every word you change, and she shows you each note before it goes.</p>
+        </div>
+      </section>
+
       {/* THE TEAM */}
       <section className="ag-roster ag-pad">
         <div className="ag-wrap">
           <h2 className="ag-h2">Meet your team: <span className="ag-num">{DEPTS.reduce((n, d) => n + d[2].length, 0)}</span> specialists.</h2>
           <p className="ag-lede">
-            Your Chief of Staff is the only one you talk to. Each of the other specialists has one job, and they all report to your
-            Chief of Staff, so you get one brief instead of a dozen apps.
+            Avery, your Chief of Staff, is the only one you talk to. Tell Avery what you need and the right specialist prepares it.
+            You approve it or make an edit, and Avery saves that preference for next time. One brief instead of a dozen apps.
           </p>
           <div className="ag-depts">
             {DEPTS.map(([name, line, people]) => (
@@ -339,10 +358,10 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-learn ag-pad">
         <div className="ag-wrap ag-learn-g">
           <div>
-            <h2 className="ag-h2">Every edit you make teaches your team. Soon you stop checking its work.</h2>
+            <h2 className="ag-h2">Every edit you make teaches your team.</h2>
             <p className="ag-lede">
               At first you look over what it writes. It remembers every change you make, from a word you never use to a
-              client who needs a little space this year. You check less each week. When a job is ready, you can let it run on its own if you want to. That's always your call.
+              client who needs a little space this year. You check less each week. When you trust a job, you can let it run on its own, or keep approving everything. Your call.
             </p>
             <ul className="ag-saved" aria-label="Things it remembered">
               {SAVED.map(s => <li key={s}><Av n="Avery" s={26} /><span><b>Avery saved</b> {s}</span></li>)}
@@ -367,17 +386,6 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-bonus ag-pad">
         <div className="ag-wrap">
           <h2 className="ag-h2">Founding members also get {BONUS.length === 5 ? 'five' : BONUS.length} bonuses</h2>
-          <p className="ag-lede">Here is the difference the first one makes.</p>
-          <div className="ag-compare ag-reveal">
-            <div className="ag-msg ag-msg-ai">
-              <p className="ag-msg-k">What most AI writes</p>
-              <p>"Hi Dana! I hope this message finds you well. As we navigate today's ever-changing market, I wanted to reach out and touch base. Don't hesitate to reach out with any questions!"</p>
-            </div>
-            <div className="ag-msg ag-msg-you">
-              <p className="ag-msg-k ag-msg-by"><Av n="Grace" s={30} />What Grace, your past-client teammate, writes</p>
-              <p>"Hi Dana, it's been three years this week since you and Chris got the keys to your house. Did the maple tree in your front yard ever recover after last winter's ice storm? If you're ever curious what your home is worth now, I'd be happy to put together a free market report for you."</p>
-            </div>
-          </div>
           <ol className="ag-bgrid">
             {BONUS.map(([t, b, v, per], i) => (
               <li key={t} className="ag-bcard ag-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
@@ -399,7 +407,7 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-weeks ag-pad">
         <div className="ag-wrap">
           <h2 className="ag-h2">It's already built. Four live calls show you how to use it.</h2>
-          <p className="ag-lede">There is no heavy lifting on your end. Each week, in a small group, we plug in the next part of your team and show you how to get the most out of it. Every session is recorded.</p>
+          <p className="ag-lede">Start with your past clients. On the first call, Bri and David connect your email, calendar and CRM, and you read Avery's first drafts together. You approve or edit each one. The next three calls add leads, listings and closings, one at a time. Bring your assistant at no extra charge, and every session is recorded.</p>
           <ol className="ag-wgrid">
             {WEEKS.map(([k, t, b]) => (
               <li key={k} className="ag-reveal"><span>{k}</span><h3>{t}</h3><p>{b}</p></li>
@@ -474,7 +482,7 @@ export const AgentsPage: React.FC = () => {
           </div>
           <div>
             <h2 className="ag-h2">Get your team</h2>
-            <p className="ag-lede">Founding pricing ends {OFFER.foundingEnds}. Two quick steps and you're in.</p>
+            <p className="ag-lede">Founding pricing ends {OFFER.foundingEnds}. Pay today, and Bri or David texts you within one business day with your first call time.</p>
             <OrderForm bonusTotal={bonusTotal} />
           </div>
         </div>
@@ -487,6 +495,14 @@ export const AgentsPage: React.FC = () => {
           {FAQ.map(([q, a]) => (
             <details key={q}><summary>{q}</summary><p>{a}</p></details>
           ))}
+        </div>
+      </section>
+
+      {/* CLOSE */}
+      <section className="ag-close ag-pad">
+        <div className="ag-wrap">
+          <h2 className="ag-h1">Your past clients are going to hear from an agent this year. Make sure it's you.</h2>
+          <a className="ag-btn ag-btn-sun" href="#join">Lock in {money(p.monthly)} a month</a>
         </div>
       </section>
 
@@ -645,6 +661,9 @@ const CSS = `
 @media(min-width:900px){.ag-learn-g{grid-template-columns:1fr 1fr;align-items:center}}
 
 .ag-bonus{background:var(--ink);color:var(--cream);padding-block:clamp(48px,7vw,104px)}
+.ag-why{color:#e8dcd6;margin-top:22px!important;max-width:46em}
+.ag-close{background:var(--red);color:var(--cream);padding-block:clamp(56px,8vw,120px)}
+.ag-close .ag-h1{max-width:18em}
 .ag-compare{display:grid;gap:14px;margin-top:28px}
 .ag-msg{border-radius:20px;padding:20px;font-size:17px}
 .ag-msg-k{font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px!important}
