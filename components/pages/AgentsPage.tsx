@@ -85,6 +85,18 @@ const e164 = (raw: string) => {
 
 // Two steps, ClickFunnels-style: details first (they land in GoHighLevel, so anyone who stops at the card still
 // gets a follow-up and the team is texted), then the order summary and the secure GoHighLevel checkout, prefilled.
+// Teammate portrait: one studio style for all 30, tinted so each person keeps the same color everywhere they appear.
+const TEAM_ORDER = ['avery','theo','priya','marcus','jun','rosa','eli','nadia','sam','leah','grace','omar','ruby','felix','imani','diego','clara','rafi','mei','owen','tess','ravi','nora','wes','lena','kai','zoe','hugo','ada','iris'];
+const TINTS = ['#8FB0FF', '#8FE0BC', '#FFB59E', '#FFC93C'];
+const Av: React.FC<{ n: string; s: number; lg?: boolean }> = ({ n, s, lg }) => {
+  const k = n.toLowerCase();
+  return (
+    <span className={lg ? 'ag-av ag-av-lg' : 'ag-av'} style={{ width: s, height: s, background: TINTS[Math.max(0, TEAM_ORDER.indexOf(k)) % TINTS.length] }}>
+      <img src={`/agents/team/${k}.jpg`} alt="" width={s} height={s} loading="lazy" />
+    </span>
+  );
+};
+
 const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
   const p = price();
   const [f, setF] = useState({ first: '', last: '', phone: '', email: '' });
@@ -250,7 +262,7 @@ export const AgentsPage: React.FC = () => {
             <span className="ag-count">Example: tasks your team finished since you opened this page: {pings}</span>
             <div className="ag-pings" aria-live="polite">
               {shown.map(({ n, p: [i, t, s] }) => (
-                <div className="ag-ping" key={n}><img src={`/agents/team/${i.toLowerCase()}.svg`} alt="" width={34} height={34} /><span>{t}<small>{i} · {s}</small></span></div>
+                <div className="ag-ping" key={n}><Av n={i} s={34} /><span>{t}<small>{i} · {s}</small></span></div>
               ))}
             </div>
           </figure>
@@ -277,7 +289,7 @@ export const AgentsPage: React.FC = () => {
             <ul>
               {JOBS.map((j, i) => (
                 <li key={j[0]} className={i === sel ? 'on' : ''}>
-                  <span className="ag-rj"><img src={`/agents/team/${j[4].toLowerCase()}.svg`} alt="" width={26} height={26} loading="lazy" /><span>{j[0]}{i === sel && <small>{j[1]} {j[4]} handles this.</small>}</span></span>
+                  <span className="ag-rj"><Av n={j[4]} s={26} /><span>{j[0]}{i === sel && <small>{j[1]} {j[4]} handles this.</small>}</span></span>
                   <span className="n">{j[2]}<i>{j[3]}</i></span>
                 </li>
               ))}
@@ -303,7 +315,7 @@ export const AgentsPage: React.FC = () => {
                 <p>{line}</p>
                 {name === 'Your daily rhythm' && (
                   <div className="ag-chief">
-                    <img src="/agents/team/avery.svg" alt="" width={112} height={112} />
+                    <Av n="Avery" s={112} lg />
                     <p><b>Meet Avery, your Chief of Staff.</b> Every other teammate reports to Avery, so you get one brief, one list and one place to say yes.</p>
                   </div>
                 )}
@@ -311,7 +323,7 @@ export const AgentsPage: React.FC = () => {
                   const k = mate++;
                   return (
                     <li key={task} className={`ag-mate c${k % 5} s${k % 3}`}>
-                      <img src={`/agents/team/${name.toLowerCase()}.svg`} alt="" width={40} height={40} loading="lazy" />
+                      <Av n={name} s={40} />
                       <span><b>{task}</b><small>{name}</small></span>
                     </li>
                   );
@@ -332,7 +344,7 @@ export const AgentsPage: React.FC = () => {
               client who needs a little space this year. You check less each week. When a job is ready, you can let it run on its own if you want to. That's always your call.
             </p>
             <ul className="ag-saved" aria-label="Things it remembered">
-              {SAVED.map(s => <li key={s}><img src="/agents/team/avery.svg" alt="" width={26} height={26} loading="lazy" /><span><b>Avery saved</b> {s}</span></li>)}
+              {SAVED.map(s => <li key={s}><Av n="Avery" s={26} /><span><b>Avery saved</b> {s}</span></li>)}
             </ul>
           </div>
           <div className="ag-meter ag-reveal" aria-label="Example: the week each job started running on its own">
@@ -361,7 +373,7 @@ export const AgentsPage: React.FC = () => {
               <p>"Hi Dana! I hope this message finds you well. As we navigate today's ever-changing market, I wanted to reach out and touch base. Don't hesitate to reach out with any questions!"</p>
             </div>
             <div className="ag-msg ag-msg-you">
-              <p className="ag-msg-k ag-msg-by"><img src="/agents/team/grace.svg" alt="" width={30} height={30} loading="lazy" />What Grace, your past-client teammate, writes</p>
+              <p className="ag-msg-k ag-msg-by"><Av n="Grace" s={30} />What Grace, your past-client teammate, writes</p>
               <p>"Hi Dana, it's been three years this week since you and Chris got the keys to your house. Did the maple tree in your front yard ever recover after last winter's ice storm? If you're ever curious what your home is worth now, I'd be happy to put together a free market report for you."</p>
             </div>
           </div>
@@ -478,7 +490,7 @@ export const AgentsPage: React.FC = () => {
       </section>
 
       <footer className="ag-foot ag-pad">
-        <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon<span className="ag-credit">Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels. Team portraits from Open Peeps by Pablo Stanley.</span></div>
+        <div className="ag-wrap"><a href="/">eighty5labs</a> · Portland, Oregon<span className="ag-credit">Photos by Anna Shvets, Jonathan Borba and Pavel Danilyuk on Pexels. Teammate portraits are AI-generated.</span></div>
       </footer>
     </div>
   );
@@ -522,7 +534,7 @@ export const AgentsWelcomePage: React.FC = () => (
         <p className="ag-lede">Your payment went through, and a receipt is on its way to your email. Here's what happens next.</p>
         <Upsell />
         <div className="ag-avery-hi">
-          <img src="/agents/team/avery.svg" alt="" width={72} height={72} />
+          <Av n="Avery" s={72} lg />
           <p><b>Avery, your Chief of Staff, is getting your team ready.</b> After your first call, your 6 AM brief starts arriving every morning.</p>
         </div>
         <ol className="ag-next" id="next">
@@ -575,7 +587,6 @@ const CSS = `
 .ag-count{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--sun);border-radius:999px;padding:8px 14px;font:600 14px "DM Sans"}
 .ag-pings{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
 .ag-ping{background:var(--cream);color:var(--ink);border-radius:16px;padding:10px 14px;font:500 15px/1.3 "DM Sans";display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(22,10,8,.25);animation:ag-pop .45s cubic-bezier(.2,1.4,.4,1) both}
-.ag-ping img{width:34px;height:34px;flex:none;border-radius:50%;background:#FFE9A8;border:2px solid var(--ink)}
 .ag-ping small{display:block;color:#7a5a55;font-size:13px}
 @keyframes ag-pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
 @media(min-width:900px){.ag-hero-g{grid-template-columns:1fr 1fr;align-items:center}}
@@ -593,7 +604,6 @@ const CSS = `
 .ag-receipt li.on{background:#FFE9A8;margin:0 -8px;padding:8px}
 .ag-receipt small{display:block;font:400 14px/1.4 "DM Sans";color:#444;margin-top:4px}
 .ag-rj{display:flex;gap:8px;align-items:flex-start}
-.ag-rj img{width:26px;height:26px;flex:none;border-radius:50%;background:#FFE9A8;border:1.5px solid var(--ink)}
 .ag-receipt .n{flex:none;text-align:right;font-weight:700}
 .ag-receipt .n i{display:block;font:400 12px "DM Sans";color:#666;font-style:normal}
 .ag-tot{display:flex;justify-content:space-between;font:900 28px "Big Shoulders Display";margin-top:12px;text-transform:uppercase}
@@ -609,10 +619,8 @@ const CSS = `
 .ag-dept p{font-size:16px}
 .ag-dept ul{list-style:none;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto!important}
 .ag-chief{display:flex;gap:16px;align-items:center;margin-top:6px}
-.ag-chief img{width:112px;height:112px;flex:none;border-radius:50%;background:var(--cream);border:3px solid var(--ink)}
 .ag-chief p{font-size:17px;max-width:28em}
 .ag-mate{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:var(--ink);color:var(--cream)}
-.ag-mate img{width:40px;height:40px;flex:none;border-radius:50%;background:var(--cream);border:2px solid currentColor}
 .ag-mate span{display:flex;flex-direction:column;gap:1px}
 .ag-mate b{font:700 15px/1.2 "Familjen Grotesk"}
 .ag-mate small{font:400 12px/1.2 "DM Sans";opacity:.8}
@@ -624,7 +632,6 @@ const CSS = `
 .ag-learn-g{display:grid;gap:clamp(28px,4vw,56px)}
 .ag-saved{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .ag-saved li{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 14px 4px 4px;font-size:15px}
-.ag-saved img{width:26px;height:26px;flex:none;border-radius:50%;background:#FFE9A8;border:1.5px solid var(--ink)}
 .ag-saved b{color:var(--grn)}
 .ag-meter{background:var(--ink);color:var(--cream);border-radius:24px;padding:22px}
 .ag-meter-head{display:flex;justify-content:space-between;font-size:13px;opacity:.7;padding-bottom:8px;border-bottom:1px solid rgba(255,246,239,.2)}
@@ -642,7 +649,6 @@ const CSS = `
 .ag-msg-k{font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px!important}
 .ag-msg-ai{background:#2a1d1a;color:#b9aaa5;text-decoration:line-through;text-decoration-color:rgba(242,84,45,.7)}
 .ag-msg-by{display:flex;align-items:center;gap:8px}
-.ag-msg-by img{width:30px;height:30px;border-radius:50%;background:#FFE9A8;border:1.5px solid var(--ink)}
 .ag-msg-ai .ag-msg-k{text-decoration:none;display:block}
 .ag-msg-you{background:var(--cream);color:var(--ink)}
 @media(min-width:800px){.ag-compare{grid-template-columns:1fr 1fr}}
@@ -707,7 +713,6 @@ const CSS = `
 .ag-incl-list li::before{content:"✓ ";font-weight:700;color:var(--grn)}
 .ag-welcome{min-height:80svh;padding-block:clamp(40px,8vw,120px)}
 .ag-avery-hi{display:flex;gap:14px;align-items:center;margin-top:28px!important;max-width:38em}
-.ag-avery-hi img{width:72px;height:72px;flex:none;border-radius:50%;background:var(--cream);border:3px solid var(--ink)}
 .ag-next{margin-top:28px!important;padding-left:1.2em;display:grid;gap:14px;max-width:38em;font-size:clamp(18px,1.6vw,21px)}
 .ag-bump{display:flex;gap:12px;align-items:flex-start;border:3px dashed var(--red);background:#FFF3C4;border-radius:16px;padding:14px;font-size:15px;cursor:pointer}
 .ag-bump input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
@@ -733,6 +738,9 @@ const CSS = `
 .ag-stamp{position:absolute;top:18px;right:18px;border:4px solid var(--red);color:var(--red);font:900 28px/1 "Big Shoulders Display";text-transform:uppercase;padding:6px 12px;border-radius:10px;transform:rotate(8deg)}
 .ag-lock-save{font-size:clamp(18px,1.7vw,22px);max-width:36em;margin-top:28px!important}
 .ag-lock .ag-btn{margin-top:22px}
+.ag-av{display:inline-block;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--ink)}
+.ag-av-lg{border-width:3px}
+.ag-av img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12) brightness(1.06);mix-blend-mode:multiply}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
