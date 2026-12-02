@@ -100,9 +100,7 @@ const Av: React.FC<{ n: string; s: number; lg?: boolean }> = ({ n, s, lg }) => {
 const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
   const p = price();
   const [f, setF] = useState({ first: '', last: '', phone: '', email: '' });
-  const [step, setStep] = useState<1 | 2>(1);
   const [sending, setSending] = useState(false);
-  const [bump, setBump] = useState(false);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
 
   const next = async (e: React.FormEvent) => {
@@ -120,24 +118,18 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
         }),
       });
     } catch { /* ponytail: never block a buyer on the lead capture; the checkout saves the contact too */ }
-    // The welcome page reads these to prefill the after-purchase offer.
-    try { sessionStorage.setItem('ag-buyer', JSON.stringify(f)); } catch { /* private mode: the offer just isn't prefilled */ }
-    setSending(false);
-    setStep(2);
+    // ponytail: the GHL checkout (checkout.eighty5labs.com) takes the card, the $49 bump and the one-click add-on.
+    window.location.assign(`${OFFER.checkout}?${new URLSearchParams({
+      firstName: f.first.trim(), lastName: f.last.trim(), email: f.email.trim(), phone: e164(f.phone),
+    })}`);
   };
-
-  const today = p.monthly + (bump ? OFFER.bump.price : 0);
-  const pay = `${bump ? OFFER.bump.checkout : OFFER.checkout}?${new URLSearchParams({
-    firstName: f.first.trim(), lastName: f.last.trim(), email: f.email.trim(), phone: e164(f.phone),
-  })}`;
 
   return (
     <div className="ag-order">
       <ol className="ag-steps" aria-label="Order steps">
-        <li aria-current={step === 1 ? 'step' : undefined}><b>1</b> Your details</li>
-        <li aria-current={step === 2 ? 'step' : undefined}><b>2</b> Payment</li>
+        <li aria-current="step"><b>1</b> Your details</li>
+        <li><b>2</b> Payment</li>
       </ol>
-      {step === 1 ? (
         <form className="ag-form" onSubmit={next}>
           <div className="ag-row2">
             <label>First name<input required autoComplete="given-name" value={f.first} onChange={set('first')} /></label>
@@ -149,27 +141,6 @@ const OrderForm: React.FC<{ bonusTotal: number }> = ({ bonusTotal }) => {
             {sending ? 'One moment…' : 'Continue to my order'}
           </button>
         </form>
-      ) : (
-        <div className="ag-summary">
-          <p className="ag-sum-k">Your order</p>
-          <div className="ag-sum-row"><span>AI team, founding membership</span><span>{money(p.monthly)}/mo</span></div>
-          <div className="ag-sum-row"><span>Setup fee</span><span><s>{money(OFFER.setup.full)}</s> $0</span></div>
-          <div className="ag-sum-row"><span>Founding bonuses</span><span><s>{money(bonusTotal)}</s> included</span></div>
-          {bump && <div className="ag-sum-row"><span>{OFFER.bump.name}</span><span>{money(OFFER.bump.price)} once</span></div>}
-          <label className="ag-bump">
-            <input type="checkbox" checked={bump} onChange={e => setBump(e.target.checked)} />
-            <span>
-              <b>Yes, add the {OFFER.bump.name} for {money(OFFER.bump.price)}.</b> {OFFER.bump.line} <i>{OFFER.bump.anchor}</i>
-            </span>
-          </label>
-          <div className="ag-sum-row ag-sum-tot"><span>Due today</span><span>{money(today)}</span></div>
-          <a className="ag-btn ag-btn-ink ag-btn-wide" href={pay}>{bump ? `Start my team: ${money(today)} today` : `Start my team for ${money(p.monthly)}/month`}</a>
-          <p className="ag-note">Charged today, then {money(p.monthly)} a month, locked for as long as you stay. No setup fee.</p>
-          <p className="ag-note"><b>Covered by the Up-and-Running Promise.</b></p>
-          <p className="ag-secure">🔒 Secure checkout. Your card statement will say RINSE IT OFF, the other company Bri co-owns.</p>
-          <button type="button" className="ag-back" onClick={() => setStep(1)}>Change my details</button>
-        </div>
-      )}
     </div>
   );
 };
@@ -594,28 +565,11 @@ export const AgentsPage: React.FC = () => {
 };
 
 // One offer right after payment (ClickFunnels' post-purchase step). The buyer's details come from the order form.
+// The add-on is offered one-click inside the GHL checkout; this only confirms it when they took it.
 const Upsell: React.FC = () => {
-  const [state, setState] = useState<'offer' | 'added' | 'no'>('offer');
-  const [href, setHref] = useState(OFFER.upsell.checkout);
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('added') === 'local-search') setState('added');
-    try {
-      const f = JSON.parse(sessionStorage.getItem('ag-buyer') || 'null');
-      if (f) setHref(`${OFFER.upsell.checkout}?${new URLSearchParams({ firstName: f.first, lastName: f.last, email: f.email, phone: e164(f.phone) })}`);
-    } catch { /* no stored details: the checkout asks for them */ }
-  }, []);
-  if (state === 'added') return <p className="ag-upsell-done">{OFFER.upsell.name} is added to your team.</p>;
-  if (state === 'no') return null;
-  return (
-    <div className="ag-upsell">
-      <p className="ag-upsell-k">One more specialist, while you're here</p>
-      <h2>Add {OFFER.upsell.name} for {money(OFFER.upsell.price)} a month</h2>
-      <p>{OFFER.upsell.line}</p>
-      <p className="ag-upsell-anchor">{OFFER.upsell.anchor}</p>
-      <a className="ag-btn ag-btn-ink ag-btn-wide" href={href}>Add it for {money(OFFER.upsell.price)} a month</a>
-      <button type="button" className="ag-back" onClick={() => setState('no')}>No thanks, show me what happens next</button>
-    </div>
-  );
+  const [added, setAdded] = useState(false);
+  useEffect(() => { setAdded(new URLSearchParams(window.location.search).get('added') === 'local-search'); }, []);
+  return added ? <p className="ag-upsell-done">{OFFER.upsell.name} is added to your team.</p> : null;
 };
 
 // Terms of the Up-and-Running Promise, linked from the order section.

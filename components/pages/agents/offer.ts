@@ -13,7 +13,7 @@ export const OFFER = {
   foundingEnds: 'December 31',
 
   // GoHighLevel payment link for the founding monthly (built by ~/brain/assets/eighty5labs/agent-bots/ghl_team_checkout.py).
-  checkout: 'https://links.eighty5labs.com/payment-link/6b0e5b5b906a8b62055db536',
+  checkout: 'https://checkout.eighty5labs.com/checkout',
 
   // ClickFunnels-style add-ons (built by ~/brain/assets/eighty5labs/agent-bots/ghl_addons_checkout.py).
   // Order bump: a checkbox on the order step. The checkout link switches to the one that includes it.
