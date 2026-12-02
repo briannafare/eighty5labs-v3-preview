@@ -215,15 +215,44 @@ export const AgentsPage: React.FC = () => {
   });
   const total = JOBS.reduce((a, j) => a + j[2], 0);
   const lockValue = (OFFER.monthly.full - OFFER.monthly.founding) * 12;
-  const BONUS = [
-    ['The Voice Vault', '457 researched copywriting voices, from Paul Arden to Oatly to Ramit Sethi, each broken down into the moves that make it work. We pick the ones that fit you and build your personal voice guide from them, and that guide is yours to keep.', 2500, 'one time', 'What a freelance copywriter charges for a brand voice guide, plus the library'],
-    ['The Robot-Writing Scrubber', 'Our checklist of more than 40 patterns that make writing sound like AI. It is built into your team, so every message is checked before you see it. You can use it on your own writing too: hand Avery any draft, and it comes back without the robot phrases.', 12, 'a month', 'What writing-check tools charge'],
-    ['The Listing Appointment Playbook', 'For every objection a seller raises, from "Another agent will list it higher" to "We\'ll wait until spring," it shows the worry underneath it, the psychology behind it, and how the best negotiators handle it, drawn from our research on negotiation, influence and behavior. Before each appointment, your team tailors it to that house, that street and your comps, and it keeps improving as we learn which answers win listings.', 259, 'one time', 'What a real estate negotiation certification costs'],
-    ['The Weekly Trend Report', 'Every week, the posts outperforming inside and outside real estate, with why each one worked and how to use the format. It brings in new creators as trends change, and your team writes your posts from it.', 29, 'a month', 'Priced like a paid weekly newsletter'],
-    ['A free spot for your assistant', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full, 'one time', `What a second spot costs after ${OFFER.foundingEnds}`],
-  ] as const;
+  // Every number below is measured from the real asset (brain/systems/tone-library, ~/tone-corpus,
+  // content-engine/scan_tells.py, radar-roster.csv, radar/*.json) on 2026-12-02. Re-measure before changing.
+  type Bonus = { t: string; lead: string; v: number; per: 'one time' | 'a month'; stats?: [string, string][]; inside: string[] };
+  const BONUS: Bonus[] = [
+    { t: 'The Voice Vault', v: 2500, per: 'one time',
+      lead: 'Most AI sounds like everyone else because it learned from everyone at once. Your team writes from a library of 457 writers, speakers and brands, each studied one at a time, and we use it to build a voice guide that sounds like you on your best day.',
+      stats: [['457', 'voices studied, from Paul Arden to Oatly to Ramit Sethi'], ['47 million', 'words of their real writing and talks collected, in more than 33,000 pieces'],
+        ['3,000+', 'hours just to read that material, about a year and a half of full-time work'], ['7.6 million', 'tokens of analysis written on what makes each voice land']],
+      inside: ['For every voice, a breakdown of why it works: what the reader feels, what causes it, and what falls flat if you take that piece away.',
+        'Twelve tones mapped, from warm to blunt to funny, in 217 separate studies.',
+        "Your personal voice guide, built from your own best writing plus the two or three voices that fit you, pushed as far as you like. It's yours to keep."] },
+    { t: 'The Robot-Writing Scrubber', v: 12, per: 'a month',
+      lead: 'Every message your team writes is checked for the things that make writing sound like a robot, before you ever see it.',
+      stats: [['144', 'words and phrases that give AI writing away'], ['12', 'checks on sentence shape and rhythm'],
+        ['485', 'real writers it was tested against, so it flags robots and leaves normal English alone'], ['8,200', 'words of writing rules behind it']],
+      inside: ['It catches the tells people notice without naming them: stacked short sentences, a payoff tacked on after a comma, filler like "truly" and "incredibly," and vague words where a specific one belongs.',
+        'It compares every draft with 47 million words of studied writing and flags any phrase lifted from it, so what goes out is in your words.',
+        'Hand Avery anything you wrote yourself, and it comes back without the robot phrases.',
+        'The rules grow every time we catch something new, and your team gets each update.'] },
+    { t: 'The Weekly Trend Report', v: 29, per: 'a month',
+      lead: "Twice a week, your team studies what's outperforming online, most of it from outside real estate, and turns it into posts for you.",
+      stats: [['44', 'standout creators tracked, from MrBeast to Studio McGee'], ['2x', "a post has to beat that creator's usual views by at least double to count"],
+        ['2,300+', 'posts scanned since September'], ['15', "top posts transcribed every run, so the study covers what's said out loud, not only the caption"]],
+      inside: ['Each report explains why each post worked and how the same format fits a real estate agent.',
+        'Creators who go quiet for four weeks are swapped for new names rising on trending feeds, so the list changes as trends do.',
+        'Your team drafts your posts from it in your voice, ready for you to approve.'] },
+    { t: 'The Listing Appointment Playbook', v: 259, per: 'one time',
+      lead: 'Walk into every listing appointment knowing what the seller is worried about underneath and how the best negotiators answer it.',
+      inside: ['For each objection, from "Another agent will list it higher" to "We\'ll wait until spring," the worry underneath it and what the seller needs to hear.',
+        'The psychology behind each one, drawn from our studies of Robert Cialdini on influence, Daniel Kahneman on how people decide and Dale Carnegie on winning people over.',
+        'Before every appointment, your team tailors it to that house, that street and your comps.',
+        'After each appointment, you tell your team how it went, and the playbook learns which answers win listings.'] },
+    { t: 'A free spot for your assistant', v: OFFER.setup.full, per: 'one time',
+      lead: 'The person who already helps you learns the whole system alongside you.',
+      inside: ['Your assistant or a teammate joins all four live setup calls with you.', 'They get the recordings too, so they can go back to any step.'] },
+  ];
   // First-year value: one-time prices once, monthly prices for 12 months.
-  const bonusTotal = BONUS.reduce((a, b) => a + (b[3] === 'a month' ? b[2] * 12 : b[2]), 0);
+  const bonusTotal = BONUS.reduce((a, b) => a + (b.per === 'a month' ? b.v * 12 : b.v), 0);
   // The core work, valued at what it costs to hire it done for a year.
   const STACK: [string, number | string][] = [
     ['Lead follow-up, past-client care and reactivation, the work of a part-time assistant', 11940],
@@ -392,11 +421,17 @@ export const AgentsPage: React.FC = () => {
         <div className="ag-wrap">
           <h2 className="ag-h2">Founding members also get {BONUS.length === 5 ? 'five' : BONUS.length} bonuses</h2>
           <ol className="ag-bgrid">
-            {BONUS.map(([t, b, v, per], i) => (
-              <li key={t} className="ag-bcard ag-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+            {BONUS.map(({ t, lead, v, per, stats, inside }, i) => (
+              <li key={t} className={`ag-bcard ag-reveal${stats ? ' ag-bcard-big' : ''}`} style={{ transitionDelay: `${i * 60}ms` }}>
                 <span className="ag-bnum">Bonus {i + 1}</span>
                 <h3>{t}</h3>
-                <p>{b}</p>
+                <p className="ag-blead">{lead}</p>
+                {stats && (
+                  <dl className="ag-bstats">
+                    {stats.map(([n, l]) => <div key={n}><dt>{n}</dt><dd>{l}</dd></div>)}
+                  </dl>
+                )}
+                <ul className="ag-binside">{inside.map(x => <li key={x}>{x}</li>)}</ul>
                 <span className="ag-bval">Worth {per === 'a month' ? `${money(v * 12)} a year` : money(v)}</span>
               </li>
             ))}
@@ -751,10 +786,19 @@ const CSS = `
 @media(min-width:800px){.ag-compare{grid-template-columns:1fr 1fr}}
 .ag-bgrid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:28px}
 .ag-bcard{background:var(--cream);color:var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--sun)}
-@media(min-width:1100px){.ag-bgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.ag-bcard{grid-column:span 2}.ag-bcard:nth-child(4),.ag-bcard:nth-child(5){grid-column:span 3}}
+@media(min-width:900px){.ag-bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-bcard-big{grid-column:1/-1}}
 .ag-bnum{font:700 13px "DM Sans";color:var(--red)}
 .ag-bcard h3{font:700 24px/1.15 "Familjen Grotesk"}
-.ag-bcard p{color:#3b2a25;font-size:16px;flex:1}
+.ag-bcard p{color:#3b2a25;font-size:16px}
+.ag-blead{font-size:18px!important;max-width:52em}
+.ag-bstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+@media(min-width:900px){.ag-bstats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ag-bcard-big h3{font-size:32px}}
+.ag-bstats div{background:var(--ink);color:var(--cream);border-radius:14px;padding:14px 16px}
+.ag-bstats dt{font:900 clamp(28px,3.4vw,44px)/1 "Big Shoulders Display";color:var(--sun)}
+.ag-bstats dd{margin:6px 0 0;font-size:13.5px;line-height:1.35;color:#f1e4dc}
+.ag-bstats div{padding:12px 13px}
+.ag-binside{margin:0;padding-left:1.1em;display:grid;gap:8px;align-content:start;color:#3b2a25;font-size:16px;flex:1}
+.ag-binside li::marker{color:var(--red)}
 .ag-bval{align-self:flex-start;background:var(--sun);color:var(--ink);font:700 15px "DM Sans";padding:6px 12px;border-radius:999px}
 .ag-stack{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
 .ag-stack p:first-child{font-size:20px}
