@@ -216,7 +216,7 @@ export const AgentsPage: React.FC = () => {
   const lockValue = (OFFER.monthly.full - OFFER.monthly.founding) * 12;
   const BONUS = [
     ['The Voice Vault', '457 researched copywriting voices, from Paul Arden to Oatly to Ramit Sethi, each broken down into the moves that make it work. We pick the ones that fit you and build your personal voice guide from them, and that guide is yours to keep.', 1500],
-    ['The Robot-Writing Scrubber', 'Our checklist of more than 40 patterns that make writing sound like AI. It is built into your team, so every message is checked, and you get a printable copy to use on anything you write yourself.', 500],
+    ['The Robot-Writing Scrubber', 'Our checklist of more than 40 patterns that make writing sound like AI. It is built into your team, so every message is checked before you see it. You can use it on your own writing too: hand Avery any draft, and it comes back without the robot phrases.', 500],
     ['The Listing Appointment Playbook', 'Word-for-word answers to the 25 things sellers say at a listing appointment, from "Another agent will list it higher" to "We\'ll wait until spring." It is yours to keep, and your team adds the right answers to every appointment prep.', 197],
     ['The Weekly Trend Report', 'Every week, the posts outperforming inside and outside real estate, with why each one worked and how to use the format. It brings in new creators as trends change, and your team writes your posts from it.', 500],
     ['A free spot for your assistant', 'Your assistant or a teammate joins all four live calls with you, so the person who already helps you knows how the whole system runs.', OFFER.setup.full],
