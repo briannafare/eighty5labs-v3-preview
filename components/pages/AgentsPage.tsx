@@ -166,7 +166,7 @@ const LOG: [string, string][] = [
 const StickyBuy: React.FC = () => {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const hero = document.querySelector('.ag-hero'), join = document.getElementById('join');
+    const hero = document.querySelector('.ag-hero .ag-btn'), join = document.getElementById('join');
     if (!hero || !join || !('IntersectionObserver' in window)) return;
     const vis = new Map<Element, boolean>([[hero, true], [join, false]]);
     const io = new IntersectionObserver(es => {
@@ -176,22 +176,8 @@ const StickyBuy: React.FC = () => {
     io.observe(hero); io.observe(join);
     return () => io.disconnect();
   }, []);
-  // Slides away while the reader scrolls down, comes back when they pause or scroll up.
-  const [reading, setReading] = useState(false);
-  useEffect(() => {
-    let lastY = window.scrollY, t: number | undefined;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (y > lastY + 4) setReading(true); else if (y < lastY - 4) setReading(false);
-      lastY = y;
-      window.clearTimeout(t);
-      t = window.setTimeout(() => setReading(false), 700);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { window.removeEventListener('scroll', onScroll); window.clearTimeout(t); };
-  }, []);
   return (
-    <div className={`ag-sticky${show && !reading ? ' on' : ''}`} aria-hidden={!show}>
+    <div className={`ag-sticky${show ? ' on' : ''}`} aria-hidden={!show}>
       <span><b>{money(price().monthly)}/mo</b> founding price</span>
       <a className="ag-btn ag-btn-sun" href="#join" tabIndex={show ? 0 : -1}>Get my AI team</a>
     </div>
