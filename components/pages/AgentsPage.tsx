@@ -167,14 +167,13 @@ const RECEIPT: [string, string, string][] = [
   ['Contract reminders', '5 dates coming up', '5 set'],
 ];
 // "On your own" vs "with your membership", row by row. The log is real, dated changes to the shared system.
-const VS: [string, string][] = [
-  ['Test AI models until you find ones that write well without costing a fortune.', 'Every job already routed to the model that does it best for the least.'],
-  ['Teach it your voice from scratch.', 'Your voice guide, built from your own writing and 457 studied voices.'],
-  ['Find, sign up for and pay for each data source.', 'More than 3,000 live data sources, ready to use.'],
-  ['Read every draft for the phrases that give AI away.', '144 checks run on every draft before you see it.'],
-  ["Keep up with what's working online this month.", 'Trend research refreshed twice a week.'],
-  ['Hire a consultant when you want a second opinion.', "Big plans checked by AI advisors built from real marketers' and sales leaders' published thinking."],
-  ['Fix it yourself when something breaks.', 'We watch it, and we fix it.'],
+// Hire-it-out vs your AI team: [role you'd hire, what it costs, what your team does]. Costs match the value stack.
+const VS: [string, string, string][] = [
+  ['Part-time assistant for lead follow-up', '$995 a month, during their working hours', 'Every lead answered in seconds, nights and weekends included'],
+  ['Transaction coordinator', '$400 per file', 'Every contract date tracked and every deal folder kept, on every file'],
+  ['Social media manager', '$500 a month', 'Listing launches, posts and video scripts in your voice'],
+  ['Editor to check your writing', '$97 a month', '144 checks on every draft, automatically'],
+  ['Group coaching', '$149 a month', 'Two live group calls a month'],
 ];
 const LOG: [string, string][] = [
   ['Dec 2', 'New creators swapped into the trend research.'],
@@ -586,12 +585,19 @@ export const AgentsPage: React.FC = () => {
           </div>
           <div className="ag-hood-g">
             <div className="ag-vs">
-              <p className="ag-vs-q">You could build a basic AI assistant yourself. Here's what you'd still be on the hook for.</p>
-              <div className="ag-vs-t" role="table" aria-label="On your own compared with your membership">
-                <div className="ag-vs-h" role="row"><span role="columnheader">On your own</span><span role="columnheader">With your membership</span></div>
-                {VS.map(([a, b]) => (
-                  <div className="ag-vs-r" role="row" key={a}><span role="cell">{a}</span><span role="cell">{b}</span></div>
+              <p className="ag-vs-q">Here's what it costs to hire this work out, and what your team does instead.</p>
+              <div className="ag-vs-t" role="table" aria-label="Hiring it out compared with your AI team">
+                <div className="ag-vs-h" role="row"><span role="columnheader">Hire it out</span><span role="columnheader">Your AI team</span></div>
+                {VS.map(([who, cost, ours]) => (
+                  <div className="ag-vs-r" role="row" key={who}>
+                    <span role="cell" className="ag-vs-old"><i aria-label="Costs extra">✗</i><span><b>{who}</b><em>{cost}</em></span></span>
+                    <span role="cell" className="ag-vs-new"><i aria-label="Included">✓</i><span>{ours}</span></span>
+                  </div>
                 ))}
+                <div className="ag-vs-r ag-vs-tot" role="row">
+                  <span role="cell"><small>Hiring it out</small><b>$2,141+<em> a month</em></b></span>
+                  <span role="cell"><small>Your AI team</small><b>{money(price().monthly)}<em> a month</em></b></span>
+                </div>
               </div>
             </div>
             <aside className="ag-log">
@@ -1163,13 +1169,23 @@ const CSS = `
 .ag-vs-t{display:grid}
 .ag-vs-h,.ag-vs-r{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .ag-vs-h span{font:700 17px/1.25 "Familjen Grotesk";padding:0 0 8px;border-radius:0;justify-self:stretch;border-bottom:3px solid currentColor}
-.ag-vs-h span:first-child{color:#6b5a55}.ag-vs-h span:last-child{color:var(--ink);border-bottom-color:var(--grn)}
+.ag-vs-h span:first-child{color:var(--red)}.ag-vs-h span:last-child{color:var(--ink);border-bottom-color:var(--grn)}
 @media(max-width:519px){.ag-vs-h span{font-size:15px}}
 .ag-vs-h{align-items:end}
 .ag-vs-r{border-top:1px dashed #d9cbc4;padding:10px 0;font-size:14.5px;line-height:1.4}
-.ag-vs-r span:first-child{color:#7a6a65}
-.ag-vs-r span:last-child{font-weight:600;color:var(--ink);padding-left:20px;position:relative}
-.ag-vs-r span:last-child::before{content:"✓";position:absolute;left:0;color:var(--grn);font-weight:800}
+.ag-vs-old,.ag-vs-new{display:flex;gap:10px;align-items:flex-start}
+.ag-vs-old i,.ag-vs-new i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 "DM Sans";font-style:normal;color:#fff;margin-top:1px}
+.ag-vs-old i{background:var(--red)}.ag-vs-new i{background:var(--grn)}
+.ag-vs-old b{display:block;font-weight:600;color:var(--ink)}
+.ag-vs-old em{display:block;font-style:normal;color:var(--red);font-weight:700;margin-top:2px}
+.ag-vs-new>span{font-weight:600;color:var(--ink)}
+.ag-vs-tot{border-top:3px solid var(--ink)!important;margin-top:4px;padding-top:12px!important}
+.ag-vs-tot>span{display:grid;gap:2px}
+.ag-vs-tot small{font:700 12px "DM Sans";text-transform:uppercase;letter-spacing:.05em;color:#7a6a65}
+.ag-vs-tot b{font:900 clamp(24px,3vw,34px)/1 "Big Shoulders Display"}
+.ag-vs-tot>span:first-child b{color:var(--red);text-decoration:line-through;text-decoration-thickness:3px}
+.ag-vs-tot>span:last-child b{color:var(--grn)}
+.ag-vs-tot b em{font:600 14px "DM Sans";font-style:normal;text-decoration:none;display:inline-block}
 .ag-log{background:var(--ink);color:var(--cream);border-radius:20px;padding:18px}
 .ag-log-k{font:700 12px "DM Sans";text-transform:uppercase;letter-spacing:.05em;color:var(--sun)}
 .ag-log ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
