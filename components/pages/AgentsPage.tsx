@@ -410,6 +410,7 @@ export const AgentsPage: React.FC = () => {
       {/* HERO */}
       <section className="ag-hero ag-pad">
         <div className="ag-wrap ag-hero-g">
+          <p className="ag-eyebrow ag-hero-e">AI teams for real estate agents</p>
           <h1 className="ag-h1 ag-hero-h">Keep your past clients close, even when your calendar is full.</h1>
           <div className="ag-hero-copy">
             <p className="ag-lede">
@@ -896,7 +897,7 @@ const CSS = `
 .ag-top-cta{color:var(--ink);background:var(--sun);text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px}
 
 .ag-hero{background:var(--red);color:var(--cream);padding-block:clamp(24px,5vw,72px) 28px}
-.ag-hero-g{display:grid;gap:18px clamp(28px,4vw,56px);grid-template-areas:"h" "p" "c"}
+.ag-hero-g{display:grid;gap:18px clamp(28px,4vw,56px);grid-template-areas:"e" "h" "p" "c"}
 .ag-hero-h{grid-area:h}.ag-hero-copy{grid-area:c}.ag-hero-g .ag-photo{grid-area:p}
 @media(max-width:899px){.ag-hero .ag-h1{font-size:clamp(36px,9.6vw,56px)}.ag-hero .ag-photo{aspect-ratio:16/10}.ag-hero-copy{display:flex;flex-direction:column;align-items:flex-start}.ag-hero-copy .ag-lede{order:3;margin-top:18px}.ag-hero-copy .ag-btn{margin-top:0}.ag-hero-copy .ag-price-line{margin-top:10px}.ag-ping:nth-child(n+2),.ag-count{display:none}.ag-hero .ag-pings{left:10px;right:10px;bottom:10px}.ag-hero .ag-ping{padding:8px 12px;font-size:14px;line-height:1.25}.ag-hero .ag-ping small{font-size:12px}}
 .ag-price-line{margin-top:14px;font-weight:600}
@@ -911,7 +912,7 @@ const CSS = `
 .ag-ping{background:var(--cream);color:var(--ink);border-radius:16px;padding:10px 14px;font:500 15px/1.3 "DM Sans";display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(22,10,8,.25);animation:ag-pop .45s cubic-bezier(.2,1.4,.4,1) both}
 .ag-ping small{display:block;color:#7a5a55;font-size:13px}
 @keyframes ag-pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
-@media(min-width:900px){.ag-hero-g{grid-template-columns:1fr 1fr;grid-template-areas:"h p" "c p";align-items:center}.ag-hero-h{align-self:end}.ag-hero-copy{align-self:start}}
+@media(min-width:900px){.ag-hero-g{grid-template-columns:1fr 1fr;grid-template-areas:"e p" "h p" "c p";align-items:center}.ag-hero-h{align-self:end}.ag-hero-copy{align-self:start}}
 
 .ag-work{background:var(--sun);padding-block:clamp(48px,7vw,104px)}
 .ag-work-g{display:grid;gap:clamp(28px,4vw,48px)}
@@ -1235,6 +1236,16 @@ const CSS = `
 .ag-form input{padding:10px 12px}
 .ag-form button{justify-self:stretch}
 }
+.ag-eyebrow{display:flex;align-items:center;gap:10px;justify-self:start;font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.1em;color:var(--sun);margin:0}
+.ag-eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--sun)}
+.ag-hero-e{grid-area:e;align-self:end}
+.ag-hero-copy .ag-buy{margin-top:26px!important}
+.ag-hero-copy .ag-price-line{margin-top:18px!important;font-size:15px;opacity:.95}
+@media(max-width:899px){.ag-hero-copy{align-items:stretch!important}.ag-hero-copy .ag-buy{margin-top:6px!important;width:100%;padding:18px 20px}.ag-hero-copy .ag-price-line{text-align:center;margin-top:16px!important;font-size:14px}.ag-hero-copy .ag-lede{margin-top:26px!important}}
+@media(min-width:900px){.ag-hero .ag-h1{font-size:clamp(52px,5.4vw,82px)}.ag-hero{padding-block:clamp(24px,3.5vw,56px) 28px}}
+@media(min-width:900px) and (max-height:820px){.ag-hero .ag-h1{font-size:clamp(48px,4.6vw,68px)}}
+.ag-hero-copy .ag-price-line{font-weight:400!important;font-size:14px!important;opacity:.78}
+.ag-icta span:not(.ag-buy-arrow){font-weight:400!important;font-size:13px!important;opacity:.75}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
