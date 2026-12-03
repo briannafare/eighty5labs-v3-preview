@@ -399,7 +399,7 @@ export const AgentsPage: React.FC = () => {
   return (
     <div className="ag" ref={root}>
       <link rel="stylesheet" precedence="default"
-        href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=JetBrains+Mono:wght@500&display=swap" />
+        href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Big+Shoulders+Display:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap" />
       <style>{CSS}</style>
 
       <header className="ag-top ag-pad">
@@ -410,6 +410,7 @@ export const AgentsPage: React.FC = () => {
       {/* HERO */}
       <section className="ag-hero ag-pad">
         <div className="ag-wrap ag-hero-g">
+          <p className="ag-for">For real estate agents and their teams</p>
           <h1 className="ag-h1 ag-hero-h">Keep your past clients close, even when your calendar is full.</h1>
           <div className="ag-hero-copy">
             <p className="ag-lede">
@@ -657,7 +658,7 @@ export const AgentsPage: React.FC = () => {
       <section className="ag-guides ag-pad">
         <div className="ag-wrap ag-guides-wrap">
           <div>
-          <h2 className="ag-h2">Your guides: three real people behind your AI team.</h2>
+          <h2 className="ag-h2">Your guides: the real people behind your AI team.</h2>
           <p className="ag-lede">
             Two of us have worked beside real estate agents for more than 30 years as mortgage loan officers. We know your week
             because we're on the other end of it: the Friday seller calls, the Sunday open houses, the past clients you meant to call.
@@ -686,6 +687,13 @@ export const AgentsPage: React.FC = () => {
               <figcaption>
                 <b>Alstun Thurman</b>
                 <span>Operations. Alstun co-owns Rinse It Off, an exterior cleaning company in the Portland area, and runs its field operations: the crews, the schedule and every job on the calendar. Here he handles the details behind everything we build, from setup to the connections that keep your team running. If a detail matters, he's already on it, and he's who you'll hear from most while your team gets set up.</span>
+              </figcaption>
+            </figure>
+            <figure className="ag-guide">
+              <img src="/agents/kirstan-lg.jpg" alt="Kirstan Rogers" width={800} height={800} loading="lazy" />
+              <figcaption>
+                <b>Kirstan Rogers</b>
+                <span>Founding agent advisor. Kirstan has sold homes in East Portland and East County for 25 years and leads the Rog3rs Realty Team at Keller Williams Realty Portland Central, with more than 500 homes sold, 25+ luxury homes and 1,000+ happy clients. She gets every new specialist before anyone else and runs it in her own business first, so what reaches you has already been tested by a working top producer. If something doesn't save a busy agent time, she tells us and we fix it before it ships.</span>
               </figcaption>
             </figure>
           </div>
@@ -896,7 +904,7 @@ const CSS = `
 .ag-top-cta{color:var(--ink);background:var(--sun);text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px}
 
 .ag-hero{background:var(--red);color:var(--cream);padding-block:clamp(24px,5vw,72px) 28px}
-.ag-hero-g{display:grid;gap:18px clamp(28px,4vw,56px);grid-template-areas:"h" "p" "c"}
+.ag-hero-g{display:grid;gap:18px clamp(28px,4vw,56px);grid-template-areas:"e" "h" "p" "c"}
 .ag-hero-h{grid-area:h}.ag-hero-copy{grid-area:c}.ag-hero-g .ag-photo{grid-area:p}
 @media(max-width:899px){.ag-hero .ag-h1{font-size:clamp(36px,9.6vw,56px)}.ag-hero .ag-photo{aspect-ratio:16/10}.ag-hero-copy{display:flex;flex-direction:column;align-items:flex-start}.ag-hero-copy .ag-lede{order:3;margin-top:18px}.ag-hero-copy .ag-btn{margin-top:0}.ag-hero-copy .ag-price-line{margin-top:10px}.ag-ping:nth-child(n+2),.ag-count{display:none}.ag-hero .ag-pings{left:10px;right:10px;bottom:10px}.ag-hero .ag-ping{padding:8px 12px;font-size:14px;line-height:1.25}.ag-hero .ag-ping small{font-size:12px}}
 .ag-price-line{margin-top:14px;font-weight:600}
@@ -911,7 +919,7 @@ const CSS = `
 .ag-ping{background:var(--cream);color:var(--ink);border-radius:16px;padding:10px 14px;font:500 15px/1.3 "DM Sans";display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(22,10,8,.25);animation:ag-pop .45s cubic-bezier(.2,1.4,.4,1) both}
 .ag-ping small{display:block;color:#7a5a55;font-size:13px}
 @keyframes ag-pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
-@media(min-width:900px){.ag-hero-g{grid-template-columns:1fr 1fr;grid-template-areas:"h p" "c p";align-items:center}.ag-hero-h{align-self:end}.ag-hero-copy{align-self:start}}
+@media(min-width:900px){.ag-hero-g{grid-template-columns:1fr 1fr;grid-template-areas:"e p" "h p" "c p";align-items:center}.ag-hero-h{align-self:end}.ag-hero-copy{align-self:start}}
 
 .ag-work{background:var(--sun);padding-block:clamp(48px,7vw,104px)}
 .ag-work-g{display:grid;gap:clamp(28px,4vw,48px)}
@@ -1113,7 +1121,7 @@ const CSS = `
 .ag-guides .ag-lede{color:#f1e4dc}
 .ag-guides .ag-lede{max-width:44em}
 .ag-guides-wrap{display:grid;gap:clamp(24px,4vw,48px)}
-@media(min-width:700px){.ag-guides .ag-guides-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ag-guides .ag-lede{max-width:52em}}
+@media(min-width:700px){.ag-guides .ag-guides-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.ag-guides .ag-guides-g{grid-template-columns:repeat(4,minmax(0,1fr))}.ag-guides .ag-lede{max-width:52em}}
 .ag-guides-g{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:520px){.ag-guides-g{grid-template-columns:1fr}.ag-guides .ag-guide{display:grid;grid-template-columns:118px 1fr}.ag-guides .ag-guide img{width:118px;height:118px;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%;align-self:start;border-bottom:3px solid var(--ink);border-right:3px solid var(--ink);border-bottom-right-radius:14px}.ag-guide figcaption{padding:12px 14px;font-size:14px}.ag-guide b{font-size:19px}}
 .ag-guide{margin:0;background:#fff;color:var(--ink);border:3px solid var(--cream);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--sun)}
@@ -1253,6 +1261,9 @@ const CSS = `
 .ag-exit-card .ag-exit-msg{background:rgba(22,10,8,.055);color:#6b5a55;font-size:13.5px;line-height:1.45;padding:9px 13px;border-radius:16px 16px 16px 4px;max-width:92%}
 .ag-exit-card .ag-exit-typing{background:rgba(22,10,8,.055);padding:10px 12px}
 .ag-exit-card .ag-exit-typing i{background:#b3a6a1}
+.ag-for{grid-area:e;align-self:end;margin:0;font:italic 400 clamp(22px,2.2vw,28px)/1.15 "Instrument Serif",Georgia,serif;color:var(--sun);letter-spacing:.005em}
+.ag-close .ag-buy{margin-top:clamp(28px,4vw,44px)!important}
+@media(max-width:699px){.ag-close .ag-buy{width:100%;padding:18px 20px}}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
