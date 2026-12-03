@@ -167,6 +167,25 @@ const RECEIPT: [string, string, string][] = [
   ['Contract reminders', '5 dates coming up', '5 set'],
 ];
 // "On your own" vs "with your membership", row by row. The log is real, dated changes to the shared system.
+// Pros and cons, side by side (Bri's dad: red X vs green check, old way vs new). Costs match the value stack.
+const WITHOUT: [string, string][] = [
+  ['Hire a part-time assistant for lead follow-up', '$995 a month'],
+  ['Pay a transaction coordinator', '$400 a file'],
+  ['Pay a social media manager', '$500 a month'],
+  ['Pay an editor to check your writing', '$97 a month'],
+  ['Pay for group coaching', '$149 a month'],
+  ['Manage five people, five logins and five invoices', ''],
+  ['New leads wait until your showing ends', ''],
+  ['Past clients hear from you when you finally remember', ''],
+];
+const WITH: string[] = [
+  '30 specialists doing all of that work, every week',
+  'New leads answered in seconds, nights and weekends included',
+  'Every past client checked in on, in your voice',
+  'One brief from Avery each morning. Approve from your phone',
+  'Your team gets better with every edit you make',
+  'Time-Back Guarantee: real time back in 60 days, or every dollar back',
+];
 // Hire-it-out vs your AI team: [role you'd hire, what it costs, what your team does]. Costs match the value stack.
 const VS: [string, string, string][] = [
   ['Part-time assistant for lead follow-up', '$995 a month, during their working hours', 'Every lead answered in seconds, nights and weekends included'],
@@ -465,7 +484,27 @@ export const AgentsPage: React.FC = () => {
             <p className="ag-tiny">Example week for one agent.</p>
           </aside>
         </div>
-        <InlineCTA label="Take this off my plate" />
+      </section>
+
+      {/* WITHOUT US VS WITH US */}
+      <section className="ag-pc ag-pad">
+        <div className="ag-wrap">
+          <h2 className="ag-h2">What doing it all yourself costs you.</h2>
+          <div className="ag-pc-g">
+            <div className="ag-pc-card ag-pc-no">
+              <h3><i aria-hidden="true">✗</i>Without your AI team</h3>
+              <ul>{WITHOUT.map(([w, c]) => <li key={w}><i aria-hidden="true">✗</i><span>{w}</span>{c && <b>{c}</b>}</li>)}</ul>
+              <p className="ag-pc-tot"><b>$2,141+</b> a month, and you're still the one managing it all.</p>
+            </div>
+            <div className="ag-pc-card ag-pc-yes">
+              <h3><i aria-hidden="true">✓</i>With your AI team</h3>
+              <ul>{WITH.map(w => <li key={w}><i aria-hidden="true">✓</i><span>{w}</span></li>)}</ul>
+              <p className="ag-pc-tot"><b>{money(price().monthly)}</b> a month. No setup fee.</p>
+            </div>
+          </div>
+          <p className="ag-pc-keep">You keep <b>$1,644+</b> every month.</p>
+        </div>
+        <InlineCTA label="Keep my $1,644+" />
       </section>
 
       {/* SEE IT WORK */}
@@ -584,22 +623,6 @@ export const AgentsPage: React.FC = () => {
             </figure>
           </div>
           <div className="ag-hood-g">
-            <div className="ag-vs">
-              <p className="ag-vs-q">Here's what it costs to hire this work out, and what your team does instead.</p>
-              <div className="ag-vs-t" role="table" aria-label="Hiring it out compared with your AI team">
-                <div className="ag-vs-h" role="row"><span role="columnheader">Hire it out</span><span role="columnheader">Your AI team</span></div>
-                {VS.map(([who, cost, ours]) => (
-                  <div className="ag-vs-r" role="row" key={who}>
-                    <span role="cell" className="ag-vs-old"><i aria-label="Costs extra">✗</i><span><b>{who}</b><em>{cost}</em></span></span>
-                    <span role="cell" className="ag-vs-new"><i aria-label="Included">✓</i><span>{ours}</span></span>
-                  </div>
-                ))}
-                <div className="ag-vs-r ag-vs-tot" role="row">
-                  <span role="cell"><small>Hiring it out</small><b>$2,141+<em> a month</em></b></span>
-                  <span role="cell"><small>Your AI team</small><b>{money(price().monthly)}<em> a month</em></b></span>
-                </div>
-              </div>
-            </div>
             <aside className="ag-log">
               <p className="ag-log-k">Recent upgrades to the system your team runs on</p>
               <ol>{LOG.map(([d, x]) => <li key={d}><time>{d}</time><span>{x}</span></li>)}</ol>
@@ -1162,8 +1185,8 @@ const CSS = `
 .ag-hood{padding-block:clamp(48px,7vw,104px)}
 .ag-hood-lede{max-width:46em}
 .ag-kicker{font:700 13px "DM Sans";text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin-bottom:8px!important}
-.ag-hood-g{display:grid;gap:18px;margin-top:26px}
-@media(min-width:1000px){.ag-hood-g{grid-template-columns:2fr 1fr;align-items:start}}
+.ag-hood-g{display:grid;gap:18px;margin-top:26px;max-width:760px}
+
 .ag-vs{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px}
 .ag-vs-q{font:700 18px/1.3 "Familjen Grotesk";margin-bottom:12px!important}
 .ag-vs-t{display:grid}
@@ -1281,6 +1304,28 @@ const CSS = `
 .ag-close .ag-buy{margin-top:clamp(28px,4vw,44px)!important}
 @media(max-width:699px){.ag-close .ag-buy{width:100%;padding:18px 20px}}
 @media(max-width:519px) and (max-height:700px){.ag-seat{padding-top:18px}.ag-seat .ag-h2{font-size:26px}.ag-seat .ag-lede{font-size:13.5px;margin-top:6px!important}.ag-steps{display:none}.ag-form{margin-top:4px}}
+.ag-pc{background:var(--cream);padding-block:clamp(48px,7vw,104px)}
+.ag-pc-g{display:grid;gap:16px;margin-top:24px}
+@media(min-width:900px){.ag-pc-g{grid-template-columns:1fr 1fr;align-items:stretch}}
+.ag-pc-card{border:3px solid var(--ink);border-radius:20px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.ag-pc-no{background:#FFE9E6;box-shadow:6px 6px 0 var(--red)}
+.ag-pc-yes{background:#E3F6EC;box-shadow:6px 6px 0 var(--grn)}
+.ag-pc-card h3{display:flex;align-items:center;gap:10px;font:900 clamp(26px,3vw,34px)/1 "Big Shoulders Display";text-transform:uppercase}
+.ag-pc-no h3{color:var(--red)}.ag-pc-yes h3{color:var(--grn)}
+.ag-pc-card h3 i,.ag-pc-card li i{flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;font-style:normal;font-weight:800}
+.ag-pc-card h3 i{width:36px;height:36px;font:800 20px/1 "DM Sans"}
+.ag-pc-no i{background:var(--red)}.ag-pc-yes i{background:var(--grn)}
+.ag-pc-card ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;flex:1;align-content:start}
+.ag-pc-card li{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;font-size:15.5px;line-height:1.35;padding-bottom:9px;border-bottom:1px dashed rgba(22,10,8,.18)}
+.ag-pc-card li i{width:24px;height:24px;font-size:13px}
+.ag-pc-no li b{color:var(--red);font-weight:800;white-space:nowrap}
+.ag-pc-tot{border-top:3px solid var(--ink);padding-top:12px;font-size:16px;font-weight:600}
+.ag-pc-tot b{display:block;font:900 clamp(40px,5vw,56px)/1 "Big Shoulders Display"}
+.ag-pc-no .ag-pc-tot b{color:var(--red);text-decoration:line-through;text-decoration-thickness:4px}
+.ag-pc-yes .ag-pc-tot b{color:var(--grn)}
+.ag-pc-keep{margin-top:22px!important;background:var(--sun);border:3px solid var(--ink);border-radius:16px;padding:16px 20px;text-align:center;font:700 clamp(20px,2.4vw,26px)/1.2 "Familjen Grotesk";box-shadow:6px 6px 0 var(--ink)}
+.ag-pc-keep b{font:900 clamp(34px,4.6vw,54px)/1 "Big Shoulders Display";color:var(--grn);display:inline-block;margin:0 4px;vertical-align:-4px}
+@media(max-width:520px){.ag-pc-card li{grid-template-columns:24px 1fr;}.ag-pc-no li b{grid-column:2}}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
