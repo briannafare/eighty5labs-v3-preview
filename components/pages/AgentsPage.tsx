@@ -1155,8 +1155,10 @@ const CSS = `
 .ag-vs-q{font:700 18px/1.3 "Familjen Grotesk";margin-bottom:12px!important}
 .ag-vs-t{display:grid}
 .ag-vs-h,.ag-vs-r{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
-.ag-vs-h span{font:700 12px "DM Sans";text-transform:uppercase;letter-spacing:.05em;padding:6px 10px;border-radius:999px;justify-self:start}
-.ag-vs-h span:first-child{background:#eee;color:#6b5a55}.ag-vs-h span:last-child{background:var(--ink);color:var(--sun)}
+.ag-vs-h span{font:700 17px/1.25 "Familjen Grotesk";padding:0 0 8px;border-radius:0;justify-self:stretch;border-bottom:3px solid currentColor}
+.ag-vs-h span:first-child{color:#6b5a55}.ag-vs-h span:last-child{color:var(--ink);border-bottom-color:var(--grn)}
+@media(max-width:519px){.ag-vs-h span{font-size:15px}}
+.ag-vs-h{align-items:end}
 .ag-vs-r{border-top:1px dashed #d9cbc4;padding:10px 0;font-size:14.5px;line-height:1.4}
 .ag-vs-r span:first-child{color:#7a6a65}
 .ag-vs-r span:last-child{font-weight:600;color:var(--ink);padding-left:20px;position:relative}
