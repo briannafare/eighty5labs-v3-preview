@@ -693,7 +693,7 @@ export const AgentsPage: React.FC = () => {
               <img src="/agents/kirstan-lg.jpg" alt="Kirstan Rogers" width={800} height={800} loading="lazy" />
               <figcaption>
                 <b>Kirstan Rogers</b>
-                <span>Founding agent advisor. Kirstan has sold homes in East Portland and East County for 25 years and leads the Rog3rs Realty Team at Keller Williams Realty Portland Central, with more than 500 homes sold and 1,000+ happy clients. She trains other agents, holds leadership seats on several councils and works closely with local chambers of commerce, including Gresham's. She gets every new specialist before anyone else and runs it in her own business first, so what reaches you has already been tested by a working top producer. If something doesn't save a busy agent time, she tells us and we fix it before it ships.</span>
+                <span>Founding agent advisor. Kirstan has sold homes in East Portland and East County for 25 years and leads the Rog3rs Realty Team at Keller Williams Realty Portland Central, with more than 500 homes sold and 1,000+ happy clients. She's a graduate of Leadership Gresham, the Gresham Area Chamber of Commerce's leadership academy, and spent nine years in commercial leasing before real estate. She gets every new specialist before anyone else and runs it in her own business first, so what reaches you has already been tested by a working top producer. If something doesn't save a busy agent time, she tells us and we fix it before it ships.</span>
               </figcaption>
             </figure>
           </div>
