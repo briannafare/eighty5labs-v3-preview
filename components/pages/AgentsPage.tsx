@@ -271,7 +271,7 @@ const ExitNudge: React.FC = () => {
         <h2 id="ag-exit-h">Wait. You're doing the thing.</h2>
         <p>Someone shows interest, then leaves before anyone follows up. That's the exact moment your AI team is built for. Watch:</p>
         <div className="ag-exit-phone" aria-live="polite">
-          <div className="ag-exit-from"><Av n="Avery" s={32} /><span>Avery · your Chief of Staff</span></div>
+          <div className="ag-exit-from"><Av n="Avery" s={22} /><span>Avery · your Chief of Staff</span></div>
           {typed
             ? <p className="ag-exit-msg">Hi! Saw you were looking at the founding membership. Want me to hold the {money(price().monthly)} a month price for you? It goes up after {OFFER.foundingEnds}.</p>
             : <p className="ag-exit-typing" aria-label="Avery is typing"><i /><i /><i /></p>}
@@ -1248,6 +1248,12 @@ const CSS = `
 @media(min-width:900px) and (max-height:820px){.ag-hero .ag-h1{font-size:clamp(48px,4.6vw,68px)}}
 .ag-hero-copy .ag-price-line{font-weight:400!important;font-size:14px!important;opacity:.78}
 .ag-icta span:not(.ag-buy-arrow){font-weight:400!important;font-size:13px!important;opacity:.75}
+.ag-exit-card .ag-exit-phone{background:transparent;border:0;padding:2px 0 0;min-height:86px;gap:6px}
+.ag-exit-card .ag-exit-from{opacity:.55;font-size:11.5px;font-weight:600;gap:6px}
+.ag-exit-card .ag-exit-from .ag-av{opacity:.85}
+.ag-exit-card .ag-exit-msg{background:rgba(22,10,8,.055);color:#6b5a55;font-size:13.5px;line-height:1.45;padding:9px 13px;border-radius:16px 16px 16px 4px;max-width:92%}
+.ag-exit-card .ag-exit-typing{background:rgba(22,10,8,.055);padding:10px 12px}
+.ag-exit-card .ag-exit-typing i{background:#b3a6a1}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
