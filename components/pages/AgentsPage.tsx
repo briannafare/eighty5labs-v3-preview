@@ -1201,10 +1201,10 @@ const CSS = `
 @media(max-width:520px){.ag-receipt2 li{grid-template-columns:1fr 1fr}.ag-receipt2 li b{grid-column:1/-1}}
 .ag-promise + .ag-promise{margin-top:10px}
 .ag-icta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:clamp(28px,4vw,44px)}
-.ag-buy{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--red);color:#fff;font:700 18px/1.2 "DM Sans";padding:17px 24px;border-radius:6px!important;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);text-decoration:none;letter-spacing:.01em;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.ag-buy{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--cob);color:#fff;font:700 18px/1.2 "DM Sans";padding:17px 24px;border-radius:6px!important;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);text-decoration:none;letter-spacing:.01em;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
 .ag-buy:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
 .ag-buy:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--ink)}
-.ag-buy-arrow{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:4px;background:#fff;color:var(--red);font-size:18px;font-weight:800;flex:none;border:2px solid var(--ink)}
+.ag-buy-arrow{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:4px;background:#fff;color:var(--cob);font-size:18px;font-weight:800;flex:none;border:2px solid var(--ink)}
 .ag-buy-sun{background:var(--sun);color:var(--ink)}
 .ag-buy-sun .ag-buy-arrow{background:var(--ink);color:var(--sun);border-color:var(--ink)}
 .ag-buy-ink{background:var(--ink);color:var(--sun);box-shadow:6px 6px 0 var(--red)}
