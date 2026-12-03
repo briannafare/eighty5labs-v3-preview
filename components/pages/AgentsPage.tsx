@@ -1280,6 +1280,7 @@ const CSS = `
 .ag-for{grid-area:e;align-self:end;margin:0;font:italic 400 clamp(22px,2.2vw,28px)/1.15 "Instrument Serif",Georgia,serif;color:var(--sun);letter-spacing:.005em}
 .ag-close .ag-buy{margin-top:clamp(28px,4vw,44px)!important}
 @media(max-width:699px){.ag-close .ag-buy{width:100%;padding:18px 20px}}
+@media(max-width:519px) and (max-height:700px){.ag-seat{padding-top:18px}.ag-seat .ag-h2{font-size:26px}.ag-seat .ag-lede{font-size:13.5px;margin-top:6px!important}.ag-steps{display:none}.ag-form{margin-top:4px}}
 .ag-faq{padding-block:clamp(48px,7vw,96px)}
 .ag-faq details{border-bottom:2px solid var(--ink);padding:16px 0;max-width:820px}
 .ag-faq details:first-of-type{margin-top:20px}
